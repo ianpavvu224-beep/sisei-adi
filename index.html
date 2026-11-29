@@ -16,8 +16,7 @@
     body {
       font-family: 'Inter', sans-serif;
       background-color: #ffffff;
-      /* Verifica que el nombre y extensión coincidan exactamente en GitHub */
-      background-image: url('fondo-sisei.jpg');
+      background-image: url('fondo-sisei.jpg'), url('fondo-sisei.png');
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
@@ -42,9 +41,7 @@
 
     .oculto { display: none !important; }
 
-    /* =========================================================
-       LIQUID GLASS IDÉNTICO A SORTEK
-       ========================================================= */
+    /* LIQUID GLASS IDÉNTICO A SORTEK */
     .encabezado-logos,
     .panel,
     .pie-institucional {
@@ -71,12 +68,7 @@
       padding: 18px 24px;
     }
 
-    .logo-sisei {
-      display: block;
-      max-width: 230px;
-      max-height: 78px;
-      object-fit: contain;
-    }
+    .logo-sisei { display: block; max-width: 230px; max-height: 78px; object-fit: contain; }
 
     .badge-periodo {
       display: inline-block;
@@ -91,20 +83,8 @@
       border: 1px solid rgba(5, 0, 255, 0.22);
     }
 
-    .contenido-central {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .panel {
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .contenido-central { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .panel { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
 
     /* BARRA DE SESIÓN */
     .barra-sesion {
@@ -116,17 +96,10 @@
       gap: 8px;
     }
     .acciones-sesion { display: flex; gap: 6px; flex-shrink: 0; }
-    .info-usuario strong {
-      font-size: 15.5px;
-      font-weight: 800;
-      display: block;
-      color: #000000;
-      text-transform: uppercase;
-      line-height: 1.2;
-    }
+    .info-usuario strong { font-size: 15.5px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
     .info-usuario span { font-size: 11.5px; color: #333333; font-weight: 600; }
 
-    /* TEMPORIZADOR GRANDE + FECHA DE CIERRE */
+    /* TEMPORIZADOR GRANDE + FECHA */
     .caja-timer {
       background: rgba(255, 255, 255, 0.42);
       backdrop-filter: blur(12px);
@@ -137,28 +110,9 @@
       text-align: center;
       box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9);
     }
-    .timer-etiqueta {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #333333;
-      margin-bottom: 4px;
-    }
-    .timer-digitos {
-      font-variant-numeric: tabular-nums;
-      font-size: 42px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      color: #000000;
-    }
-    .timer-fecha {
-      margin-top: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #222222;
-    }
+    .timer-etiqueta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #333333; margin-bottom: 4px; }
+    .timer-digitos { font-variant-numeric: tabular-nums; font-size: 42px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: #000000; }
+    .timer-fecha { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #222222; }
     .timer-estado {
       display: inline-flex;
       align-items: center;
@@ -184,15 +138,7 @@
       text-align: center;
       box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
     }
-    .dato-resumen strong {
-      display: block;
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      color: #000000;
-    }
+    .dato-resumen strong { display: block; font-size: 28px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #000000; }
     .dato-resumen strong.ok { color: #16a34a; }
     .dato-resumen strong.azul { color: #0500ff; }
     .dato-resumen strong.pend { color: #e72125; }
@@ -209,16 +155,7 @@
       border-radius: 999px;
     }
     .nav-tabs.con-admin { grid-template-columns: repeat(4, 1fr); }
-    .tab-btn {
-      padding: 9px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #222222;
-      box-shadow: none;
-    }
+    .tab-btn { padding: 9px 6px; font-size: 12px; font-weight: 700; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #222222; box-shadow: none; }
     .tab-btn.activo {
       background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85));
       color: #ffffff;
@@ -245,9 +182,9 @@
     .sigla-equis { display: flex; flex-direction: column; font-size: 7px; line-height: 7px; font-weight: 900; color: #0500ff; }
     .eleccion-nombre { font-size: 13px; font-weight: 800; color: #111111; line-height: 1.2; }
     .eleccion-sub { font-size: 11px; font-weight: 600; color: #444444; }
-    .btn-votar-mini { padding: 9px 16px; font-size: 12.5px; flex-shrink: 0; }
+    .btn-votar-mini { padding: 9px 14px; font-size: 12px; flex-shrink: 0; }
 
-    /* SUBDIRECCIONES CON MÁS AIRE */
+    /* SUBDIRECCIONES CON AIRE */
     .lista-subdir { display: flex; flex-direction: column; gap: 14px; }
     .card-subdir {
       background: rgba(255, 255, 255, 0.44);
@@ -260,15 +197,7 @@
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
     }
     .subdir-header { display: flex; align-items: center; gap: 8px; }
-    .subdir-tag {
-      font-size: 10.5px;
-      font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: rgba(5, 0, 255, 0.12);
-      color: #0500ff;
-      flex-shrink: 0;
-    }
+    .subdir-tag { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
     .subdir-titulo { font-size: 13px; font-weight: 700; color: #111111; line-height: 1.3; }
 
     /* BOLETA DE CANDIDATOS (FOTOS 1:1) */
@@ -289,6 +218,8 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .card-candidato:hover { transform: translateY(-2px); border-color: rgba(5, 0, 255, 0.55); }
+    .card-candidato.solo-preview { cursor: default; }
+    .card-candidato.solo-preview:hover { transform: none; border-color: rgba(255, 255, 255, 0.72); }
     .foto-box {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -302,11 +233,22 @@
     }
     .foto-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .foto-iniciales { font-size: 30px; font-weight: 900; color: #0500ff; opacity: 0.75; }
-    .candidato-nombre { font-size: 13px; font-weight: 800; color: #000000; line-height: 1.2; }
+    .candidato-nombre { font-size: 12.5px; font-weight: 800; color: #000000; line-height: 1.2; text-transform: uppercase; }
+
+    .aviso-preview {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      color: #0500ff;
+      background: rgba(5, 0, 255, 0.08);
+      border: 1px solid rgba(5, 0, 255, 0.2);
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
 
     /* INPUTS Y CAMPO PIN CON OJITO */
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #111111; }
-    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], select {
+    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select {
       width: 100%;
       padding: 12px 15px;
       border-radius: 16px;
@@ -426,7 +368,7 @@
       pointer-events: none;
     }
 
-    /* LISTAS Y TABLAS */
+    /* BLOQUES, RESULTADOS Y TARJETAS NOMINALES LEGIBLES */
     .bloque-info {
       background: rgba(255, 255, 255, 0.46);
       border: 1px solid rgba(255, 255, 255, 0.78);
@@ -453,9 +395,40 @@
     .badge-voto.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
     .badge-voto.no { background: rgba(0, 0, 0, 0.08); color: #555555; }
 
-    .tabla-nominal { width: 100%; border-collapse: collapse; font-size: 11px; }
-    .tabla-nominal th, .tabla-nominal td { padding: 6px 5px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); text-align: left; }
-    .tabla-nominal th { font-weight: 800; color: #0500ff; }
+    .card-resultado-puesto {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .res-puesto-titulo { font-size: 12.5px; font-weight: 800; color: #0500ff; }
+    .res-fila { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
+    .res-votos-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(5, 0, 255, 0.12);
+      color: #0500ff;
+      flex-shrink: 0;
+    }
+
+    .card-nominal {
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .nominal-header { font-weight: 800; color: #000000; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 5px; }
+    .nominal-linea { display: flex; justify-content: space-between; gap: 8px; color: #222222; }
+    .nominal-linea b { color: #0500ff; flex-shrink: 0; }
 
     /* MODAL CONFIRMACIÓN */
     .modal-overlay {
@@ -486,15 +459,8 @@
     .modal-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
     .modal-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.45; }
 
-    /* PIE INSTITUCIONAL CON LOGO CEFIX */
-    .pie-institucional {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 20px 24px;
-      text-align: center;
-    }
+    /* PIE INSTITUCIONAL */
+    .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 24px; text-align: center; }
     .logo-cefix { width: 175px; max-width: 100%; height: auto; object-fit: contain; border-radius: 10px; }
     .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
     .leyenda-cargo strong { font-style: normal; font-weight: 800; color: #000000; }
@@ -562,7 +528,6 @@
 </head>
 <body>
 
-  <!-- ENCABEZADO CON LOGO SISEI + PERIODO 27-1 -->
   <header class="encabezado-logos">
     <img src="sisei-logo.png" alt="SISEI" class="logo-sisei" onerror="this.style.display='none'">
     <span class="badge-periodo">Proceso Electoral · Periodo 27-1</span>
@@ -613,7 +578,6 @@
         </div>
       </div>
 
-      <!-- TEMPORIZADOR GRANDE + FECHA -->
       <div class="caja-timer">
         <div class="timer-etiqueta">Tiempo restante para el cierre · Periodo 27-1</div>
         <div class="timer-digitos" id="timerMain">--:--:--</div>
@@ -621,7 +585,6 @@
         <div class="timer-estado abierta" id="estadoTimerMain">● Urna abierta</div>
       </div>
 
-      <!-- KPIs GRANDES -->
       <div class="resumen-kpis">
         <div class="dato-resumen">
           <strong id="kpiPorcentaje" class="azul">0%</strong>
@@ -637,7 +600,6 @@
         </div>
       </div>
 
-      <!-- PESTAÑAS -->
       <nav class="nav-tabs" id="navTabs">
         <button type="button" class="tab-btn activo" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
         <button type="button" class="tab-btn" id="tabSubdir" onclick="cambiarVista('subdir')">Subdir.</button>
@@ -645,24 +607,26 @@
         <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
       </nav>
 
-      <!-- VISTA A: PANEL UNIFICADO DE LAS 4 ELECCIONES -->
+      <!-- VISTA A: LAS 4 ELECCIONES -->
       <div id="vistaVotar">
         <div id="contenedorListaElecciones" class="lista-elecciones"></div>
 
-        <!-- BOLETA ACTIVA -->
         <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong id="tituloBoleta" style="font-size:15px;"></strong>
             <button type="button" class="btn-cristal btn-mini" onclick="volverALista()">← Volver</button>
           </div>
+          <div id="avisoPreviewAdmin" class="aviso-preview oculto">
+            Modo Vista Previa (Comisión Electoral) — Así ven los integrantes esta boleta.
+          </div>
           <div id="gridCandidatos" class="grid-candidatos"></div>
-          <button type="button" class="btn-cristal" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO')">
+          <button type="button" class="btn-cristal" id="btnAbstenerse" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO')">
             Abstenerme en esta elección
           </button>
         </div>
       </div>
 
-      <!-- VISTA B: SONDEO DE SUBDIRECCIONES (CON AIRE) -->
+      <!-- VISTA B: SONDEO DE SUBDIRECCIONES -->
       <div id="vistaSubdir" class="oculto" style="display:flex; flex-direction:column; gap:16px;">
         <div class="bloque-info">
           <h4>Sondeo de Subdirecciones · 27-1</h4>
@@ -683,30 +647,28 @@
           <div id="listaPadronVivo" class="lista-padron"></div>
         </div>
         <div class="bloque-info">
-          <h4>Resultados y Voto Nominal</h4>
-          <div id="contenidoResultados"></div>
+          <h4>1. Conteo Oficial de Resultados</h4>
+          <div id="contenidoConteo" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+        <div class="bloque-info">
+          <h4>2. Registro Público (Quién votó por quién)</h4>
+          <div id="contenidoNominal" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
       </div>
 
-      <!-- VISTA D: PANEL ADMIN (COMISIÓN ELECTORAL) -->
+      <!-- VISTA D: PANEL ADMIN -->
       <div id="vistaAdmin" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Control de Urna y Reloj</h4>
           <div>
             <label for="inputFechaCierre">Fijar fecha y hora exacta de cierre</label>
-            <input type="datetime-local" id="inputFechaCierre" style="width:100%; padding:11px 14px; border-radius:16px; border:1px solid rgba(255,255,255,0.7); background:rgba(255,255,255,0.55); font-family:'Inter',sans-serif; font-size:14px;">
+            <input type="datetime-local" id="inputFechaCierre">
           </div>
           <button type="button" class="btn-azul btn-mini" onclick="fijarFechaCierreAdmin()">Guardar nueva fecha y abrir urna</button>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-azul btn-mini" style="flex:1;" onclick="adminAccion('sumarMinutos', 5)">+5 min</button>
-            <button type="button" class="btn-critico btn-mini" style="flex:1;" onclick="adminAccion('simular10s')">Cerrar en 10s</button>
-          </div>
-          <button type="button" class="btn-critico" onclick="adminAccion('cerrar')">
-            Cerrar Votación y Revelar Resultados
-          </button>
+          <button type="button" class="btn-cristal btn-mini" onclick="adminAccion('sumarMinutos', 5)">+5 minutos al reloj actual</button>
+          <button type="button" class="btn-critico" onclick="adminAccion('cerrar')">Cerrar Votación y Revelar Resultados</button>
         </div>
 
-        <!-- ALTA DE CANDIDATOS + FOTO 1:1 A DRIVE -->
         <div class="bloque-info">
           <h4>Registrar Candidato y Foto 1:1 (Drive)</h4>
           <div>
@@ -720,7 +682,7 @@
           </div>
           <div>
             <label for="candNombre">Nombre completo del postulante</label>
-            <input type="text" id="candNombre" placeholder="Ej. Isabella Mapula Ortiz">
+            <input type="text" id="candNombre" placeholder="EJ. ISABELLA MAPULA ORTIZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
           </div>
           <div>
             <label for="candTel">Teléfono WhatsApp (10 dígitos)</label>
@@ -747,9 +709,8 @@
     </section>
   </main>
 
-  <!-- PIE INSTITUCIONAL CON LOGO CEFIX -->
   <footer class="pie-institucional">
-    <img src="cefix-logo.png" alt="CEFIX" class="logo-cefix" onerror="this.style.display='none'">
+    <img src="cefix-logo.png" alt="CEFIX" class="logo-cefix" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='cefix-logo.jpg'}else{this.style.display='none'}">
     <p class="leyenda-cargo">Proceso Electoral Periodo 27-1 · Administrado y operado por la <strong>Comisión Electoral</strong>.</p>
   </footer>
 
@@ -809,7 +770,6 @@
     let eleccionActiva = null;
     let votoPendiente = null;
 
-    // Mostrar / Ocultar PIN
     function togglePin() {
       const inp = document.getElementById('loginPin');
       const esPass = inp.type === 'password';
@@ -1002,6 +962,10 @@
 
       ELECCIONES_META.forEach(el => {
         const yaVoto = Boolean(estado.misVotos[el.id]);
+        const btnDisabled = esAdmin ? false : (yaVoto || !estado.urnaAbierta);
+        const btnTexto = esAdmin ? 'Vista previa' : (yaVoto ? 'Votado' : 'Votar');
+        const btnClase = esAdmin ? 'btn-cristal' : (yaVoto ? 'btn-verde' : 'btn-azul');
+
         const fila = document.createElement('div');
         fila.className = `fila-eleccion ${yaVoto ? 'votada' : ''}`;
         fila.innerHTML = `
@@ -1009,13 +973,11 @@
             <div class="sigla-badge">${el.id}<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
             <div>
               <div class="eleccion-nombre">${el.nombre}</div>
-              <div class="eleccion-sub">${yaVoto ? '✓ Voto registrado' : (estado.urnaAbierta ? 'Pendiente de votar' : 'Urna cerrada')}</div>
+              <div class="eleccion-sub">${esAdmin ? 'Revisar postulantes' : (yaVoto ? '✓ Voto registrado' : (estado.urnaAbierta ? 'Pendiente de votar' : 'Urna cerrada'))}</div>
             </div>
           </div>
-          <button type="button" class="${yaVoto ? 'btn-verde' : 'btn-azul'} btn-votar-mini"
-            ${yaVoto || !estado.urnaAbierta || esAdmin ? 'disabled' : ''}
-            onclick="abrirBoleta('${el.id}')">
-            ${yaVoto ? 'Votado' : 'Votar'}
+          <button type="button" class="${btnClase} btn-votar-mini" ${btnDisabled ? 'disabled' : ''} onclick="abrirBoleta('${el.id}')">
+            ${btnTexto}
           </button>
         `;
         cont.appendChild(fila);
@@ -1026,9 +988,12 @@
       eleccionActiva = ELECCIONES_META.find(e => e.id === idEleccion);
       if (!eleccionActiva) return;
 
+      const esAdmin = usuarioActivo.rol === "ADMIN";
       document.getElementById('contenedorListaElecciones').classList.add('oculto');
       document.getElementById('contenedorBoleta').classList.remove('oculto');
       document.getElementById('tituloBoleta').textContent = `${eleccionActiva.id} — ${eleccionActiva.nombre}`;
+      document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
+      document.getElementById('btnAbstenerse').classList.toggle('oculto', esAdmin);
 
       const cands = estado.candidatos.filter(c => c.eleccionId === idEleccion);
       const grid = document.getElementById('gridCandidatos');
@@ -1042,8 +1007,8 @@
       cands.forEach(c => {
         const iniciales = c.nombre.split(' ').slice(0, 2).map(p => p[0]).join('');
         const card = document.createElement('div');
-        card.className = 'card-candidato';
-        card.onclick = () => abrirModalVoto(c.nombre);
+        card.className = `card-candidato ${esAdmin ? 'solo-preview' : ''}`;
+        if (!esAdmin) card.onclick = () => abrirModalVoto(c.nombre);
         card.innerHTML = `
           <div class="foto-box">
             ${c.foto ? `<img src="${c.foto}" alt="${c.nombre}">` : `<span class="foto-iniciales">${iniciales}</span>`}
@@ -1100,9 +1065,6 @@
       }
     }
 
-    // =========================================================
-    // SONDEO DE SUBDIRECCIONES (TARJETAS CON AIRE)
-    // =========================================================
     function renderSondeoSubdirecciones() {
       const cont = document.getElementById('formSubdirecciones');
       cont.innerHTML = "";
@@ -1163,9 +1125,6 @@
       }
     }
 
-    // =========================================================
-    // TRANSPARENCIA PÚBLICA
-    // =========================================================
     function renderTransparencia() {
       const lista = document.getElementById('listaPadronVivo');
       lista.innerHTML = estado.padron.map(p => {
@@ -1178,42 +1137,49 @@
         `;
       }).join('');
 
-      const res = document.getElementById('contenidoResultados');
+      const contConteo = document.getElementById('contenidoConteo');
+      const contNominal = document.getElementById('contenidoNominal');
+
       if (estado.urnaAbierta || !estado.votosNominales) {
-        res.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Los resultados y la tabla nominal completa se harán públicos automáticamente al cerrar la urna.</p>`;
+        const msg = `<p style="margin:0; font-size:12px; color:#444;">Se revelará automáticamente al cerrar la urna.</p>`;
+        contConteo.innerHTML = msg;
+        contNominal.innerHTML = msg;
         return;
       }
 
       const nominales = estado.votosNominales;
-      let html = ELECCIONES_META.map(el => {
+
+      // 1. Conteo por puesto
+      contConteo.innerHTML = ELECCIONES_META.map(el => {
         const conteo = {};
         Object.values(nominales).forEach(v => {
           if (v[el.id]) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
         });
         const filas = Object.entries(conteo).sort((a, b) => b[1] - a[1])
-          .map(([nom, c]) => `<div style="display:flex; justify-content:space-between; font-size:12px;"><span>${nom}</span><strong>${c}</strong></div>`).join('')
-          || `<div style="font-size:12px; color:#666;">Sin votos</div>`;
-        return `<div style="margin-bottom:8px;"><strong style="font-size:12.5px; color:#0500ff;">${el.id} — ${el.nombre}</strong>${filas}</div>`;
+          .map(([nom, c]) => `<div class="res-fila"><span>${nom}</span><span class="res-votos-pill">${c} ${c === 1 ? 'voto' : 'votos'}</span></div>`).join('')
+          || `<div style="font-size:12px; color:#666;">Sin votos registrados</div>`;
+        return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${el.id} — ${el.nombre}</div>${filas}</div>`;
       }).join('');
 
-      const nominalRows = Object.entries(nominales).map(([mat, v]) => `
-        <tr><td><strong>${mat}</strong></td><td>${v.OP || '-'}</td><td>${v.OV || '-'}</td><td>${v.Di || '-'}</td><td>${v.DA || '-'}</td></tr>
-      `).join('');
-
-      html += `
-        <div style="overflow-x:auto; margin-top:8px;">
-          <table class="tabla-nominal">
-            <thead><tr><th>ID</th><th>OP</th><th>OV</th><th>Di</th><th>DA</th></tr></thead>
-            <tbody>${nominalRows || '<tr><td colspan="5">Sin registros</td></tr>'}</tbody>
-          </table>
-        </div>
-      `;
-      res.innerHTML = html;
+      // 2. Registro público legible por integrante
+      const entries = Object.entries(nominales);
+      contNominal.innerHTML = entries.length === 0
+        ? `<p style="margin:0; font-size:12px; color:#666;">Sin votos registrados.</p>`
+        : entries.map(([mat, v]) => {
+            const p = estado.padron.find(x => x.id === mat);
+            const nombreVotante = p ? p.nombre : mat;
+            return `
+              <div class="card-nominal">
+                <div class="nominal-header">${mat} · ${nombreVotante}</div>
+                <div class="nominal-linea"><b>OP:</b> <span>${v.OP || '—'}</span></div>
+                <div class="nominal-linea"><b>OV:</b> <span>${v.OV || '—'}</span></div>
+                <div class="nominal-linea"><b>Di:</b> <span>${v.Di || '—'}</span></div>
+                <div class="nominal-linea"><b>DA:</b> <span>${v.DA || '—'}</span></div>
+              </div>
+            `;
+          }).join('');
     }
 
-    // =========================================================
-    // PANEL ADMIN + GESTIÓN DE CANDIDATOS EN DRIVE
-    // =========================================================
     function renderAdmin() {
       const listaCands = document.getElementById('listaCandidatosAdmin');
       listaCands.innerHTML = estado.candidatos.length === 0
@@ -1260,7 +1226,7 @@
 
     async function guardarCandidatoDrive() {
       const eleccionId = document.getElementById('candEleccion').value;
-      const nombre = document.getElementById('candNombre').value.trim();
+      const nombre = document.getElementById('candNombre').value.trim().toUpperCase();
       const telefono = document.getElementById('candTel').value.trim();
       const file = document.getElementById('candFoto').files[0];
 
@@ -1317,6 +1283,30 @@
         if (data.ok) aplicarEstado(data);
       } catch (e) {
         alert("Error: " + e.message);
+      } finally {
+        overlay.classList.add('oculto');
+      }
+    }
+
+    async function adminAccion(subaccion, minutos = 0) {
+      if (subaccion === "cerrar" && !confirm("¿Cerrar definitivamente la urna y revelar resultados públicos?")) return;
+
+      const overlay = document.getElementById('overlayMaquinando');
+      document.getElementById('textoEstadoOro').textContent = "ACTUALIZANDO URNA";
+      document.getElementById('subtextoEstadoOro').textContent = "Aplicando cambio en Comisión Electoral...";
+      overlay.classList.remove('oculto');
+
+      try {
+        const data = await llamarAPI({
+          accion: "adminConfig",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          subaccion, minutos
+        });
+        if (!data.ok) { alert(data.mensaje); return; }
+        aplicarEstado(data);
+      } catch (e) {
+        alert("Error de administrador: " + e.message);
       } finally {
         overlay.classList.add('oculto');
       }
