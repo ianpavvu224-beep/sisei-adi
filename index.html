@@ -68,7 +68,7 @@
       padding: 18px 24px;
     }
 
-    .logo-sisei { display: block; max-width: 230px; max-height: 78px; object-fit: contain; }
+    .logo-sisei { display: block; max-width: 230px; max-height: 78px; object-fit: contain; border-radius: 10px; }
 
     .badge-periodo {
       display: inline-block;
@@ -368,7 +368,7 @@
       pointer-events: none;
     }
 
-    /* BLOQUES, RESULTADOS Y TARJETAS NOMINALES LEGIBLES */
+    /* BLOQUES, RESULTADOS Y TARJETAS NOMINALES */
     .bloque-info {
       background: rgba(255, 255, 255, 0.46);
       border: 1px solid rgba(255, 255, 255, 0.78);
@@ -465,10 +465,9 @@
     .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
     .leyenda-cargo strong { font-style: normal; font-weight: 800; color: #000000; }
 
-    /* PANTALLA DORADA */
-    @keyframes brilloDorado { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    @keyframes escanerLaser { 0% { top: 6%; opacity: 0.4; } 50% { top: 88%; opacity: 1; } 100% { top: 6%; opacity: 0.4; } }
-    @keyframes barraCargaOro { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    /* =========================================================
+       ANIMACIÓN DE VOTACIÓN: MANO + BOLETA → PALOMITA → PAJARITO
+       ========================================================= */
     .overlay-maquinando {
       position: fixed;
       inset: 0;
@@ -477,59 +476,86 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(8, 10, 18, 0.72);
+      background: rgba(8, 12, 26, 0.72);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
-    .tarjeta-maquinando {
+    .tarjeta-animacion {
       width: 100%;
       max-width: 330px;
-      padding: 26px 22px;
+      padding: 28px 22px;
       border-radius: 28px;
       text-align: center;
-      background: linear-gradient(145deg, rgba(24, 22, 18, 0.92), rgba(12, 11, 9, 0.96));
-      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(236, 244, 255, 0.88));
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-    }
-    .boleta-scan {
-      position: relative;
-      width: 84px;
-      height: 112px;
-      border-radius: 14px;
-      border: 2px solid rgba(255, 215, 0, 0.7);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 240, 170, 0.24));
       overflow: hidden;
     }
-    .laser-dorado {
-      position: absolute;
-      left: 0; width: 100%; height: 4px;
-      background: linear-gradient(90deg, transparent, #fff7c2, #ffd700, #fff7c2, transparent);
-      box-shadow: 0 0 14px 3px rgba(255, 215, 0, 0.9);
-      animation: escanerLaser 1.5s ease-in-out infinite;
+    .escena-voto {
+      position: relative;
+      width: 150px;
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .titulo-oro {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 900;
-      text-transform: uppercase;
-      background: linear-gradient(120deg, #b8860b, #ffd700, #fff4b8, #d4af37);
-      background-size: 250% 250%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: brilloDorado 3s ease infinite;
+    .titulo-anim { margin: 0; font-size: 19px; font-weight: 900; color: #0500ff; text-transform: uppercase; }
+    .titulo-anim.verde { color: #16a34a; }
+    .subtitulo-anim { margin: 0; font-size: 12.5px; font-weight: 600; color: #333333; }
+
+    /* Fase 1: Mano depositando boleta en urna */
+    @keyframes bajarManoBoleta {
+      0%   { transform: translateY(-18px); opacity: 0; }
+      25%  { transform: translateY(-14px); opacity: 1; }
+      70%  { transform: translateY(16px); opacity: 1; }
+      90%  { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(-18px); opacity: 0; }
     }
-    .subtitulo-oro { margin: 0; font-size: 12.5px; color: rgba(255, 244, 198, 0.85); }
-    .barra-oro-fondo { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 215, 0, 0.16); overflow: hidden; }
-    .barra-oro-flujo { width: 45%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, transparent, #ffd700, #fff4b8); animation: barraCargaOro 1.4s ease-in-out infinite; }
+    .grupo-mano-boleta { animation: bajarManoBoleta 1.5s ease-in-out infinite; }
+
+    /* Fase 2: Palomita verde → se convierte en pajarito volando */
+    @keyframes dibujarPaloma {
+      0%   { stroke-dashoffset: 90; opacity: 1; transform: scale(0.85); }
+      45%  { stroke-dashoffset: 0; opacity: 1; transform: scale(1.05); }
+      75%  { stroke-dashoffset: 0; opacity: 1; transform: scale(1); }
+      100% { stroke-dashoffset: 0; opacity: 0; transform: scale(0.7) translateY(-12px); }
+    }
+    @keyframes vueloPajarito {
+      0%   { opacity: 0; transform: translate(0, 8px) scale(0.45) rotate(-8deg); }
+      22%  { opacity: 1; transform: translate(6px, -4px) scale(1.05) rotate(-12deg); }
+      55%  { opacity: 1; transform: translate(42px, -36px) scale(1) rotate(-18deg); }
+      100% { opacity: 0; transform: translate(110px, -95px) scale(0.75) rotate(-25deg); }
+    }
+    @keyframes aleteo {
+      0%, 100% { transform: scaleY(1); }
+      50%      { transform: scaleY(-0.55); }
+    }
+
+    .trazo-paloma {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      transform-origin: center;
+      animation: dibujarPaloma 1.15s ease-in-out forwards;
+    }
+    .grupo-pajarito {
+      opacity: 0;
+      transform-origin: center;
+      animation: vueloPajarito 1.25s cubic-bezier(0.22, 0.8, 0.36, 1) 0.85s forwards;
+    }
+    .ala-pajarito {
+      transform-origin: 68px 66px;
+      animation: aleteo 0.24s ease-in-out 0.85s 6;
+    }
   </style>
 </head>
 <body>
 
   <header class="encabezado-logos">
-    <img src="sisei-logo.png" alt="SISEI" class="logo-sisei" onerror="this.style.display='none'">
+    <img src="LOGO-SISEI.JPG" alt="SISEI" class="logo-sisei" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='LOGO-SISEI.jpg'}else{this.style.display='none'}">
     <span class="badge-periodo">Proceso Electoral · Periodo 27-1</span>
   </header>
 
@@ -685,8 +711,8 @@
             <input type="text" id="candNombre" placeholder="EJ. ISABELLA MAPULA ORTIZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
           </div>
           <div>
-            <label for="candTel">Teléfono WhatsApp (10 dígitos)</label>
-            <input type="tel" id="candTel" placeholder="Ej. 6561234567" maxlength="10">
+            <label for="candTel">Teléfono WhatsApp (656 XXX XXXX)</label>
+            <input type="tel" id="candTel" placeholder="Ej. 656 123 4567" maxlength="12" oninput="formatearInputTel(this)">
           </div>
           <div>
             <label for="candFoto">Foto cuadrada 1:1 (JPG o PNG)</label>
@@ -714,24 +740,57 @@
     <p class="leyenda-cargo">Proceso Electoral Periodo 27-1 · Administrado y operado por la <strong>Comisión Electoral</strong>.</p>
   </footer>
 
-  <!-- MODAL CONFIRMACIÓN -->
+  <!-- MODAL CONFIRMACIÓN (BOTÓN VERDE) -->
   <div id="modalConfirmar" class="modal-overlay oculto">
     <div class="modal-card">
       <h3>Confirmar voto</h3>
       <p id="textoModalConfirmar"></p>
-      <p style="font-size:11.5px; font-weight:700; color:#e72125;">Esta acción es definitiva y no se puede modificar.</p>
-      <button type="button" class="btn-critico" onclick="confirmarVotoDefinitivo()">Sí, emitir voto definitivo</button>
+      <p style="font-size:11.5px; font-weight:700; color:#555555;">Esta acción es definitiva y no se puede modificar.</p>
+      <button type="button" class="btn-verde" onclick="confirmarVotoDefinitivo()">Sí, emitir voto definitivo</button>
       <button type="button" class="btn-cristal" onclick="cerrarModal()">No, regresar</button>
     </div>
   </div>
 
-  <!-- PANTALLA DORADA -->
-  <div id="overlayMaquinando" class="overlay-maquinando oculto">
-    <div class="tarjeta-maquinando">
-      <div class="boleta-scan"><div class="laser-dorado"></div></div>
-      <h3 class="titulo-oro" id="textoEstadoOro">SELLANDO VOTO</h3>
-      <p class="subtitulo-oro" id="subtextoEstadoOro">Sincronizando con SISEI...</p>
-      <div class="barra-oro-fondo"><div class="barra-oro-flujo"></div></div>
+  <!-- OVERLAY ANIMADO: MANO + BOLETA → URNA → PALOMITA → PAJARITO VOLANDO -->
+  <div id="overlayAnimacion" class="overlay-maquinando oculto">
+    <div class="tarjeta-animacion">
+      <div class="escena-voto" id="escenaUrna">
+        <svg viewBox="0 0 140 130" width="140" height="130" fill="none">
+          <!-- Mano + Boleta bajando hacia la ranura -->
+          <g class="grupo-mano-boleta">
+            <rect x="49" y="16" width="42" height="48" rx="6" fill="#ffffff" stroke="#0500ff" stroke-width="3"/>
+            <line x1="58" y1="30" x2="82" y2="30" stroke="#0500ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="58" y1="39" x2="76" y2="39" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Mano sosteniendo arriba -->
+            <path d="M54 18 C54 8, 66 5, 70 12 C74 5, 86 8, 86 18 L86 24 L54 24 Z" fill="#0500ff"/>
+          </g>
+          <!-- Urna electoral -->
+          <rect x="20" y="62" width="100" height="58" rx="14" fill="rgba(5,0,255,0.10)" stroke="#0500ff" stroke-width="3.5"/>
+          <rect x="38" y="68" width="64" height="7" rx="3.5" fill="#0500ff"/>
+          <text x="70" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#0500ff">SISEI</text>
+        </svg>
+      </div>
+
+      <div class="escena-voto oculto" id="escenaExito">
+        <svg viewBox="0 0 140 130" width="140" height="130" fill="none">
+          <!-- Palomita verde -->
+          <path class="trazo-paloma" d="M36 68 L60 92 L106 42" stroke="#16a34a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Pajarito que nace de la palomita y sale volando -->
+          <g class="grupo-pajarito">
+            <!-- Cuerpo -->
+            <path d="M46 72 C56 54, 80 54, 92 64 C84 78, 62 84, 46 72 Z" fill="#16a34a"/>
+            <!-- Pico -->
+            <polygon points="90,61 102,64 90,68" fill="#0500ff"/>
+            <!-- Ala animada -->
+            <path class="ala-pajarito" d="M62 64 C66 42, 82 38, 84 56 Z" fill="#34d399"/>
+            <!-- Ojo -->
+            <circle cx="84" cy="62" r="2" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <h3 class="titulo-anim" id="tituloAnim">DEPOSITANDO VOTO</h3>
+      <p class="subtitulo-anim" id="subtituloAnim">Registrando en la urna electrónica...</p>
     </div>
   </div>
 
@@ -777,6 +836,50 @@
       document.getElementById('iconoOjo').innerHTML = esPass
         ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
         : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    }
+
+    function formatearInputTel(input) {
+      let d = input.value.replace(/\D/g, '').slice(0, 10);
+      if (d.length > 6) input.value = `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
+      else if (d.length > 3) input.value = `${d.slice(0, 3)} ${d.slice(3)}`;
+      else input.value = d;
+    }
+
+    // Control de la animación (Urna → Palomita → Pajarito)
+    function mostrarAnimacion(titulo, subtitulo) {
+      document.getElementById('escenaUrna').classList.remove('oculto');
+      document.getElementById('escenaExito').classList.add('oculto');
+      const t = document.getElementById('tituloAnim');
+      t.textContent = titulo;
+      t.classList.remove('verde');
+      document.getElementById('subtituloAnim').textContent = subtitulo;
+      document.getElementById('overlayAnimacion').classList.remove('oculto');
+    }
+
+    function mostrarExitoVuelo(titulo, subtitulo) {
+      return new Promise(resolve => {
+        document.getElementById('escenaUrna').classList.add('oculto');
+        const exito = document.getElementById('escenaExito');
+        exito.classList.remove('oculto');
+        // Reinicia las animaciones SVG
+        const html = exito.innerHTML;
+        exito.innerHTML = "";
+        exito.innerHTML = html;
+
+        const t = document.getElementById('tituloAnim');
+        t.textContent = titulo;
+        t.classList.add('verde');
+        document.getElementById('subtituloAnim').textContent = subtitulo;
+
+        setTimeout(() => {
+          document.getElementById('overlayAnimacion').classList.add('oculto');
+          resolve();
+        }, 2150);
+      });
+    }
+
+    function ocultarAnimacion() {
+      document.getElementById('overlayAnimacion').classList.add('oculto');
     }
 
     async function llamarAPI(payload) {
@@ -1042,10 +1145,7 @@
       const { eleccionId, candNombre } = votoPendiente;
       cerrarModal();
 
-      const overlay = document.getElementById('overlayMaquinando');
-      document.getElementById('textoEstadoOro').textContent = "SELLANDO VOTO";
-      document.getElementById('subtextoEstadoOro').textContent = `Registrando ${eleccionId} en SISEI...`;
-      overlay.classList.remove('oculto');
+      mostrarAnimacion("DEPOSITANDO VOTO", `Insertando tu boleta de ${eleccionId} en la urna...`);
 
       try {
         const data = await llamarAPI({
@@ -1055,13 +1155,17 @@
           eleccionId: eleccionId,
           candidatoNombre: candNombre
         });
-        if (!data.ok) { alert(data.mensaje); return; }
+        if (!data.ok) {
+          ocultarAnimacion();
+          alert(data.mensaje);
+          return;
+        }
+        await mostrarExitoVuelo("¡VOTO REGISTRADO!", "Tu elección fue sellada con éxito");
         volverALista();
         aplicarEstado(data);
       } catch (e) {
+        ocultarAnimacion();
         alert("Error al registrar el voto: " + e.message);
-      } finally {
-        overlay.classList.add('oculto');
       }
     }
 
@@ -1104,10 +1208,7 @@
         respuestas[sub.nombre] = document.getElementById(`subSel${idx}`).value;
       });
 
-      const overlay = document.getElementById('overlayMaquinando');
-      document.getElementById('textoEstadoOro').textContent = "GUARDANDO SONDEO";
-      document.getElementById('subtextoEstadoOro').textContent = "Enviando tus propuestas...";
-      overlay.classList.remove('oculto');
+      mostrarAnimacion("GUARDANDO SONDEO", "Enviando tus propuestas de subdirección...");
 
       try {
         const data = await llamarAPI({
@@ -1116,12 +1217,12 @@
           pin: pinActivo,
           respuestas: respuestas
         });
-        if (!data.ok) { alert(data.mensaje); return; }
+        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
+        await mostrarExitoVuelo("¡PROPUESTAS ENVIADAS!", "Gracias por participar en el sondeo");
         aplicarEstado(data);
       } catch (e) {
+        ocultarAnimacion();
         alert("Error al enviar sondeo: " + e.message);
-      } finally {
-        overlay.classList.add('oculto');
       }
     }
 
@@ -1149,7 +1250,6 @@
 
       const nominales = estado.votosNominales;
 
-      // 1. Conteo por puesto
       contConteo.innerHTML = ELECCIONES_META.map(el => {
         const conteo = {};
         Object.values(nominales).forEach(v => {
@@ -1161,7 +1261,6 @@
         return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${el.id} — ${el.nombre}</div>${filas}</div>`;
       }).join('');
 
-      // 2. Registro público legible por integrante
       const entries = Object.entries(nominales);
       contNominal.innerHTML = entries.length === 0
         ? `<p style="margin:0; font-size:12px; color:#666;">Sin votos registrados.</p>`
@@ -1209,8 +1308,9 @@
         }
         const ganador = ord[0][0];
         const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
+        const telLimpio = cand ? String(cand.tel).replace(/\D/g, '') : '';
         const msg = `¡Felicidades ${ganador}! Has sido electo/a en ${el.nombre} para el Periodo 27-1 mediante SISEI (Comisión Electoral CEFIX).`;
-        const url = `https://wa.me/52${cand ? cand.tel : ''}?text=${encodeURIComponent(msg)}`;
+        const url = `https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`;
         return `<button type="button" class="btn-verde btn-mini" onclick="window.open('${url}','_blank')">WhatsApp ganador ${el.id}: ${ganador}</button>`;
       }).join('');
     }
@@ -1232,10 +1332,7 @@
 
       if (!nombre) { alert("Escribe el nombre del postulante."); return; }
 
-      const overlay = document.getElementById('overlayMaquinando');
-      document.getElementById('textoEstadoOro').textContent = "SUBIENDO CANDIDATO";
-      document.getElementById('subtextoEstadoOro').textContent = "Guardando foto en Drive y registrando en SISEI...";
-      overlay.classList.remove('oculto');
+      mostrarAnimacion("SUBIENDO CANDIDATO", "Guardando foto 1:1 en Drive y registrando...");
 
       try {
         let fotoBase64 = "";
@@ -1252,26 +1349,22 @@
           pin: pinActivo,
           eleccionId, nombre, telefono, fotoBase64, fotoMime
         });
-        if (!data.ok) { alert(data.mensaje); return; }
+        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
 
         document.getElementById('candNombre').value = "";
         document.getElementById('candTel').value = "";
         document.getElementById('candFoto').value = "";
+        await mostrarExitoVuelo("¡CANDIDATO LISTO!", "Ya aparece en la boleta de SISEI");
         aplicarEstado(data);
-        alert("Candidato registrado correctamente.");
       } catch (e) {
+        ocultarAnimacion();
         alert("Error al subir candidato: " + e.message);
-      } finally {
-        overlay.classList.add('oculto');
       }
     }
 
     async function eliminarCandidato(candidatoId) {
       if (!confirm("¿Eliminar este candidato de la boleta?")) return;
-      const overlay = document.getElementById('overlayMaquinando');
-      document.getElementById('textoEstadoOro').textContent = "ELIMINANDO";
-      document.getElementById('subtextoEstadoOro').textContent = "Actualizando boleta...";
-      overlay.classList.remove('oculto');
+      mostrarAnimacion("ELIMINANDO", "Actualizando boleta...");
 
       try {
         const data = await llamarAPI({
@@ -1280,21 +1373,18 @@
           pin: pinActivo,
           candidatoId
         });
+        ocultarAnimacion();
         if (data.ok) aplicarEstado(data);
       } catch (e) {
+        ocultarAnimacion();
         alert("Error: " + e.message);
-      } finally {
-        overlay.classList.add('oculto');
       }
     }
 
     async function adminAccion(subaccion, minutos = 0) {
       if (subaccion === "cerrar" && !confirm("¿Cerrar definitivamente la urna y revelar resultados públicos?")) return;
 
-      const overlay = document.getElementById('overlayMaquinando');
-      document.getElementById('textoEstadoOro').textContent = "ACTUALIZANDO URNA";
-      document.getElementById('subtextoEstadoOro').textContent = "Aplicando cambio en Comisión Electoral...";
-      overlay.classList.remove('oculto');
+      mostrarAnimacion("ACTUALIZANDO URNA", "Aplicando cambio en Comisión Electoral...");
 
       try {
         const data = await llamarAPI({
@@ -1303,12 +1393,12 @@
           pin: pinActivo,
           subaccion, minutos
         });
+        ocultarAnimacion();
         if (!data.ok) { alert(data.mensaje); return; }
         aplicarEstado(data);
       } catch (e) {
+        ocultarAnimacion();
         alert("Error de administrador: " + e.message);
-      } finally {
-        overlay.classList.add('oculto');
       }
     }
 
@@ -1319,10 +1409,7 @@
       const fechaLocal = new Date(val);
       if (isNaN(fechaLocal.getTime())) { alert("Fecha inválida."); return; }
 
-      const overlay = document.getElementById('overlayMaquinando');
-      document.getElementById('textoEstadoOro').textContent = "ACTUALIZANDO RELOJ";
-      document.getElementById('subtextoEstadoOro').textContent = "Guardando nueva fecha de cierre en SISEI...";
-      overlay.classList.remove('oculto');
+      mostrarAnimacion("ACTUALIZANDO RELOJ", "Guardando nueva fecha de cierre en SISEI...");
 
       try {
         const data = await llamarAPI({
@@ -1332,13 +1419,13 @@
           subaccion: "fijarFecha",
           cierreIso: fechaLocal.toISOString()
         });
+        ocultarAnimacion();
         if (!data.ok) { alert(data.mensaje); return; }
         aplicarEstado(data);
         alert("Fecha de cierre actualizada y urna abierta.");
       } catch (e) {
+        ocultarAnimacion();
         alert("Error al actualizar fecha: " + e.message);
-      } finally {
-        overlay.classList.add('oculto');
       }
     }
 
