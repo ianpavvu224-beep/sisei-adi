@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISEI — Sistema Electoral Electrónico Interno | CEFIX</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      background-image: url('fondo-sisei.jpg');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #000000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 16px 36px 16px;
+      gap: 24px;
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        background-size: cover;
+        padding: 24px 14px 32px 14px;
+      }
+    }
+
+    .oculto { display: none !important; }
+
+    /* ENCABEZADO, PANEL Y PIE LIQUID GLASS */
+    .encabezado-logos,
+    .panel,
+    .pie-institucional {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
+      backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 28px;
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.08),
+        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95),
+        inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45),
+        inset 0 0 24px rgba(255, 255, 255, 0.25);
+    }
+
+    .encabezado-logos {
+      min-height: 96px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 24px;
+    }
+
+    .logo-sisei {
+      display: block;
+      max-width: 240px;
+      max-height: 82px;
+      object-fit: contain;
+    }
+
+    .contenido-central {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* BARRA DE SESIÓN */
+    .barra-sesion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      padding-bottom: 12px;
+      gap: 8px;
+    }
+    .acciones-sesion {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .info-usuario strong {
+      font-size: 15px;
+      font-weight: 800;
+      display: block;
+      color: #000000;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .info-usuario span {
+      font-size: 11.5px;
+      color: #333333;
+      font-weight: 600;
+    }
+
+    /* TEMPORIZADOR GRANDE (INTER TABULAR) */
+    .caja-timer {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 20px;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+    }
+    .timer-etiqueta {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #333333;
+      margin-bottom: 4px;
+    }
+    .timer-digitos {
+      font-family: 'Inter', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #000000;
+    }
+    .timer-estado {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .timer-estado.abierta {
+      background: rgba(22, 163, 74, 0.16);
+      color: #15803d;
+      border: 1px solid rgba(22, 163, 74, 0.4);
+    }
+    .timer-estado.inminente,
+    .timer-estado.cerrada {
+      background: rgba(231, 33, 37, 0.14);
+      color: #e72125;
+      border: 1px solid rgba(231, 33, 37, 0.4);
+    }
+
+    /* KPIs GRANDES */
+    .resumen-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .dato-resumen {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 16px;
+      padding: 12px 6px 10px 6px;
+      text-align: center;
+      box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
+    }
+    .dato-resumen strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #000000;
+    }
+    .dato-resumen strong.ok { color: #16a34a; }
+    .dato-resumen strong.azul { color: #0500ff; }
+    .dato-resumen strong.pend { color: #e72125; }
+    .dato-resumen span {
+      display: block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #333333;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* TABS */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 5px;
+      border-radius: 999px;
+    }
+    .nav-tabs.con-admin {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .tab-btn {
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #222222;
+      box-shadow: none;
+    }
+    .tab-btn.activo {
+      background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25);
+    }
+
+    /* PANEL UNIFICADO DE LAS 4 ELECCIONES */
+    .lista-elecciones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fila-eleccion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+    }
+    .fila-eleccion.votada {
+      background: rgba(240, 253, 244, 0.62);
+      border-color: rgba(22, 163, 74, 0.55);
+    }
+    .eleccion-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sigla-badge {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #000000;
+      flex-shrink: 0;
+    }
+    .sigla-equis {
+      display: flex;
+      flex-direction: column;
+      font-size: 7px;
+      line-height: 7px;
+      font-weight: 900;
+      color: #0500ff;
+    }
+    .eleccion-nombre { font-size: 13px; font-weight: 800; color: #111111; line-height: 1.2; }
+    .eleccion-sub { font-size: 11px; font-weight: 600; color: #444444; }
+    .btn-votar-mini { padding: 9px 16px; font-size: 12.5px; flex-shrink: 0; }
+
+    /* BOLETA DE CANDIDATOS (FOTOS 1:1 RECUADRO TRANSPARENTE) */
+    .grid-candidatos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card-candidato {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 20px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), inset 1px 1px 2px rgba(255, 255, 255, 0.85);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card-candidato:hover { transform: translateY(-2px); border-color: rgba(5, 0, 255, 0.55); }
+    .foto-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .foto-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .foto-iniciales { font-size: 30px; font-weight: 900; color: #0500ff; opacity: 0.75; }
+    .candidato-nombre { font-size: 13px; font-weight: 800; color: #000000; line-height: 1.2; }
+
+    /* INPUTS Y SELECTS */
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #111111; }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #000000;
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+      transition: all 0.2s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(5, 0, 255, 0.55);
+      box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 1);
+    }
+
+    /* BOTONES LIQUID GLASS + PUSH SQUISH */
+    @keyframes flujoLiquido {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes destelloCristal {
+      0% { left: -120%; }
+      35%, 100% { left: 140%; }
+    }
+    @keyframes reboteSlime {
+      0%   { transform: scale(0.85, 0.82) translateY(3px); }
+      35%  { transform: scale(1.06, 1.05) translateY(-1px); }
+      62%  { transform: scale(0.96, 0.97) translateY(1px); }
+      82%  { transform: scale(1.02, 1.01) translateY(0); }
+      100% { transform: scale(1, 1) translateY(0); }
+    }
+
+    button {
+      position: relative;
+      overflow: hidden;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    button:hover { transform: scale(1.02) translateY(-1px); filter: brightness(1.04); }
+    button.slime-bounce { animation: reboteSlime 0.52s cubic-bezier(0.25, 1, 0.5, 1); }
+    button:active { animation: none; transform: scale(0.85, 0.82) translateY(3px); transition: transform 0.08s ease-out; filter: brightness(0.94); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; animation: none; }
+
+    .btn-azul {
+      background: linear-gradient(120deg, rgba(5, 0, 255, 0.88), rgba(0, 140, 255, 0.82), rgba(45, 30, 255, 0.9), rgba(5, 0, 255, 0.88));
+      background-size: 250% 250%;
+      animation: flujoLiquido 6s ease infinite;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55);
+    }
+    .btn-verde {
+      background: linear-gradient(120deg, rgba(22, 163, 74, 0.9), rgba(52, 211, 153, 0.85), rgba(16, 185, 129, 0.92));
+      background-size: 250% 250%;
+      animation: flujoLiquido 6s ease infinite;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
+    }
+    .btn-critico {
+      background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125);
+      background-size: 250% 250%;
+      animation: flujoLiquido 6s ease infinite;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45);
+    }
+    .btn-cristal {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: #111111;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+    }
+    .btn-oscuro {
+      background: linear-gradient(135deg, rgba(20, 20, 20, 0.86), rgba(0, 0, 0, 0.76));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .btn-mini { padding: 8px 12px; font-size: 12px; }
+
+    .btn-azul::after, .btn-verde::after, .btn-critico::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-25deg);
+      animation: destelloCristal 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* LISTAS Y TABLAS */
+    .bloque-info {
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bloque-info h4 { margin: 0; font-size: 13.5px; font-weight: 800; color: #0500ff; text-transform: uppercase; }
+    .lista-padron { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .fila-padron {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .badge-voto { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .badge-voto.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
+    .badge-voto.no { background: rgba(0, 0, 0, 0.08); color: #555555; }
+
+    .tabla-nominal { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .tabla-nominal th, .tabla-nominal td { padding: 6px 5px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); text-align: left; }
+    .tabla-nominal th { font-weight: 800; color: #0500ff; }
+
+    /* MODAL CONFIRMACIÓN */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 14, 28, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 24px;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(242, 246, 255, 0.86));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
+    .modal-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.45; }
+
+    /* PIE INSTITUCIONAL */
+    .pie-institucional {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 24px;
+      text-align: center;
+    }
+    .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
+    .leyenda-cargo strong { font-style: normal; font-weight: 800; color: #000000; }
+
+    /* PANTALLA DORADA DE MAQUINADO */
+    @keyframes brilloDorado { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes escanerLaser { 0% { top: 6%; opacity: 0.4; } 50% { top: 88%; opacity: 1; } 100% { top: 6%; opacity: 0.4; } }
+    @keyframes barraCargaOro { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    .overlay-maquinando {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 10, 18, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+    .tarjeta-maquinando {
+      width: 100%;
+      max-width: 330px;
+      padding: 26px 22px;
+      border-radius: 28px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(24, 22, 18, 0.92), rgba(12, 11, 9, 0.96));
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .boleta-scan {
+      position: relative;
+      width: 84px;
+      height: 112px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 215, 0, 0.7);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 240, 170, 0.24));
+      overflow: hidden;
+    }
+    .laser-dorado {
+      position: absolute;
+      left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, transparent, #fff7c2, #ffd700, #fff7c2, transparent);
+      box-shadow: 0 0 14px 3px rgba(255, 215, 0, 0.9);
+      animation: escanerLaser 1.5s ease-in-out infinite;
+    }
+    .titulo-oro {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, #b8860b, #ffd700, #fff4b8, #d4af37);
+      background-size: 250% 250%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloDorado 3s ease infinite;
+    }
+    .subtitulo-oro { margin: 0; font-size: 12.5px; color: rgba(255, 244, 198, 0.85); }
+    .barra-oro-fondo { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 215, 0, 0.16); overflow: hidden; }
+    .barra-oro-flujo { width: 45%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, transparent, #ffd700, #fff4b8); animation: barraCargaOro 1.4s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- ESPACIO PARA LOGO SUPERIOR DE SISEI -->
+  <header class="encabezado-logos">
+    <img src="sisei-logo.png" alt="SISEI" class="logo-sisei" onerror="this.style.display='none'">
+  </header>
+
+  <main class="contenido-central">
+
+    <!-- 1. PANTALLA DE LOGIN -->
+    <section class="panel" id="panelLogin">
+      <div class="caja-timer">
+        <div class="timer-etiqueta">Cierre de votaciones en</div>
+        <div class="timer-digitos" id="timerLogin">--:--:--</div>
+        <div class="timer-estado abierta" id="estadoTimerLogin">● Conectando...</div>
+      </div>
+
+      <div>
+        <label for="loginMatricula">Matrícula interna (Ej. CEFIX-0001)</label>
+        <input type="text" id="loginMatricula" placeholder="CEFIX-0001" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
+      </div>
+      <div>
+        <label for="loginPin">PIN personal (4 dígitos)</label>
+        <input type="password" id="loginPin" placeholder="••••" inputmode="numeric" maxlength="6">
+      </div>
+      <button class="btn-azul" id="btnLogin" onclick="iniciarSesion()">Ingresar a SISEI</button>
+    </section>
+
+    <!-- 2. PANEL PRINCIPAL -->
+    <section class="panel oculto" id="panelPrincipal">
+      <div class="barra-sesion">
+        <div class="info-usuario">
+          <strong id="nombreUsuarioActivo"></strong>
+          <span id="metaUsuarioActivo"></span>
+        </div>
+        <div class="acciones-sesion">
+          <button type="button" class="btn-cristal btn-mini" id="btnSync" onclick="sincronizarEstado()">↻</button>
+          <button type="button" class="btn-critico btn-mini" onclick="cerrarSesion()">Salir</button>
+        </div>
+      </div>
+
+      <!-- TEMPORIZADOR GRANDE -->
+      <div class="caja-timer">
+        <div class="timer-etiqueta">Tiempo restante para el cierre</div>
+        <div class="timer-digitos" id="timerMain">--:--:--</div>
+        <div class="timer-estado abierta" id="estadoTimerMain">● Urna abierta</div>
+      </div>
+
+      <!-- KPIs GRANDES -->
+      <div class="resumen-kpis">
+        <div class="dato-resumen">
+          <strong id="kpiPorcentaje" class="azul">0%</strong>
+          <span>Participación</span>
+        </div>
+        <div class="dato-resumen">
+          <strong id="kpiConteo">0/0</strong>
+          <span>Votantes</span>
+        </div>
+        <div class="dato-resumen">
+          <strong id="kpiQuorum" class="pend">PEND.</strong>
+          <span>Quórum</span>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS -->
+      <nav class="nav-tabs" id="navTabs">
+        <button type="button" class="tab-btn activo" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
+        <button type="button" class="tab-btn" id="tabSubdir" onclick="cambiarVista('subdir')">Subdir.</button>
+        <button type="button" class="tab-btn" id="tabPublico" onclick="cambiarVista('publico')">Público</button>
+        <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
+      </nav>
+
+      <!-- VISTA A: PANEL UNIFICADO DE LAS 4 ELECCIONES -->
+      <div id="vistaVotar">
+        <div id="contenedorListaElecciones" class="lista-elecciones"></div>
+
+        <!-- BOLETA ACTIVA -->
+        <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="tituloBoleta" style="font-size:15px;"></strong>
+            <button type="button" class="btn-cristal btn-mini" onclick="volverALista()">← Volver</button>
+          </div>
+          <div id="gridCandidatos" class="grid-candidatos"></div>
+          <button type="button" class="btn-cristal" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO')">
+            Abstenerme en esta elección
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA B: SONDEO DE SUBDIRECCIONES -->
+      <div id="vistaSubdir" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="bloque-info">
+          <h4>Sondeo de Subdirecciones</h4>
+          <p style="margin:0; font-size:12px; color:#333; line-height:1.45;">
+            Indica quién te gustaría que dirigiera cada subdirección. <strong>Este sondeo es consultivo</strong> y no define automáticamente el nombramiento final.
+          </p>
+        </div>
+        <div id="formSubdirecciones" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <button type="button" class="btn-azul" id="btnGuardarSubdir" onclick="guardarSondeoSubdirecciones()">
+          Enviar propuestas de subdirección
+        </button>
+      </div>
+
+      <!-- VISTA C: TRANSPARENCIA PÚBLICA -->
+      <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="bloque-info">
+          <h4>Padrón en vivo (quiénes ya votaron)</h4>
+          <div id="listaPadronVivo" class="lista-padron"></div>
+        </div>
+        <div class="bloque-info">
+          <h4>Resultados y Voto Nominal</h4>
+          <div id="contenidoResultados"></div>
+        </div>
+      </div>
+
+      <!-- VISTA D: PANEL ADMIN (COMISIÓN ELECTORAL) -->
+      <div id="vistaAdmin" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="bloque-info">
+          <h4>Control de Urna y Reloj (En vivo)</h4>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-azul btn-mini" style="flex:1;" onclick="adminAccion('sumarMinutos', 5)">+5 min</button>
+            <button type="button" class="btn-critico btn-mini" style="flex:1;" onclick="adminAccion('simular10s')">Cerrar en 10s</button>
+          </div>
+          <button type="button" class="btn-critico" onclick="adminAccion('cerrar')">
+            Cerrar Votación y Revelar Resultados
+          </button>
+        </div>
+
+        <div class="bloque-info">
+          <h4>Cierre Oficial y WhatsApp</h4>
+          <div id="adminWhatsappGanadores" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <button type="button" class="btn-oscuro" onclick="descargarActaPDF()">Descargar Acta Oficial (PDF)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE INSTITUCIONAL -->
+  <footer class="pie-institucional">
+    <p class="leyenda-cargo">Sistema administrado y operado a cargo de la <strong>Comisión Electoral</strong>.</p>
+  </footer>
+
+  <!-- MODAL CONFIRMACIÓN -->
+  <div id="modalConfirmar" class="modal-overlay oculto">
+    <div class="modal-card">
+      <h3>Confirmar voto</h3>
+      <p id="textoModalConfirmar"></p>
+      <p style="font-size:11.5px; font-weight:700; color:#e72125;">Esta acción es definitiva y no se puede modificar.</p>
+      <button type="button" class="btn-critico" onclick="confirmarVotoDefinitivo()">Sí, emitir voto definitivo</button>
+      <button type="button" class="btn-cristal" onclick="cerrarModal()">No, regresar</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA DORADA -->
+  <div id="overlayMaquinando" class="overlay-maquinando oculto">
+    <div class="tarjeta-maquinando">
+      <div class="boleta-scan"><div class="laser-dorado"></div></div>
+      <h3 class="titulo-oro" id="textoEstadoOro">SELLANDO VOTO</h3>
+      <p class="subtitulo-oro" id="subtextoEstadoOro">Sincronizando con Google Sheets...</p>
+      <div class="barra-oro-fondo"><div class="barra-oro-flujo"></div></div>
+    </div>
+  </div>
+
+  <script>
+    const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwc3CHxiZTf1lh5V8zuucCw22aPZmCn_TnhP-ct_1onsh01ROAq6Xtw3_DxTt1LgdgY/exec";
+
+    const ELECCIONES_META = [
+      { id: "OP", nombre: "Órgano de Presidencia" },
+      { id: "OV", nombre: "Órgano de Vicepresidencia" },
+      { id: "Di", nombre: "Dirección de Ingeniería" },
+      { id: "DA", nombre: "Dirección de Administración" }
+    ];
+
+    const SUBDIRECCIONES = [
+      "Subdirección de Divulgación y Vinculación Social (SDVS)",
+      "Subdirección de Relaciones Públicas y Mercadotecnia (SRPM)",
+      "Subdirección de Aviónica y Sistemas (SAS)",
+      "Subdirección de Estructuras y Recuperación (SER)",
+      "Subdirección de Seguridad y Operaciones de Campo (SSOC)"
+    ];
+
+    let usuarioActivo = null;
+    let pinActivo = "";
+    let estado = {
+      urnaAbierta: true,
+      segundosRestantes: 0,
+      padron: [],
+      candidatos: [],
+      conteoPorVotante: {},
+      misVotos: {},
+      miSondeo: null,
+      votosNominales: null
+    };
+
+    let eleccionActiva = null;
+    let votoPendiente = null;
+
+    // =========================================================
+    // CONEXIÓN CON GOOGLE APPS SCRIPT
+    // =========================================================
+    async function llamarAPI(payload) {
+      const res = await fetch(URL_SCRIPT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function aplicarEstado(data) {
+      estado.urnaAbierta = Boolean(data.urnaAbierta);
+      estado.segundosRestantes = Number(data.segundosRestantes) || 0;
+      estado.padron = data.padron || [];
+      estado.candidatos = data.candidatos || [];
+      estado.conteoPorVotante = data.conteoPorVotante || {};
+      estado.misVotos = data.misVotos || {};
+      estado.miSondeo = data.miSondeo || null;
+      estado.votosNominales = data.votosNominales || null;
+      renderizarTodo();
+    }
+
+    async function cargarEstadoInicial() {
+      try {
+        const data = await llamarAPI({ accion: "estadoPublico" });
+        aplicarEstado(data);
+      } catch (e) {
+        document.getElementById('estadoTimerLogin').textContent = "● Sin conexión";
+      }
+    }
+
+    async function sincronizarEstado() {
+      const btn = document.getElementById('btnSync');
+      if (btn) { btn.disabled = true; btn.textContent = "..."; }
+      try {
+        if (usuarioActivo) {
+          const data = await llamarAPI({ accion: "login", matricula: usuarioActivo.matricula, pin: pinActivo });
+          if (data.ok) aplicarEstado(data);
+        } else {
+          await cargarEstadoInicial();
+        }
+      } catch (e) {
+        alert("Error al sincronizar: " + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "↻"; }
+      }
+    }
+
+    // =========================================================
+    // RELOJ EN VIVO SINCRONIZADO CON SERVIDOR
+    // =========================================================
+    function formatearTiempo(seg) {
+      const h = String(Math.floor(seg / 3600)).padStart(2, '0');
+      const m = String(Math.floor((seg % 3600) / 60)).padStart(2, '0');
+      const s = String(seg % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function actualizarRelojUI() {
+      const txt = formatearTiempo(Math.max(0, estado.segundosRestantes));
+      document.getElementById('timerLogin').textContent = txt;
+      document.getElementById('timerMain').textContent = txt;
+
+      ['estadoTimerLogin', 'estadoTimerMain'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('abierta', 'inminente', 'cerrada');
+        if (!estado.urnaAbierta) {
+          el.classList.add('cerrada');
+          el.textContent = '● Votación cerrada';
+        } else if (estado.segundosRestantes <= 60) {
+          el.classList.add('inminente');
+          el.textContent = '● Cierre inminente';
+        } else {
+          el.classList.add('abierta');
+          el.textContent = '● Urna abierta';
+        }
+      });
+    }
+
+    setInterval(() => {
+      if (estado.urnaAbierta && estado.segundosRestantes > 0) {
+        estado.segundosRestantes--;
+        actualizarRelojUI();
+        if (estado.segundosRestantes === 0) {
+          sincronizarEstado();
+        }
+      }
+    }, 1000);
+
+    // =========================================================
+    // LOGIN / LOGOUT / VISTAS
+    // =========================================================
+    async function iniciarSesion() {
+      const mat = document.getElementById('loginMatricula').value.trim().toUpperCase();
+      const pin = document.getElementById('loginPin').value.trim();
+      if (!mat || !pin) { alert("Ingresa tu matrícula y PIN."); return; }
+
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.textContent = "Verificando acceso...";
+
+      try {
+        const data = await llamarAPI({ accion: "login", matricula: mat, pin: pin });
+        if (!data.ok) { alert(data.mensaje); return; }
+
+        usuarioActivo = data.usuario;
+        pinActivo = pin;
+        const esAdmin = usuarioActivo.rol === "ADMIN";
+
+        document.getElementById('nombreUsuarioActivo').textContent = usuarioActivo.nombre;
+        document.getElementById('metaUsuarioActivo').textContent = esAdmin ? "COMISIÓN ELECTORAL | ADMIN" : usuarioActivo.matricula;
+
+        const nav = document.getElementById('navTabs');
+        const tabAdmin = document.getElementById('tabAdmin');
+        nav.classList.toggle('con-admin', esAdmin);
+        tabAdmin.classList.toggle('oculto', !esAdmin);
+
+        document.getElementById('panelLogin').classList.add('oculto');
+        document.getElementById('panelPrincipal').classList.remove('oculto');
+        aplicarEstado(data);
+        cambiarVista('votar');
+      } catch (e) {
+        alert("Error de conexión: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ingresar a SISEI";
+      }
+    }
+
+    function cerrarSesion() {
+      usuarioActivo = null;
+      pinActivo = "";
+      eleccionActiva = null;
+      document.getElementById('loginPin').value = "";
+      document.getElementById('panelPrincipal').classList.add('oculto');
+      document.getElementById('panelLogin').classList.remove('oculto');
+      cargarEstadoInicial();
+    }
+
+    function cambiarVista(vista) {
+      ['votar', 'subdir', 'publico', 'admin'].forEach(v => {
+        const cap = v.charAt(0).toUpperCase() + v.slice(1);
+        document.getElementById('vista' + cap).classList.add('oculto');
+        document.getElementById('tab' + cap).classList.remove('activo');
+      });
+      const cap = vista.charAt(0).toUpperCase() + vista.slice(1);
+      document.getElementById('vista' + cap).classList.remove('oculto');
+      document.getElementById('tab' + cap).classList.add('activo');
+      volverALista();
+    }
+
+    // =========================================================
+    // RENDERIZADO
+    // =========================================================
+    function renderizarTodo() {
+      actualizarRelojUI();
+      if (!usuarioActivo) return;
+      renderKPIs();
+      renderListaElecciones();
+      renderSondeoSubdirecciones();
+      renderTransparencia();
+      if (usuarioActivo.rol === "ADMIN") renderAdmin();
+    }
+
+    function renderKPIs() {
+      const total = estado.padron.length || 1;
+      const votantes = Object.keys(estado.conteoPorVotante).filter(id => estado.conteoPorVotante[id] > 0).length;
+      const pct = Math.round((votantes / total) * 100);
+      const quorumValido = votantes >= Math.floor(total / 2) + 1;
+
+      document.getElementById('kpiPorcentaje').textContent = `${pct}%`;
+      document.getElementById('kpiConteo').textContent = `${votantes}/${estado.padron.length}`;
+      const elQ = document.getElementById('kpiQuorum');
+      elQ.textContent = quorumValido ? "VÁLIDO" : "PEND.";
+      elQ.className = quorumValido ? "ok" : "pend";
+    }
+
+    function renderListaElecciones() {
+      const cont = document.getElementById('contenedorListaElecciones');
+      cont.innerHTML = "";
+      const esAdmin = usuarioActivo.rol === "ADMIN";
+
+      ELECCIONES_META.forEach(el => {
+        const yaVoto = Boolean(estado.misVotos[el.id]);
+        const fila = document.createElement('div');
+        fila.className = `fila-eleccion ${yaVoto ? 'votada' : ''}`;
+        fila.innerHTML = `
+          <div class="eleccion-id">
+            <div class="sigla-badge">${el.id}<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
+            <div>
+              <div class="eleccion-nombre">${el.nombre}</div>
+              <div class="eleccion-sub">${yaVoto ? '✓ Voto registrado' : (estado.urnaAbierta ? 'Pendiente de votar' : 'Urna cerrada')}</div>
+            </div>
+          </div>
+          <button type="button" class="${yaVoto ? 'btn-verde' : 'btn-azul'} btn-votar-mini"
+            ${yaVoto || !estado.urnaAbierta || esAdmin ? 'disabled' : ''}
+            onclick="abrirBoleta('${el.id}')">
+            ${yaVoto ? 'Votado' : 'Votar'}
+          </button>
+        `;
+        cont.appendChild(fila);
+      });
+    }
+
+    function abrirBoleta(idEleccion) {
+      eleccionActiva = ELECCIONES_META.find(e => e.id === idEleccion);
+      if (!eleccionActiva) return;
+
+      document.getElementById('contenedorListaElecciones').classList.add('oculto');
+      document.getElementById('contenedorBoleta').classList.remove('oculto');
+      document.getElementById('tituloBoleta').textContent = `${eleccionActiva.id} — ${eleccionActiva.nombre}`;
+
+      const cands = estado.candidatos.filter(c => c.eleccionId === idEleccion);
+      const grid = document.getElementById('gridCandidatos');
+      grid.innerHTML = "";
+
+      cands.forEach(c => {
+        const iniciales = c.nombre.split(' ').slice(0, 2).map(p => p[0]).join('');
+        const card = document.createElement('div');
+        card.className = 'card-candidato';
+        card.onclick = () => abrirModalVoto(c.nombre);
+        card.innerHTML = `
+          <div class="foto-box">
+            ${c.foto ? `<img src="${c.foto}" alt="${c.nombre}">` : `<span class="foto-iniciales">${iniciales}</span>`}
+          </div>
+          <div class="candidato-nombre">${c.nombre}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function volverALista() {
+      eleccionActiva = null;
+      document.getElementById('contenedorBoleta').classList.add('oculto');
+      document.getElementById('contenedorListaElecciones').classList.remove('oculto');
+    }
+
+    function abrirModalVoto(candNombre) {
+      votoPendiente = { eleccionId: eleccionActiva.id, candNombre };
+      document.getElementById('textoModalConfirmar').innerHTML =
+        `¿Confirmas tu voto en <strong>${eleccionActiva.nombre}</strong> por:<br><strong style="color:#0500ff; font-size:15px;">${candNombre}</strong>?`;
+      document.getElementById('modalConfirmar').classList.remove('oculto');
+    }
+
+    function cerrarModal() {
+      votoPendiente = null;
+      document.getElementById('modalConfirmar').classList.add('oculto');
+    }
+
+    async function confirmarVotoDefinitivo() {
+      if (!votoPendiente || !usuarioActivo) return;
+      const { eleccionId, candNombre } = votoPendiente;
+      cerrarModal();
+
+      const overlay = document.getElementById('overlayMaquinando');
+      document.getElementById('textoEstadoOro').textContent = "SELLANDO VOTO";
+      document.getElementById('subtextoEstadoOro').textContent = `Registrando ${eleccionId} en SISEI...`;
+      overlay.classList.remove('oculto');
+
+      try {
+        const data = await llamarAPI({
+          accion: "votar",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          eleccionId: eleccionId,
+          candidatoNombre: candNombre
+        });
+        if (!data.ok) { alert(data.mensaje); return; }
+        volverALista();
+        aplicarEstado(data);
+      } catch (e) {
+        alert("Error al registrar el voto: " + e.message);
+      } finally {
+        overlay.classList.add('oculto');
+      }
+    }
+
+    // =========================================================
+    // SONDEO DE SUBDIRECCIONES
+    // =========================================================
+    function renderSondeoSubdirecciones() {
+      const cont = document.getElementById('formSubdirecciones');
+      cont.innerHTML = "";
+      const yaEnvio = Boolean(estado.miSondeo);
+      const esAdmin = usuarioActivo.rol === "ADMIN";
+
+      SUBDIRECCIONES.forEach((sub, idx) => {
+        const div = document.createElement('div');
+        const opciones = [
+          `<option value="NO PROPONER A NADIE">— No proponer a nadie —</option>`,
+          ...estado.padron.map(p => `<option value="${p.nombre}">${p.nombre}</option>`)
+        ].join('');
+
+        div.innerHTML = `
+          <label for="subSel${idx}">${sub}</label>
+          <select id="subSel${idx}" ${yaEnvio || !estado.urnaAbierta || esAdmin ? 'disabled' : ''}>
+            ${opciones}
+          </select>
+        `;
+        cont.appendChild(div);
+        if (yaEnvio) document.getElementById(`subSel${idx}`).value = estado.miSondeo[sub] || "NO PROPONER A NADIE";
+      });
+
+      const btn = document.getElementById('btnGuardarSubdir');
+      btn.disabled = yaEnvio || !estado.urnaAbierta || esAdmin;
+      btn.textContent = yaEnvio ? "✓ Propuestas enviadas" : "Enviar propuestas de subdirección";
+      btn.className = yaEnvio ? "btn-verde" : "btn-azul";
+    }
+
+    async function guardarSondeoSubdirecciones() {
+      const respuestas = {};
+      SUBDIRECCIONES.forEach((sub, idx) => {
+        respuestas[sub] = document.getElementById(`subSel${idx}`).value;
+      });
+
+      const overlay = document.getElementById('overlayMaquinando');
+      document.getElementById('textoEstadoOro').textContent = "GUARDANDO SONDEO";
+      document.getElementById('subtextoEstadoOro').textContent = "Enviando tus propuestas...";
+      overlay.classList.remove('oculto');
+
+      try {
+        const data = await llamarAPI({
+          accion: "sondeoSubdir",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          respuestas: respuestas
+        });
+        if (!data.ok) { alert(data.mensaje); return; }
+        aplicarEstado(data);
+      } catch (e) {
+        alert("Error al enviar sondeo: " + e.message);
+      } finally {
+        overlay.classList.add('oculto');
+      }
+    }
+
+    // =========================================================
+    // TRANSPARENCIA PÚBLICA
+    // =========================================================
+    function renderTransparencia() {
+      const lista = document.getElementById('listaPadronVivo');
+      lista.innerHTML = estado.padron.map(p => {
+        const n = estado.conteoPorVotante[p.id] || 0;
+        return `
+          <div class="fila-padron">
+            <span><strong>${p.id}</strong> · ${p.nombre}</span>
+            <span class="badge-voto ${n > 0 ? 'si' : 'no'}">${n > 0 ? `✓ ${n}/4` : 'Pendiente'}</span>
+          </div>
+        `;
+      }).join('');
+
+      const res = document.getElementById('contenidoResultados');
+      if (estado.urnaAbierta || !estado.votosNominales) {
+        res.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Los resultados y la tabla nominal completa se harán públicos automáticamente al cerrar la urna.</p>`;
+        return;
+      }
+
+      const nominales = estado.votosNominales;
+      let html = ELECCIONES_META.map(el => {
+        const conteo = {};
+        Object.values(nominales).forEach(v => {
+          if (v[el.id]) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
+        });
+        const filas = Object.entries(conteo).sort((a, b) => b[1] - a[1])
+          .map(([nom, c]) => `<div style="display:flex; justify-content:space-between; font-size:12px;"><span>${nom}</span><strong>${c}</strong></div>`).join('')
+          || `<div style="font-size:12px; color:#666;">Sin votos</div>`;
+        return `<div style="margin-bottom:8px;"><strong style="font-size:12.5px; color:#0500ff;">${el.id} — ${el.nombre}</strong>${filas}</div>`;
+      }).join('');
+
+      const nominalRows = Object.entries(nominales).map(([mat, v]) => `
+        <tr><td><strong>${mat}</strong></td><td>${v.OP || '-'}</td><td>${v.OV || '-'}</td><td>${v.Di || '-'}</td><td>${v.DA || '-'}</td></tr>
+      `).join('');
+
+      html += `
+        <div style="overflow-x:auto; margin-top:8px;">
+          <table class="tabla-nominal">
+            <thead><tr><th>ID</th><th>OP</th><th>OV</th><th>Di</th><th>DA</th></tr></thead>
+            <tbody>${nominalRows || '<tr><td colspan="5">Sin registros</td></tr>'}</tbody>
+          </table>
+        </div>
+      `;
+      res.innerHTML = html;
+    }
+
+    // =========================================================
+    // PANEL ADMIN
+    // =========================================================
+    function renderAdmin() {
+      const waCont = document.getElementById('adminWhatsappGanadores');
+      if (estado.urnaAbierta || !estado.votosNominales) {
+        waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar los avisos de WhatsApp a los ganadores.</p>`;
+        return;
+      }
+
+      waCont.innerHTML = ELECCIONES_META.map(el => {
+        const conteo = {};
+        Object.values(estado.votosNominales).forEach(v => {
+          if (v[el.id] && !v[el.id].startsWith('ABSTENCIÓN')) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
+        });
+        const ord = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
+        if (ord.length === 0) return `<div style="font-size:12px;">${el.id}: Sin votos válidos</div>`;
+        if (ord.length > 1 && ord[0][1] === ord[1][1]) {
+          return `<div style="font-size:12px; color:#e72125; font-weight:700;">${el.id}: Empate técnico (${ord[0][0]} y ${ord[1][0]})</div>`;
+        }
+        const ganador = ord[0][0];
+        const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
+        const msg = `¡Felicidades ${ganador}! Has sido electo/a en ${el.nombre} mediante SISEI (Comisión Electoral CEFIX).`;
+        const url = `https://wa.me/52${cand ? cand.tel : ''}?text=${encodeURIComponent(msg)}`;
+        return `<button type="button" class="btn-verde btn-mini" onclick="window.open('${url}','_blank')">WhatsApp ganador ${el.id}: ${ganador}</button>`;
+      }).join('');
+    }
+
+    async function adminAccion(subaccion, minutos = 0) {
+      if (subaccion === "cerrar" && !confirm("¿Cerrar definitivamente la urna y revelar resultados públicos?")) return;
+
+      const overlay = document.getElementById('overlayMaquinando');
+      document.getElementById('textoEstadoOro').textContent = "ACTUALIZANDO URNA";
+      document.getElementById('subtextoEstadoOro').textContent = "Aplicando cambio en Comisión Electoral...";
+      overlay.classList.remove('oculto');
+
+      try {
+        const data = await llamarAPI({
+          accion: "adminConfig",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          subaccion: subaccion,
+          minutos: minutos
+        });
+        if (!data.ok) { alert(data.mensaje); return; }
+        aplicarEstado(data);
+      } catch (e) {
+        alert("Error de administrador: " + e.message);
+      } finally {
+        overlay.classList.add('oculto');
+      }
+    }
+
+    function descargarActaPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("ACTA OFICIAL DE RESULTADOS — SISEI | CEFIX", 14, 20);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text(`Fecha de emisión: ${new Date().toLocaleString()}`, 14, 28);
+      doc.text(`Comisión Electoral — Participación: ${document.getElementById('kpiConteo').textContent} (${document.getElementById('kpiPorcentaje').textContent})`, 14, 34);
+
+      let y = 46;
+      const nominales = estado.votosNominales || {};
+      ELECCIONES_META.forEach(el => {
+        doc.setFont("helvetica", "bold");
+        doc.text(`${el.id} — ${el.nombre}`, 14, y);
+        y += 6;
+        doc.setFont("helvetica", "normal");
+        const conteo = {};
+        Object.values(nominales).forEach(v => { if (v[el.id]) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1; });
+        const entries = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) { doc.text("- Sin votos registrados", 18, y); y += 6; }
+        entries.forEach(([nom, c]) => { doc.text(`- ${nom}: ${c} voto(s)`, 18, y); y += 6; });
+        y += 4;
+      });
+      doc.save("Acta_Oficial_SISEI_CEFIX.pdf");
+    }
+
+    // Efecto rebote slime
+    document.addEventListener('pointerup', e => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.disabled) return;
+      btn.classList.remove('slime-bounce');
+      void btn.offsetWidth;
+      btn.classList.add('slime-bounce');
+    });
+
+    // Arrancar sincronizando reloj con Google Sheets
+    cargarEstadoInicial();
+  </script>
+</body>
+</html>
