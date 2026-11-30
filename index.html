@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
   <style>
     * { box-sizing: border-box; }
@@ -40,6 +40,7 @@
     }
 
     .oculto { display: none !important; }
+    .precarga-fuente { position: absolute; opacity: 0; pointer-events: none; font-family: 'Blinker', sans-serif; font-weight: 700; }
 
     /* LIQUID GLASS */
     .encabezado-logos,
@@ -136,7 +137,6 @@
       -webkit-text-fill-color: transparent;
       animation: brilloNumeros 5s ease-in-out infinite;
       filter: drop-shadow(0 4px 10px rgba(5, 0, 255, 0.18));
-      transition: transform 0.2s ease;
     }
     .timer-fecha { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #222222; }
     .timer-estado {
@@ -154,7 +154,7 @@
     .timer-estado.abierta { background: rgba(22, 163, 74, 0.16); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.4); }
     .timer-estado.inminente, .timer-estado.cerrada { background: rgba(231, 33, 37, 0.14); color: #e72125; border: 1px solid rgba(231, 33, 37, 0.4); }
 
-    /* KPIs GRANDES CON EFECTO */
+    /* KPIs GRANDES */
     .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .dato-resumen {
       background: rgba(255, 255, 255, 0.45);
@@ -246,7 +246,7 @@
     .eleccion-sub { font-size: 11px; font-weight: 600; color: #444444; }
     .btn-votar-mini { padding: 9px 14px; font-size: 12px; flex-shrink: 0; }
 
-    /* SUBDIRECCIONES CON AIRE */
+    /* SUBDIRECCIONES */
     .lista-subdir { display: flex; flex-direction: column; gap: 14px; }
     .card-subdir {
       background: rgba(255, 255, 255, 0.44);
@@ -262,7 +262,7 @@
     .subdir-tag { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
     .subdir-titulo { font-size: 13px; font-weight: 700; color: #111111; line-height: 1.3; }
 
-    /* BOLETA DE CANDIDATOS Y TARJETAS VERDE/ROJA DE FiDEICO */
+    /* BOLETA DE CANDIDATOS Y TARJETAS VERDE/ROJA (COLORES EXACTOS DE BOTONES) */
     .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .card-candidato {
       background: rgba(255, 255, 255, 0.25);
@@ -277,22 +277,31 @@
       flex-direction: column;
       gap: 8px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), inset 1px 1px 2px rgba(255, 255, 255, 0.85);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
     }
-    .card-candidato:hover { transform: translateY(-2px); border-color: rgba(5, 0, 255, 0.55); }
+    .card-candidato:hover { transform: translateY(-2px); border-color: rgba(5, 0, 255, 0.55); filter: brightness(1.04); }
     .card-candidato.solo-preview { cursor: default; }
-    .card-candidato.solo-preview:hover { transform: none; border-color: rgba(255, 255, 255, 0.72); }
+    .card-candidato.solo-preview:hover { transform: none; filter: none; }
 
     .card-fideico-si {
-      background: linear-gradient(145deg, rgba(22, 163, 74, 0.22), rgba(52, 211, 153, 0.14));
-      border: 1.5px solid rgba(22, 163, 74, 0.65);
+      background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.88), rgba(16, 185, 129, 0.94));
+      background-size: 220% 220%;
+      animation: flujoLiquido 6s ease infinite;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.30), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55);
+      color: #ffffff;
     }
-    .card-fideico-si:hover { border-color: #16a34a; }
+    .card-fideico-si:hover { border-color: #ffffff; }
+
     .card-fideico-no {
-      background: linear-gradient(145deg, rgba(231, 33, 37, 0.20), rgba(255, 71, 75, 0.12));
-      border: 1.5px solid rgba(231, 33, 37, 0.62);
+      background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125);
+      background-size: 220% 220%;
+      animation: flujoLiquido 6s ease infinite;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 12px 24px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45);
+      color: #ffffff;
     }
-    .card-fideico-no:hover { border-color: #e72125; }
+    .card-fideico-no:hover { border-color: #ffffff; }
 
     .fideico-icono-box {
       width: 100%;
@@ -302,13 +311,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       padding: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
     }
-    .fideico-icono-box.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
-    .fideico-icono-box.no { background: rgba(231, 33, 37, 0.15); color: #dc2626; }
-    .fideico-grande { font-size: 38px; font-weight: 900; line-height: 1; }
-    .fideico-sub { font-size: 11px; font-weight: 700; opacity: 0.9; line-height: 1.25; }
+    .fideico-grande { font-size: 40px; font-weight: 900; line-height: 1; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); }
+    .fideico-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.25; text-transform: uppercase; }
+    .fideico-titulo-card { font-size: 11.5px; font-weight: 800; color: #ffffff; line-height: 1.2; text-transform: uppercase; padding: 2px 0; }
 
     .foto-box {
       width: 100%;
@@ -338,12 +349,12 @@
 
     .contexto-boleta {
       font-size: 12px;
-      color: #222222;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      padding: 10px 12px;
-      border-radius: 14px;
-      line-height: 1.45;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      padding: 12px 14px;
+      border-radius: 16px;
+      line-height: 1.48;
       text-align: center;
     }
 
@@ -531,7 +542,7 @@
     .nominal-linea { display: flex; justify-content: space-between; gap: 8px; color: #222222; }
     .nominal-linea b { color: #0500ff; flex-shrink: 0; }
 
-    /* MODAL CONFIRMACIÓN CENTRADO LIQUID GLASS */
+    /* MODAL CONFIRMACIÓN CENTRADO + FOTO 1:1 */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -550,15 +561,26 @@
       padding: 24px;
       border-radius: 26px;
       text-align: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(242, 246, 255, 0.86));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(242, 246, 255, 0.88));
       border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
     }
+    .modal-card button { width: 100%; }
     .modal-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
     .modal-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.45; }
+    .modal-foto-wrap {
+      width: 104px;
+      height: 104px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid rgba(5, 0, 255, 0.28);
+      box-shadow: 0 10px 22px rgba(5, 0, 255, 0.14);
+    }
+    .modal-foto-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* PIE INSTITUCIONAL */
     .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 24px; text-align: center; }
@@ -566,9 +588,7 @@
     .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
     .leyenda-cargo strong { font-style: normal; font-weight: 800; color: #000000; }
 
-    /* =========================================================
-       ANIMACIÓN: URNA MINIMALISTA → COHETE PLASMA → SELLO VERDE ✓
-       ========================================================= */
+    /* ANIMACIÓN: URNA MINIMALISTA → COHETE PLASMA → SELLO VERDE ✓ */
     .overlay-maquinando {
       position: fixed;
       inset: 0;
@@ -589,9 +609,7 @@
       text-align: center;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 243, 255, 0.85));
       border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.34),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -610,7 +628,6 @@
     .titulo-anim.verde { color: #15803d; }
     .subtitulo-anim { margin: 0; font-size: 12.5px; font-weight: 600; color: #334155; }
 
-    /* FASE 1: Urna Minimalista */
     @keyframes boletaEntrando {
       0%   { transform: translateY(-22px); opacity: 0; }
       20%  { transform: translateY(-10px); opacity: 1; }
@@ -622,10 +639,9 @@
       0%, 30%, 100% { opacity: 0.25; }
       65%           { opacity: 0.9; }
     }
-    .boleta-bajando { animation: boletaEntrando 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-    .ranura-pulso   { animation: pulsoLinea 1.5s ease-in-out infinite; }
+    .boleta-bajando { animation: boletaEntrando 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .ranura-pulso   { animation: pulsoLinea 1.3s ease-in-out infinite; }
 
-    /* FASE 2: Cohete metálico + plasma → Sello verde ✓ */
     @keyframes ignicionCohete {
       0%   { transform: translateY(24px) scale(0.85); opacity: 0; }
       14%  { transform: translateY(6px) scale(1); opacity: 1; }
@@ -667,19 +683,20 @@
       100%    { opacity: 0; transform: scale(1.65); }
     }
 
-    .cohete-vuelo { transform-origin: 110px 95px; animation: ignicionCohete 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
+    .cohete-vuelo { transform-origin: 110px 95px; animation: ignicionCohete 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
     .flama-plasma { transform-origin: 110px 124px; animation: llamaPlasma 0.14s ease-in-out infinite; }
-    .estela-vuelo { transform-origin: 110px 150px; animation: estelaLuz 1.25s ease-out forwards; }
-    .chispa-item  { animation: chispasDespegue 1.15s ease-out forwards; }
-    .sello-grupo  { transform-origin: 110px 90px; animation: aparecerSello 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .check-path   { stroke-dasharray: 80; stroke-dashoffset: 80; animation: trazoCheck 1.35s ease-out forwards; }
-    .onda-check   { transform-origin: 110px 90px; animation: ondaSello 1.5s ease-out forwards; }
+    .estela-vuelo { transform-origin: 110px 150px; animation: estelaLuz 1.05s ease-out forwards; }
+    .chispa-item  { animation: chispasDespegue 0.95s ease-out forwards; }
+    .sello-grupo  { transform-origin: 110px 90px; animation: aparecerSello 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .check-path   { stroke-dasharray: 80; stroke-dashoffset: 80; animation: trazoCheck 1.15s ease-out forwards; }
+    .onda-check   { transform-origin: 110px 90px; animation: ondaSello 1.25s ease-out forwards; }
   </style>
 </head>
 <body>
+  <span class="precarga-fuente" aria-hidden="true">SISEI CEFIX</span>
 
   <header class="encabezado-logos">
-    <img src="LOGO-SISEI.png" alt="SISEI" class="logo-sisei" onerror="const r=['LOGO-SISEI.PNG','sisei-logo.png','LOGO-SISEI.JPG']; const i=Number(this.dataset.i||0); if(i<r.length){this.dataset.i=i+1; this.src=r[i];}else{this.style.display='none';}">
+    <img src="logo-sisei.png" alt="SISEI" class="logo-sisei" onerror="const r=['logo-sisei.jpg','LOGO-SISEI.png','LOGO-SISEI.JPG']; const i=Number(this.dataset.i||0); if(i<r.length){this.dataset.i=i+1; this.src=r[i];}else{this.style.display='none';}">
     <span class="badge-periodo">Proceso Electoral · Periodo 27-1</span>
   </header>
 
@@ -757,7 +774,7 @@
         <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
       </nav>
 
-      <!-- VISTA A: LAS 4 ELECCIONES + VALIDACIÓN FiDEICO (MISMO FORMATO) -->
+      <!-- VISTA A: LAS 4 ELECCIONES + VALIDACIÓN FiDEICO -->
       <div id="vistaVotar">
         <div id="contenedorListaElecciones" class="lista-elecciones"></div>
 
@@ -771,7 +788,7 @@
           </div>
           <div id="contextoBoleta" class="contexto-boleta oculto"></div>
           <div id="gridCandidatos" class="grid-candidatos"></div>
-          <button type="button" class="btn-cristal" id="btnAbstenerse" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO')">
+          <button type="button" class="btn-cristal" id="btnAbstenerse" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO', '')">
             Abstenerme en esta elección
           </button>
         </div>
@@ -869,10 +886,13 @@
     <p class="leyenda-cargo">Proceso Electoral Periodo 27-1 · Administrado y operado por la <strong>Comisión Electoral</strong>.</p>
   </footer>
 
-  <!-- MODAL CONFIRMACIÓN CENTRADO LIQUID GLASS -->
+  <!-- MODAL CONFIRMACIÓN CENTRADO CON FOTO -->
   <div id="modalConfirmar" class="modal-overlay oculto">
     <div class="modal-card">
       <h3>Confirmar voto</h3>
+      <div id="modalFotoWrap" class="modal-foto-wrap oculto">
+        <img id="modalFotoImg" src="" alt="Candidato">
+      </div>
       <p id="textoModalConfirmar"></p>
       <p style="font-size:11.5px; font-weight:700; color:#555555;">Esta acción es definitiva y no se puede modificar.</p>
       <button type="button" class="btn-verde" onclick="confirmarVotoDefinitivo()">Sí, emitir voto definitivo</button>
@@ -883,8 +903,6 @@
   <!-- OVERLAY ANIMACIÓN: URNA MINIMALISTA → COHETE PLASMA → SELLO VERDE ✓ -->
   <div id="overlayAnimacion" class="overlay-maquinando oculto">
     <div class="tarjeta-animacion">
-
-      <!-- FASE 1: URNA MINIMALISTA -->
       <div class="escena-voto" id="escenaUrna">
         <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
           <defs>
@@ -892,10 +910,8 @@
               <rect x="45" y="0" width="130" height="86" />
             </clipPath>
           </defs>
-
           <rect x="46" y="84" width="128" height="72" rx="18" fill="rgba(255,255,255,0.65)" stroke="rgba(5,0,255,0.22)" stroke-width="1.8" />
           <line x1="74" y1="86" x2="146" y2="86" stroke="#0500ff" stroke-width="3.5" stroke-linecap="round" class="ranura-pulso" />
-
           <g clip-path="url(#clipBoletaUrna)">
             <g class="boleta-bajando">
               <rect x="84" y="34" width="52" height="54" rx="8" fill="#ffffff" stroke="rgba(5,0,255,0.35)" stroke-width="1.6" />
@@ -906,7 +922,6 @@
         </svg>
       </div>
 
-      <!-- FASE 2: COHETE METÁLICO CON PLASMA → SELLO VERDE ✓ -->
       <div class="escena-voto oculto" id="escenaExito">
         <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
           <defs>
@@ -936,7 +951,6 @@
           </defs>
 
           <rect class="estela-vuelo" x="103" y="24" width="14" height="136" rx="7" fill="url(#estelaGrad)" filter="blur(4px)" />
-
           <circle class="chispa-item" cx="98" cy="128" r="2.6" fill="#38bdf8" style="animation-delay:0.05s" />
           <circle class="chispa-item" cx="122" cy="130" r="2.4" fill="#0500ff" style="animation-delay:0.12s" />
           <circle class="chispa-item" cx="106" cy="136" r="2.2" fill="#ffffff" style="animation-delay:0.18s" />
@@ -1004,6 +1018,7 @@
 
     let eleccionActiva = null;
     let votoPendiente = null;
+    const cacheImagenes = {};
 
     function togglePin() {
       const inp = document.getElementById('loginPin');
@@ -1054,7 +1069,7 @@
         setTimeout(() => {
           document.getElementById('overlayAnimacion').classList.add('oculto');
           resolve();
-        }, 2350);
+        }, 1600);
       });
     }
 
@@ -1083,10 +1098,28 @@
       estado.miVotoFideico = data.miVotoFideico || null;
       estado.conteoFideico = data.conteoFideico || null;
       estado.votosNominales = data.votosNominales || null;
+      try {
+        localStorage.setItem('sisei_cache_timer', JSON.stringify({
+          urnaAbierta: estado.urnaAbierta,
+          cierreIso: estado.cierreIso
+        }));
+      } catch (e) {}
       renderizarTodo();
     }
 
     async function cargarEstadoInicial() {
+      // Pintado instantáneo desde caché mientras responde Google Apps Script
+      try {
+        const cached = JSON.parse(localStorage.getItem('sisei_cache_timer') || 'null');
+        if (cached && cached.cierreIso) {
+          const rest = Math.max(0, Math.floor((new Date(cached.cierreIso).getTime() - Date.now()) / 1000));
+          estado.cierreIso = cached.cierreIso;
+          estado.segundosRestantes = rest;
+          estado.urnaAbierta = cached.urnaAbierta && rest > 0;
+          actualizarRelojUI();
+        }
+      } catch (e) {}
+
       try {
         const data = await llamarAPI({ accion: "estadoPublico" });
         aplicarEstado(data);
@@ -1187,6 +1220,8 @@
         document.getElementById('panelPrincipal').classList.remove('oculto');
         aplicarEstado(data);
         cambiarVista('votar');
+
+        if (esAdmin) precargarPlantillas();
       } catch (e) {
         alert("Error de conexión: " + e.message);
       } finally {
@@ -1275,7 +1310,7 @@
         cont.appendChild(fila);
       });
 
-      // Fila de Validación FiDEICO con el mismo formato
+      // Fila de Validación FiDEICO (sin "Fi")
       const yaVotoFid = Boolean(estado.miVotoFideico);
       const fidDisabled = esAdmin ? false : (yaVotoFid || !estado.urnaAbierta);
       const fidTexto = esAdmin ? 'Vista previa' : (yaVotoFid ? 'Votado' : 'Votar');
@@ -1285,10 +1320,9 @@
       filaFid.className = `fila-eleccion ${yaVotoFid ? 'votada' : ''}`;
       filaFid.innerHTML = `
         <div class="eleccion-id">
-          <div class="sigla-badge">Fi<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
           <div>
-            <div class="eleccion-nombre">Validación · FiDEICO</div>
-            <div class="eleccion-sub">${esAdmin ? 'Revisar boleta de consenso' : (yaVotoFid ? '✓ Validación registrada' : (estado.urnaAbierta ? 'Mayoría simple (50% + 1)' : 'Urna cerrada'))}</div>
+            <div class="eleccion-nombre">Validación · Unidad Financiera (FiDEICO)</div>
+            <div class="eleccion-sub">${esAdmin ? 'Revisar boleta de ratificación' : (yaVotoFid ? '✓ Validación registrada' : (estado.urnaAbierta ? 'Mayoría simple (50% + 1)' : 'Urna cerrada'))}</div>
           </div>
         </div>
         <button type="button" class="${fidClase} btn-votar-mini" ${fidDisabled ? 'disabled' : ''} onclick="abrirBoletaFideico()">
@@ -1323,10 +1357,10 @@
         const iniciales = c.nombre.split(' ').slice(0, 2).map(p => p[0]).join('');
         const card = document.createElement('div');
         card.className = `card-candidato ${esAdmin ? 'solo-preview' : ''}`;
-        if (!esAdmin) card.onclick = () => abrirModalVoto(c.nombre);
+        if (!esAdmin) card.onclick = () => abrirModalVoto(c.nombre, c.foto || '');
         card.innerHTML = `
           <div class="foto-box">
-            ${c.foto ? `<img src="${c.foto}" alt="${c.nombre}">` : `<span class="foto-iniciales">${iniciales}</span>`}
+            ${c.foto ? `<img src="${c.foto}" alt="${c.nombre}" loading="lazy">` : `<span class="foto-iniciales">${iniciales}</span>`}
           </div>
           <div class="candidato-nombre">${c.nombre}</div>
         `;
@@ -1335,45 +1369,43 @@
     }
 
     function abrirBoletaFideico() {
-      eleccionActiva = { id: "Fi", nombre: "Validación · FiDEICO", esFideico: true };
+      eleccionActiva = { id: "Fi", nombre: "Validación FiDEICO", esFideico: true };
       const esAdmin = usuarioActivo.rol === "ADMIN";
 
       document.getElementById('contenedorListaElecciones').classList.add('oculto');
       document.getElementById('contenedorBoleta').classList.remove('oculto');
-      document.getElementById('tituloBoleta').textContent = `Fi — Validación FiDEICO`;
+      document.getElementById('tituloBoleta').textContent = `Validación FiDEICO`;
       document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
       document.getElementById('btnAbstenerse').classList.toggle('oculto', esAdmin);
 
       const ctxEl = document.getElementById('contextoBoleta');
-      ctxEl.innerHTML = `¿Estás de acuerdo con que <strong>IAN PABLO REYES RAMÍREZ</strong> continúe al frente de la dirección de <strong>FiDEICO</strong>?<br><em>Se requiere <strong>mayoría simple</strong> (50% + 1).</em>`;
+      ctxEl.innerHTML = `<strong>Consulta de Ratificación:</strong> ¿Aprueba usted la continuidad de <strong>IAN PABLO REYES RAMÍREZ</strong> al frente de la Dirección de la Unidad Financiera (<strong>FiDEICO</strong>) para el Periodo 27-1?<br><em>Se requiere <strong>mayoría simple</strong> (50% + 1 de los votos emitidos).</em>`;
       ctxEl.classList.remove('oculto');
 
       const grid = document.getElementById('gridCandidatos');
       grid.innerHTML = "";
 
-      // Recuadro VERDE: Sí quiero que siga
       const cardSi = document.createElement('div');
       cardSi.className = `card-candidato card-fideico-si ${esAdmin ? 'solo-preview' : ''}`;
       if (!esAdmin) cardSi.onclick = () => abrirModalFideico('MANTENER A IAN PABLO REYES RAMÍREZ');
       cardSi.innerHTML = `
-        <div class="fideico-icono-box si">
+        <div class="fideico-icono-box">
           <span class="fideico-grande">✓</span>
-          <span class="fideico-sub">SÍ, QUE SIGA</span>
+          <span class="fideico-sub">RATIFICAR CONTINUIDAD</span>
         </div>
-        <div class="candidato-nombre" style="color:#15803d;">QUE CONTINÚE IAN PABLO</div>
+        <div class="fideico-titulo-card">MANTENER DIRECCIÓN ACTUAL</div>
       `;
       grid.appendChild(cardSi);
 
-      // Recuadro ROJO: No quiero, quiero un cambio
       const cardNo = document.createElement('div');
       cardNo.className = `card-candidato card-fideico-no ${esAdmin ? 'solo-preview' : ''}`;
       if (!esAdmin) cardNo.onclick = () => abrirModalFideico('SOLICITAR CAMBIO DE DIRECCIÓN');
       cardNo.innerHTML = `
-        <div class="fideico-icono-box no">
+        <div class="fideico-icono-box">
           <span class="fideico-grande">✕</span>
-          <span class="fideico-sub">NO, QUIERO UN CAMBIO</span>
+          <span class="fideico-sub">RENOVAR DIRECCIÓN</span>
         </div>
-        <div class="candidato-nombre" style="color:#dc2626;">CAMBIO DE DIRECCIÓN</div>
+        <div class="fideico-titulo-card">SOLICITAR CAMBIO DE TITULAR</div>
       `;
       grid.appendChild(cardNo);
     }
@@ -1384,12 +1416,23 @@
       document.getElementById('contenedorListaElecciones').classList.remove('oculto');
     }
 
-    function abrirModalVoto(candNombre) {
+    function abrirModalVoto(candNombre, fotoUrl = '') {
       if (eleccionActiva && eleccionActiva.esFideico) {
         abrirModalFideico(candNombre);
         return;
       }
       votoPendiente = { tipo: "eleccion", eleccionId: eleccionActiva.id, candNombre };
+
+      const wrap = document.getElementById('modalFotoWrap');
+      const img = document.getElementById('modalFotoImg');
+      if (fotoUrl) {
+        img.src = fotoUrl;
+        wrap.classList.remove('oculto');
+      } else {
+        img.src = "";
+        wrap.classList.add('oculto');
+      }
+
       document.getElementById('textoModalConfirmar').innerHTML =
         `¿Confirmas tu voto en <strong>${eleccionActiva.nombre}</strong> por:<br><strong style="color:#0500ff; font-size:15px;">${candNombre}</strong>?`;
       document.getElementById('modalConfirmar').classList.remove('oculto');
@@ -1397,8 +1440,9 @@
 
     function abrirModalFideico(decision) {
       votoPendiente = { tipo: "fideico", decision };
+      document.getElementById('modalFotoWrap').classList.add('oculto');
       document.getElementById('textoModalConfirmar').innerHTML =
-        `¿Confirmas tu voto en la <strong>Validación de FiDEICO</strong>?<br><strong style="color:#0500ff; font-size:14.5px;">${decision}</strong>`;
+        `¿Confirma su determinación en la <strong>Consulta de Ratificación FiDEICO</strong>?<br><strong style="color:#0500ff; font-size:14.5px;">${decision}</strong>`;
       document.getElementById('modalConfirmar').classList.remove('oculto');
     }
 
@@ -1413,7 +1457,7 @@
       cerrarModal();
 
       if (pendiente.tipo === "fideico") {
-        mostrarAnimacion("REGISTRANDO VALIDACIÓN", "Guardando consenso de FiDEICO...");
+        mostrarAnimacion("REGISTRANDO VALIDACIÓN", "Guardando consenso oficial de FiDEICO...");
         try {
           const data = await llamarAPI({
             accion: "votarFideico",
@@ -1553,14 +1597,14 @@
       const totalFid = fid.MANTENER + fid.CAMBIO;
       let veredictoFid = "Sin votos registrados";
       if (totalFid > 0) {
-        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Continúa IAN PABLO REYES RAMÍREZ";
-        else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Mayoría simple: Se aprueba CAMBIO de dirección";
+        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Ratificada continuidad de IAN PABLO REYES RAMÍREZ";
+        else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Mayoría simple: Se aprueba renovación de la Dirección FiDEICO";
         else veredictoFid = "Empate técnico (sin mayoría simple)";
       }
       contFideico.innerHTML = `
         <div class="card-resultado-puesto">
-          <div class="res-fila"><span>Sí, que continúe Ian Pablo</span><span class="res-votos-pill">${fid.MANTENER} ${fid.MANTENER === 1 ? 'voto' : 'votos'}</span></div>
-          <div class="res-fila"><span>No, solicitar cambio de dirección</span><span class="res-votos-pill">${fid.CAMBIO} ${fid.CAMBIO === 1 ? 'voto' : 'votos'}</span></div>
+          <div class="res-fila"><span>Ratificar continuidad (Dirección actual)</span><span class="res-votos-pill">${fid.MANTENER} ${fid.MANTENER === 1 ? 'voto' : 'votos'}</span></div>
+          <div class="res-fila"><span>Renovar dirección (Cambio de titular)</span><span class="res-votos-pill">${fid.CAMBIO} ${fid.CAMBIO === 1 ? 'voto' : 'votos'}</span></div>
           <div style="font-size:11.5px; font-weight:800; color:#15803d; margin-top:4px;">${veredictoFid}</div>
         </div>
       `;
@@ -1617,7 +1661,6 @@
         return `<button type="button" class="btn-verde btn-mini" onclick="notificarGanadorConConstancia('${el.id}','${el.nombre}','${ganador}',${votosGanador},'${telLimpio}')">Constancia y WhatsApp ${el.id}: ${ganador}</button>`;
       }).join('');
 
-      // Botón de Constancia FiDEICO (solo si se ratifica por mayoría simple)
       const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
       const totalFid = fid.MANTENER + fid.CAMBIO;
       if (fid.MANTENER > fid.CAMBIO) {
@@ -1632,18 +1675,29 @@
     }
 
     function cargarImagenSeguro(rutas) {
+      const clave = rutas[0];
+      if (cacheImagenes[clave]) return Promise.resolve(cacheImagenes[clave]);
       return new Promise((resolve) => {
         let idx = 0;
         const intentar = () => {
           if (idx >= rutas.length) { resolve(null); return; }
           const img = new Image();
           img.crossOrigin = "anonymous";
-          img.onload = () => resolve(img);
+          img.onload = () => { cacheImagenes[clave] = img; resolve(img); };
           img.onerror = () => { idx++; intentar(); };
           img.src = rutas[idx];
         };
         intentar();
       });
+    }
+
+    function precargarPlantillas() {
+      cargarImagenSeguro(['constancia-de-resultados-plantilla.png', 'constancia-de-resultados-plantilla.jpg']);
+      ['OP', 'OV', 'Di', 'DA', 'Fi'].forEach(id => cargarImagenSeguro([`logo-${id}.png`, `logo-${id}.jpg`]));
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('700 48px "Blinker"');
+        document.fonts.load('500 20px "Inter"');
+      }
     }
 
     function dibujarFechaNombreYSello(ctx, w, h, nombre, votos, totalVotos) {
@@ -1655,11 +1709,11 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#111111';
-      ctx.font = `500 ${Math.round(h * 0.0145)}px Inter, sans-serif`;
+      ctx.font = `500 ${Math.round(h * 0.0145)}px "Inter", sans-serif`;
       ctx.fillText(fechaTexto, w * 0.50, h * 0.166);
 
-      // Nombre auto-adaptado al recuadro negro (Blinker Bold)
-      const maxAnchoNombre = w * 0.52;
+      // Nombre auto-adaptado al recuadro negro en BLINKER BOLD
+      const maxAnchoNombre = w * 0.54;
       const palabras = String(nombre).trim().toUpperCase().split(/\s+/);
       let lineas = [palabras.join(' ')];
       if (palabras.length >= 3) {
@@ -1667,65 +1721,117 @@
         lineas = [palabras.slice(0, mitad).join(' '), palabras.slice(mitad).join(' ')];
       }
 
-      let fontSize = Math.round(h * (lineas.length === 1 ? 0.052 : 0.044));
+      let fontSize = Math.round(h * (lineas.length === 1 ? 0.056 : 0.046));
       const minFontSize = Math.round(h * 0.022);
       while (fontSize > minFontSize) {
-        ctx.font = `700 ${fontSize}px Blinker, sans-serif`;
+        ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
         if (lineas.every(l => ctx.measureText(l).width <= maxAnchoNombre)) break;
         fontSize -= 2;
       }
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = `700 ${fontSize}px Blinker, sans-serif`;
+      ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
       const centroYNombre = h * 0.415;
       if (lineas.length === 1) {
         ctx.fillText(lineas[0], w * 0.50, centroYNombre);
       } else {
-        const salto = fontSize * 1.04;
+        const salto = fontSize * 0.96;
         ctx.fillText(lineas[0], w * 0.50, centroYNombre - salto * 0.5);
         ctx.fillText(lineas[1], w * 0.50, centroYNombre + salto * 0.5);
       }
 
-      // Sello oficial estampado SISEI + votos
+      // SELLO OFICIAL VERTICAL DORADO METÁLICO (ESCUDO RECTANGULAR)
       ctx.save();
-      ctx.translate(w * 0.785, h * 0.617);
-      ctx.rotate(-0.18);
+      const sw = w * 0.165;
+      const sh = h * 0.155;
+      const sx = w * 0.785;
+      const sy = h * 0.616;
+      ctx.translate(sx, sy);
 
-      const r = w * 0.095;
-      ctx.strokeStyle = 'rgba(5, 0, 255, 0.85)';
-      ctx.fillStyle = 'rgba(5, 0, 255, 0.05)';
-      ctx.lineWidth = Math.max(3, w * 0.0045);
+      const oroGrad = ctx.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2);
+      oroGrad.addColorStop(0, '#8a6200');
+      oroGrad.addColorStop(0.25, '#e8c45e');
+      oroGrad.addColorStop(0.5, '#fff4bd');
+      oroGrad.addColorStop(0.75, '#c89b2b');
+      oroGrad.addColorStop(1, '#785200');
+
+      const oroOscuro = ctx.createLinearGradient(0, -sh / 2, 0, sh / 2);
+      oroOscuro.addColorStop(0, '#5c3f00');
+      oroOscuro.addColorStop(1, '#2b1d00');
+
+      // Escudo vertical con punta inferior suave
+      const x0 = -sw / 2, y0 = -sh / 2, rC = sw * 0.1;
       ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.moveTo(x0 + rC, y0);
+      ctx.lineTo(x0 + sw - rC, y0);
+      ctx.quadraticCurveTo(x0 + sw, y0, x0 + sw, y0 + rC);
+      ctx.lineTo(x0 + sw, y0 + sh * 0.78);
+      ctx.lineTo(0, y0 + sh);
+      ctx.lineTo(x0, y0 + sh * 0.78);
+      ctx.lineTo(x0, y0 + rC);
+      ctx.quadraticCurveTo(x0, y0, x0 + rC, y0);
+      ctx.closePath();
+
+      ctx.shadowColor = 'rgba(138, 98, 0, 0.32)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = oroGrad;
       ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // Borde interior dorado fino
+      ctx.lineWidth = Math.max(2, w * 0.003);
+      ctx.strokeStyle = '#fff8d6';
       ctx.stroke();
 
-      ctx.lineWidth = Math.max(1.5, w * 0.002);
+      ctx.save();
+      ctx.scale(0.89, 0.90);
+      ctx.lineWidth = Math.max(1.2, w * 0.0018);
+      ctx.strokeStyle = 'rgba(92, 63, 0, 0.55)';
+      ctx.stroke();
+      ctx.restore();
+
+      // Contenido del sello
+      ctx.fillStyle = oroOscuro;
+      ctx.font = `900 ${Math.round(sw * 0.14)}px "Inter", sans-serif`;
+      ctx.fillText('★', 0, -sh * 0.34);
+
+      ctx.font = `900 ${Math.round(sw * 0.105)}px "Inter", sans-serif`;
+      ctx.fillText('VALIDADO SISEI', 0, -sh * 0.19);
+
+      // Línea divisoria
+      ctx.strokeStyle = 'rgba(92, 63, 0, 0.45)';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(0, 0, r * 0.86, 0, Math.PI * 2);
+      ctx.moveTo(-sw * 0.32, -sh * 0.10);
+      ctx.lineTo(sw * 0.32, -sh * 0.10);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(5, 0, 255, 0.92)';
-      ctx.font = `900 ${Math.round(r * 0.20)}px Inter, sans-serif`;
-      ctx.fillText('OFICIAL · SISEI', 0, -r * 0.36);
+      ctx.fillStyle = '#1f1500';
+      ctx.font = `700 ${Math.round(sw * 0.24)}px "Blinker", sans-serif`;
+      ctx.fillText(`${votos} ${votos === 1 ? 'VOTO' : 'VOTOS'}`, 0, sh * 0.06);
 
-      ctx.font = `900 ${Math.round(r * 0.34)}px Blinker, sans-serif`;
-      ctx.fillText(`${votos} ${votos === 1 ? 'VOTO' : 'VOTOS'}`, 0, r * 0.02);
+      ctx.fillStyle = '#4a3300';
+      ctx.font = `700 ${Math.round(sw * 0.095)}px "Inter", sans-serif`;
+      ctx.fillText(`DE ${totalVotos} EMITIDOS`, 0, sh * 0.21);
 
-      ctx.font = `700 ${Math.round(r * 0.165)}px Inter, sans-serif`;
-      ctx.fillText(`DE ${totalVotos} EMITIDOS`, 0, r * 0.32);
+      ctx.font = `800 ${Math.round(sw * 0.09)}px "Inter", sans-serif`;
+      ctx.fillText('PERIODO 27-1', 0, sh * 0.33);
 
-      ctx.font = `800 ${Math.round(r * 0.15)}px Inter, sans-serif`;
-      ctx.fillText('PERIODO 27-1', 0, r * 0.56);
       ctx.restore();
     }
 
     async function generarConstanciaBase64(eleccionId, eleccionNombre, ganador, votos, totalVotosEleccion) {
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('700 48px "Blinker"'),
+          document.fonts.load('500 20px "Inter"')
+        ]);
+      }
       await document.fonts.ready;
 
       const plantilla = await cargarImagenSeguro([
         'constancia-de-resultados-plantilla.png',
-        'constancia-de-resultados-plantilla.PNG',
         'constancia-de-resultados-plantilla.jpg'
       ]);
 
@@ -1741,48 +1847,47 @@
 
       dibujarFechaNombreYSello(ctx, w, h, ganador, votos, totalVotosEleccion);
 
-      // Logo de la dirección
+      // Logo de la dirección CENTRADO exacto respecto al cuadro negro
       const logoDir = await cargarImagenSeguro([
         `logo-${eleccionId}.png`,
-        `logo-${eleccionId}.PNG`,
         `logo-${eleccionId}.jpg`
       ]);
 
-      const boxW = w * 0.22;
-      const boxH = h * 0.158;
+      const centroXCuadro = w * 0.50;
+      const centroYCuadro = h * 0.616;
+      const maxW = w * 0.21;
+      const maxH = h * 0.155;
 
       if (logoDir) {
-        const escala = Math.min(boxW / logoDir.naturalWidth, boxH / logoDir.naturalHeight);
+        const escala = Math.min(maxW / logoDir.naturalWidth, maxH / logoDir.naturalHeight);
         const dw = logoDir.naturalWidth * escala;
         const dh = logoDir.naturalHeight * escala;
-        ctx.drawImage(logoDir, w * 0.50 - dw / 2, h * 0.617 - dh / 2, dw, dh);
+        ctx.drawImage(logoDir, centroXCuadro - dw / 2, centroYCuadro - dh / 2, dw, dh);
       } else {
         ctx.fillStyle = '#ffffff';
-        ctx.font = `900 ${Math.round(h * 0.068)}px Inter, sans-serif`;
-        ctx.fillText(eleccionId, w * 0.482, h * 0.595);
-
-        ctx.font = `900 ${Math.round(h * 0.015)}px Inter, sans-serif`;
-        ctx.fillText('✕', w * 0.568, h * 0.574);
-        ctx.fillText('✕', w * 0.568, h * 0.593);
-        ctx.fillText('✕', w * 0.568, h * 0.612);
-
-        ctx.font = `italic 500 ${Math.round(h * 0.0175)}px Inter, sans-serif`;
-        const partesDir = eleccionNombre.split(' ');
-        const midDir = Math.ceil(partesDir.length / 2);
-        ctx.fillText(partesDir.slice(0, midDir).join(' '), w * 0.50, h * 0.652);
-        ctx.fillText(partesDir.slice(midDir).join(' '), w * 0.50, h * 0.673);
+        ctx.font = `900 ${Math.round(h * 0.064)}px "Inter", sans-serif`;
+        ctx.fillText(eleccionId, centroXCuadro, centroYCuadro - h * 0.02);
+        ctx.font = `italic 500 ${Math.round(h * 0.017)}px "Inter", sans-serif`;
+        ctx.fillText(eleccionNombre, centroXCuadro, centroYCuadro + h * 0.045);
       }
 
       return canvas.toDataURL('image/png').split(',')[1];
     }
 
     async function generarConstanciaFideicoBase64(votos, totalVotos) {
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('700 48px "Blinker"'),
+          document.fonts.load('500 20px "Inter"')
+        ]);
+      }
       await document.fonts.ready;
 
       const plantilla = await cargarImagenSeguro([
         'constancia-de-resultados-plantilla-fi.png',
-        'constancia-de-resultados-plantilla-fi.PNG',
-        'constancia-de-resultados-plantilla-fi.jpg'
+        'constancia-de-resultados-plantilla-fi.jpg',
+        'constancia-de-resultados-plantilla.png',
+        'constancia-de-resultados-plantilla.jpg'
       ]);
 
       const canvas = document.createElement('canvas');
@@ -1796,6 +1901,14 @@
       else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
 
       dibujarFechaNombreYSello(ctx, w, h, "IAN PABLO REYES RAMÍREZ", votos, totalVotos);
+
+      const logoFi = await cargarImagenSeguro(['logo-Fi.png', 'logo-Fi.jpg']);
+      if (logoFi) {
+        const escala = Math.min((w * 0.21) / logoFi.naturalWidth, (h * 0.155) / logoFi.naturalHeight);
+        const dw = logoFi.naturalWidth * escala;
+        const dh = logoFi.naturalHeight * escala;
+        ctx.drawImage(logoFi, w * 0.50 - dw / 2, h * 0.616 - dh / 2, dw, dh);
+      }
 
       return canvas.toDataURL('image/png').split(',')[1];
     }
@@ -1853,7 +1966,7 @@
         const msg =
           `*COMISIÓN ELECTORAL CEFIX — VALIDACIÓN OFICIAL FiDEICO*\n\n` +
           `Estimadx *IAN PABLO REYES RAMÍREZ*:\n\n` +
-          `Con base en los resultados oficiales obtenidos en la *Validación de la Unidad Financiera (FiDEICO)* del *Periodo 27-1*, registrados mediante *SISEI*, se hace constar que por mayoría simple (*${votos} de ${totalVotos} votos*) ha sido ratificada su continuidad al frente de la dirección de *FiDEICO*.\n\n` +
+          `Con base en los resultados oficiales obtenidos en la *Consulta de Ratificación de la Unidad Financiera (FiDEICO)* del *Periodo 27-1*, registrados mediante *SISEI*, se hace constar que por mayoría simple (*${votos} de ${totalVotos} votos*) ha sido ratificada su continuidad al frente de la Dirección de *FiDEICO*.\n\n` +
           `📄 *Constancia Oficial:*\n${data.url}\n\n` +
           `Atentamente,\n*Comisión Electoral · CEFIX*`;
 
@@ -1864,10 +1977,27 @@
       }
     }
 
-    function leerArchivoBase64(file) {
+    // Compresión rápida de foto de candidato (600x600 JPEG) para subir 4x más rápido
+    function comprimirFotoCandidato(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve({ base64: reader.result.split(',')[1], mime: file.type });
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 600;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve({ base64: canvas.toDataURL('image/jpeg', 0.85).split(',')[1], mime: 'image/jpeg' });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
@@ -1881,13 +2011,13 @@
 
       if (!nombre) { alert("Escribe el nombre del postulante."); return; }
 
-      mostrarAnimacion("SUBIENDO CANDIDATO", "Guardando foto 1:1 en Drive y registrando...");
+      mostrarAnimacion("SUBIENDO CANDIDATO", "Optimizando foto 1:1 y registrando en Drive...");
 
       try {
         let fotoBase64 = "";
         let fotoMime = "";
         if (file) {
-          const resFile = await leerArchivoBase64(file);
+          const resFile = await comprimirFotoCandidato(file);
           fotoBase64 = resFile.base64;
           fotoMime = resFile.mime;
         }
@@ -2006,10 +2136,10 @@
 
       const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
       doc.setFont("helvetica", "bold");
-      doc.text("VALIDACIÓN FiDEICO (MAYORÍA SIMPLE)", 14, y + 2);
+      doc.text("CONSULTA DE RATIFICACIÓN FiDEICO (MAYORÍA SIMPLE)", 14, y + 2);
       doc.setFont("helvetica", "normal");
-      doc.text(`- Sí, que continúe Ian Pablo: ${fid.MANTENER} voto(s)`, 18, y + 8);
-      doc.text(`- No, solicitar cambio de dirección: ${fid.CAMBIO} voto(s)`, 18, y + 14);
+      doc.text(`- Ratificar continuidad (Dirección actual): ${fid.MANTENER} voto(s)`, 18, y + 8);
+      doc.text(`- Renovar dirección (Cambio de titular): ${fid.CAMBIO} voto(s)`, 18, y + 14);
 
       doc.save("Acta_Oficial_SISEI_27-1_CEFIX.pdf");
     }
