@@ -41,7 +41,7 @@
 
     .oculto { display: none !important; }
 
-    /* LIQUID GLASS IDÉNTICO A SORTEK */
+    /* LIQUID GLASS */
     .encabezado-logos,
     .panel,
     .pie-institucional {
@@ -99,6 +99,18 @@
     .info-usuario strong { font-size: 15.5px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
     .info-usuario span { font-size: 11.5px; color: #333333; font-weight: 600; }
 
+    /* EFECTO HOLOGRÁFICO / METÁLICO EN LOS NÚMEROS */
+    @keyframes brilloNumeros {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes popNumero {
+      0%   { transform: scale(0.88); opacity: 0.6; }
+      60%  { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
     /* TEMPORIZADOR GRANDE + FECHA */
     .caja-timer {
       background: rgba(255, 255, 255, 0.42);
@@ -111,7 +123,21 @@
       box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9);
     }
     .timer-etiqueta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #333333; margin-bottom: 4px; }
-    .timer-digitos { font-variant-numeric: tabular-nums; font-size: 42px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: #000000; }
+    .timer-digitos {
+      font-variant-numeric: tabular-nums;
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      background: linear-gradient(110deg, #020617 0%, #0500ff 38%, #00a8ff 52%, #0500ff 66%, #020617 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloNumeros 5s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(5, 0, 255, 0.18));
+      transition: transform 0.2s ease;
+    }
     .timer-fecha { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #222222; }
     .timer-estado {
       display: inline-flex;
@@ -128,7 +154,7 @@
     .timer-estado.abierta { background: rgba(22, 163, 74, 0.16); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.4); }
     .timer-estado.inminente, .timer-estado.cerrada { background: rgba(231, 33, 37, 0.14); color: #e72125; border: 1px solid rgba(231, 33, 37, 0.4); }
 
-    /* KPIs GRANDES */
+    /* KPIs GRANDES CON EFECTO */
     .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .dato-resumen {
       background: rgba(255, 255, 255, 0.45);
@@ -138,10 +164,46 @@
       text-align: center;
       box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
     }
-    .dato-resumen strong { display: block; font-size: 28px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #000000; }
-    .dato-resumen strong.ok { color: #16a34a; }
-    .dato-resumen strong.azul { color: #0500ff; }
-    .dato-resumen strong.pend { color: #e72125; }
+    .dato-resumen strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.08));
+    }
+    .dato-resumen strong.ok {
+      background: linear-gradient(135deg, #16a34a, #059669, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloNumeros 4s ease infinite;
+      filter: drop-shadow(0 3px 8px rgba(22, 163, 74, 0.25));
+    }
+    .dato-resumen strong.azul {
+      background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloNumeros 4s ease infinite;
+      filter: drop-shadow(0 3px 8px rgba(5, 0, 255, 0.22));
+    }
+    .dato-resumen strong.pend {
+      background: linear-gradient(135deg, #dc2626, #ef4444, #f97316);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 8px rgba(231, 33, 37, 0.22));
+    }
+    .dato-resumen strong.pop-num { animation: popNumero 0.35s ease-out; }
     .dato-resumen span { display: block; margin-top: 3px; font-size: 10px; font-weight: 700; color: #333333; text-transform: uppercase; }
 
     /* TABS */
@@ -466,7 +528,7 @@
     .leyenda-cargo strong { font-style: normal; font-weight: 800; color: #000000; }
 
     /* =========================================================
-       ANIMACIÓN DE VOTACIÓN: MANO + BOLETA → PALOMITA → PAJARITO
+       ANIMACIÓN: URNA MINIMALISTA → COHETE PLASMA → SELLO VERDE ✓
        ========================================================= */
     .overlay-maquinando {
       position: fixed;
@@ -476,86 +538,109 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(8, 12, 26, 0.72);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: rgba(6, 10, 24, 0.74);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
     }
     .tarjeta-animacion {
       width: 100%;
-      max-width: 330px;
+      max-width: 340px;
       padding: 28px 22px;
-      border-radius: 28px;
+      border-radius: 30px;
       text-align: center;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(236, 244, 255, 0.88));
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 243, 255, 0.85));
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.34),
+        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       overflow: hidden;
     }
     .escena-voto {
       position: relative;
-      width: 150px;
-      height: 135px;
+      width: 220px;
+      height: 180px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .titulo-anim { margin: 0; font-size: 19px; font-weight: 900; color: #0500ff; text-transform: uppercase; }
-    .titulo-anim.verde { color: #16a34a; }
-    .subtitulo-anim { margin: 0; font-size: 12.5px; font-weight: 600; color: #333333; }
+    .titulo-anim { margin: 0; font-size: 18.5px; font-weight: 900; color: #0500ff; text-transform: uppercase; letter-spacing: 0.02em; }
+    .titulo-anim.verde { color: #15803d; }
+    .subtitulo-anim { margin: 0; font-size: 12.5px; font-weight: 600; color: #334155; }
 
-    /* Fase 1: Mano depositando boleta en urna */
-    @keyframes bajarManoBoleta {
-      0%   { transform: translateY(-18px); opacity: 0; }
-      25%  { transform: translateY(-14px); opacity: 1; }
-      70%  { transform: translateY(16px); opacity: 1; }
-      90%  { transform: translateY(20px); opacity: 0; }
-      100% { transform: translateY(-18px); opacity: 0; }
+    /* FASE 1: Urna Minimalista */
+    @keyframes boletaEntrando {
+      0%   { transform: translateY(-22px); opacity: 0; }
+      20%  { transform: translateY(-10px); opacity: 1; }
+      72%  { transform: translateY(48px); opacity: 1; }
+      85%  { transform: translateY(54px); opacity: 0; }
+      100% { transform: translateY(-22px); opacity: 0; }
     }
-    .grupo-mano-boleta { animation: bajarManoBoleta 1.5s ease-in-out infinite; }
+    @keyframes pulsoLinea {
+      0%, 30%, 100% { opacity: 0.25; }
+      65%           { opacity: 0.9; }
+    }
+    .boleta-bajando { animation: boletaEntrando 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .ranura-pulso   { animation: pulsoLinea 1.5s ease-in-out infinite; }
 
-    /* Fase 2: Palomita verde → se convierte en pajarito volando */
-    @keyframes dibujarPaloma {
-      0%   { stroke-dashoffset: 90; opacity: 1; transform: scale(0.85); }
-      45%  { stroke-dashoffset: 0; opacity: 1; transform: scale(1.05); }
-      75%  { stroke-dashoffset: 0; opacity: 1; transform: scale(1); }
-      100% { stroke-dashoffset: 0; opacity: 0; transform: scale(0.7) translateY(-12px); }
+    /* FASE 2: Cohete metálico + plasma → Sello verde ✓ */
+    @keyframes ignicionCohete {
+      0%   { transform: translateY(24px) scale(0.85); opacity: 0; }
+      14%  { transform: translateY(6px) scale(1); opacity: 1; }
+      20%  { transform: translate(-1.5px, 6px); }
+      26%  { transform: translate(1.5px, 5px); }
+      32%  { transform: translate(-1.5px, 4px); }
+      38%  { transform: translate(1px, 2px); opacity: 1; }
+      88%  { transform: translateY(-240px) scale(0.95); opacity: 1; }
+      100% { transform: translateY(-260px) scale(0.9); opacity: 0; }
     }
-    @keyframes vueloPajarito {
-      0%   { opacity: 0; transform: translate(0, 8px) scale(0.45) rotate(-8deg); }
-      22%  { opacity: 1; transform: translate(6px, -4px) scale(1.05) rotate(-12deg); }
-      55%  { opacity: 1; transform: translate(42px, -36px) scale(1) rotate(-18deg); }
-      100% { opacity: 0; transform: translate(110px, -95px) scale(0.75) rotate(-25deg); }
+    @keyframes llamaPlasma {
+      0%, 100% { transform: scaleY(0.88) scaleX(0.92); opacity: 0.9; }
+      50%      { transform: scaleY(1.22) scaleX(1.12); opacity: 1; }
     }
-    @keyframes aleteo {
-      0%, 100% { transform: scaleY(1); }
-      50%      { transform: scaleY(-0.55); }
+    @keyframes estelaLuz {
+      0%, 34% { opacity: 0; transform: scaleY(0.1); }
+      58%     { opacity: 0.85; transform: scaleY(1); }
+      100%    { opacity: 0; transform: scaleY(1.15); }
+    }
+    @keyframes chispasDespegue {
+      0%, 18% { opacity: 0; transform: translateY(0) scale(0.5); }
+      35%     { opacity: 1; }
+      85%     { opacity: 0; transform: translateY(48px) scale(0.15); }
+      100%    { opacity: 0; }
+    }
+    @keyframes aparecerSello {
+      0%, 48% { opacity: 0; transform: scale(0.45); }
+      72%     { opacity: 1; transform: scale(1.08); }
+      85%     { opacity: 1; transform: scale(0.97); }
+      100%    { opacity: 1; transform: scale(1); }
+    }
+    @keyframes trazoCheck {
+      0%, 56% { stroke-dashoffset: 80; }
+      100%    { stroke-dashoffset: 0; }
+    }
+    @keyframes ondaSello {
+      0%, 52% { opacity: 0; transform: scale(0.55); }
+      70%     { opacity: 0.7; }
+      100%    { opacity: 0; transform: scale(1.65); }
     }
 
-    .trazo-paloma {
-      stroke-dasharray: 90;
-      stroke-dashoffset: 90;
-      transform-origin: center;
-      animation: dibujarPaloma 1.15s ease-in-out forwards;
-    }
-    .grupo-pajarito {
-      opacity: 0;
-      transform-origin: center;
-      animation: vueloPajarito 1.25s cubic-bezier(0.22, 0.8, 0.36, 1) 0.85s forwards;
-    }
-    .ala-pajarito {
-      transform-origin: 68px 66px;
-      animation: aleteo 0.24s ease-in-out 0.85s 6;
-    }
+    .cohete-vuelo { transform-origin: 110px 95px; animation: ignicionCohete 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
+    .flama-plasma { transform-origin: 110px 124px; animation: llamaPlasma 0.14s ease-in-out infinite; }
+    .estela-vuelo { transform-origin: 110px 150px; animation: estelaLuz 1.25s ease-out forwards; }
+    .chispa-item  { animation: chispasDespegue 1.15s ease-out forwards; }
+    .sello-grupo  { transform-origin: 110px 90px; animation: aparecerSello 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .check-path   { stroke-dasharray: 80; stroke-dashoffset: 80; animation: trazoCheck 1.35s ease-out forwards; }
+    .onda-check   { transform-origin: 110px 90px; animation: ondaSello 1.5s ease-out forwards; }
   </style>
 </head>
 <body>
 
   <header class="encabezado-logos">
-    <img src="LOGO-SISEI.JPG" alt="SISEI" class="logo-sisei" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='LOGO-SISEI.jpg'}else{this.style.display='none'}">
+    <img src="logo-sisei.png" alt="SISEI" class="logo-sisei" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo-sisei.png'}else{this.style.display='none'}">
     <span class="badge-periodo">Proceso Electoral · Periodo 27-1</span>
   </header>
 
@@ -633,9 +718,19 @@
         <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
       </nav>
 
-      <!-- VISTA A: LAS 4 ELECCIONES -->
+      <!-- VISTA A: LAS 4 ELECCIONES + VALIDACIÓN FiDEICO -->
       <div id="vistaVotar">
         <div id="contenedorListaElecciones" class="lista-elecciones"></div>
+
+        <!-- VALIDACIÓN FiDEICO -->
+        <div id="bloqueFideico" class="bloque-info" style="margin-top: 14px;">
+          <h4>Validación · Unidad Financiera (FiDEICO)</h4>
+          <p style="margin:0; font-size:12px; color:#333; line-height:1.45;">
+            ¿Estás de acuerdo con que la actual dirección continúe al frente de <strong>FiDEICO</strong>, o prefieres un cambio de dirección?
+            <br><em>Se requiere <strong>mayoría simple</strong> (50% + 1 de los votos emitidos) para determinar el resultado.</em>
+          </p>
+          <div id="accionesFideico" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
 
         <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -677,7 +772,11 @@
           <div id="contenidoConteo" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
         <div class="bloque-info">
-          <h4>2. Registro Público (Quién votó por quién)</h4>
+          <h4>2. Validación FiDEICO (Mayoría Simple)</h4>
+          <div id="contenidoFideicoRes" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+        <div class="bloque-info">
+          <h4>3. Registro Público (Quién votó por quién)</h4>
           <div id="contenidoNominal" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
       </div>
@@ -740,7 +839,7 @@
     <p class="leyenda-cargo">Proceso Electoral Periodo 27-1 · Administrado y operado por la <strong>Comisión Electoral</strong>.</p>
   </footer>
 
-  <!-- MODAL CONFIRMACIÓN (BOTÓN VERDE) -->
+  <!-- MODAL CONFIRMACIÓN -->
   <div id="modalConfirmar" class="modal-overlay oculto">
     <div class="modal-card">
       <h3>Confirmar voto</h3>
@@ -751,40 +850,85 @@
     </div>
   </div>
 
-  <!-- OVERLAY ANIMADO: MANO + BOLETA → URNA → PALOMITA → PAJARITO VOLANDO -->
+  <!-- OVERLAY ANIMACIÓN: URNA MINIMALISTA → COHETE PLASMA → SELLO VERDE ✓ -->
   <div id="overlayAnimacion" class="overlay-maquinando oculto">
     <div class="tarjeta-animacion">
+
+      <!-- FASE 1: URNA MINIMALISTA -->
       <div class="escena-voto" id="escenaUrna">
-        <svg viewBox="0 0 140 130" width="140" height="130" fill="none">
-          <!-- Mano + Boleta bajando hacia la ranura -->
-          <g class="grupo-mano-boleta">
-            <rect x="49" y="16" width="42" height="48" rx="6" fill="#ffffff" stroke="#0500ff" stroke-width="3"/>
-            <line x1="58" y1="30" x2="82" y2="30" stroke="#0500ff" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="58" y1="39" x2="76" y2="39" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Mano sosteniendo arriba -->
-            <path d="M54 18 C54 8, 66 5, 70 12 C74 5, 86 8, 86 18 L86 24 L54 24 Z" fill="#0500ff"/>
+        <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
+          <defs>
+            <clipPath id="clipBoletaUrna">
+              <rect x="45" y="0" width="130" height="86" />
+            </clipPath>
+          </defs>
+
+          <rect x="46" y="84" width="128" height="72" rx="18" fill="rgba(255,255,255,0.65)" stroke="rgba(5,0,255,0.22)" stroke-width="1.8" />
+          <line x1="74" y1="86" x2="146" y2="86" stroke="#0500ff" stroke-width="3.5" stroke-linecap="round" class="ranura-pulso" />
+
+          <g clip-path="url(#clipBoletaUrna)">
+            <g class="boleta-bajando">
+              <rect x="84" y="34" width="52" height="54" rx="8" fill="#ffffff" stroke="rgba(5,0,255,0.35)" stroke-width="1.6" />
+              <line x1="95" y1="50" x2="125" y2="50" stroke="#0500ff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+              <line x1="95" y1="59" x2="118" y2="59" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            </g>
           </g>
-          <!-- Urna electoral -->
-          <rect x="20" y="62" width="100" height="58" rx="14" fill="rgba(5,0,255,0.10)" stroke="#0500ff" stroke-width="3.5"/>
-          <rect x="38" y="68" width="64" height="7" rx="3.5" fill="#0500ff"/>
-          <text x="70" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#0500ff">SISEI</text>
         </svg>
       </div>
 
+      <!-- FASE 2: COHETE METÁLICO CON PLASMA → SELLO VERDE ✓ -->
       <div class="escena-voto oculto" id="escenaExito">
-        <svg viewBox="0 0 140 130" width="140" height="130" fill="none">
-          <!-- Palomita verde -->
-          <path class="trazo-paloma" d="M36 68 L60 92 L106 42" stroke="#16a34a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Pajarito que nace de la palomita y sale volando -->
-          <g class="grupo-pajarito">
-            <!-- Cuerpo -->
-            <path d="M46 72 C56 54, 80 54, 92 64 C84 78, 62 84, 46 72 Z" fill="#16a34a"/>
-            <!-- Pico -->
-            <polygon points="90,61 102,64 90,68" fill="#0500ff"/>
-            <!-- Ala animada -->
-            <path class="ala-pajarito" d="M62 64 C66 42, 82 38, 84 56 Z" fill="#34d399"/>
-            <!-- Ojo -->
-            <circle cx="84" cy="62" r="2" fill="#ffffff"/>
+        <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
+          <defs>
+            <linearGradient id="coheteCuerpo" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e2e8f0" />
+              <stop offset="45%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#cbd5e1" />
+            </linearGradient>
+            <linearGradient id="coheteAzul" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0099ff" />
+              <stop offset="100%" stop-color="#0500ff" />
+            </linearGradient>
+            <linearGradient id="plasmaGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#38bdf8" />
+              <stop offset="75%" stop-color="#0500ff" />
+              <stop offset="100%" stop-color="rgba(5,0,255,0)" />
+            </linearGradient>
+            <linearGradient id="estelaGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="rgba(0, 210, 255, 0.75)" />
+              <stop offset="100%" stop-color="rgba(5, 0, 255, 0)" />
+            </linearGradient>
+            <linearGradient id="selloVerdeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22c55e" />
+              <stop offset="100%" stop-color="#15803d" />
+            </linearGradient>
+          </defs>
+
+          <rect class="estela-vuelo" x="103" y="24" width="14" height="136" rx="7" fill="url(#estelaGrad)" filter="blur(4px)" />
+
+          <circle class="chispa-item" cx="98" cy="128" r="2.6" fill="#38bdf8" style="animation-delay:0.05s" />
+          <circle class="chispa-item" cx="122" cy="130" r="2.4" fill="#0500ff" style="animation-delay:0.12s" />
+          <circle class="chispa-item" cx="106" cy="136" r="2.2" fill="#ffffff" style="animation-delay:0.18s" />
+          <circle class="chispa-item" cx="116" cy="134" r="2.8" fill="#60a5fa" style="animation-delay:0.08s" />
+
+          <g class="cohete-vuelo">
+            <path class="flama-plasma" d="M100 124 Q110 164, 120 124 Z" fill="url(#plasmaGrad)" />
+            <path class="flama-plasma" d="M105 124 Q110 148, 115 124 Z" fill="#ffffff" />
+            <path d="M97 104 L82 123 L97 120 Z" fill="url(#coheteAzul)" />
+            <path d="M123 104 L138 123 L123 120 Z" fill="url(#coheteAzul)" />
+            <path d="M110 42 C122 58, 124 88, 122 120 L98 120 C96 88, 98 58, 110 42 Z" fill="url(#coheteCuerpo)" stroke="rgba(5,0,255,0.22)" stroke-width="1.5" />
+            <path d="M110 42 C116 50, 120 59, 121.5 67 L98.5 67 C100 59, 104 50, 110 42 Z" fill="url(#coheteAzul)" />
+            <circle cx="110" cy="86" r="7.5" fill="#0500ff" stroke="#ffffff" stroke-width="2.2" />
+            <circle cx="108" cy="84" r="2.2" fill="#7dd3fc" />
+            <rect x="103" y="120" width="14" height="5" rx="2" fill="#1e293b" />
+          </g>
+
+          <circle class="onda-check" cx="110" cy="90" r="36" stroke="#22c55e" stroke-width="4" fill="none" />
+          <g class="sello-grupo">
+            <circle cx="110" cy="90" r="36" fill="url(#selloVerdeGrad)" filter="drop-shadow(0 10px 20px rgba(22,163,74,0.38))" />
+            <circle cx="110" cy="90" r="32" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+            <path class="check-path" d="M93 91 L105 103 L128 77" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
           </g>
         </svg>
       </div>
@@ -823,6 +967,8 @@
       conteoPorVotante: {},
       misVotos: {},
       miSondeo: null,
+      miVotoFideico: null,
+      conteoFideico: null,
       votosNominales: null
     };
 
@@ -845,7 +991,12 @@
       else input.value = d;
     }
 
-    // Control de la animación (Urna → Palomita → Pajarito)
+    function animarPop(el) {
+      el.classList.remove('pop-num');
+      void el.offsetWidth;
+      el.classList.add('pop-num');
+    }
+
     function mostrarAnimacion(titulo, subtitulo) {
       document.getElementById('escenaUrna').classList.remove('oculto');
       document.getElementById('escenaExito').classList.add('oculto');
@@ -861,7 +1012,6 @@
         document.getElementById('escenaUrna').classList.add('oculto');
         const exito = document.getElementById('escenaExito');
         exito.classList.remove('oculto');
-        // Reinicia las animaciones SVG
         const html = exito.innerHTML;
         exito.innerHTML = "";
         exito.innerHTML = html;
@@ -874,7 +1024,7 @@
         setTimeout(() => {
           document.getElementById('overlayAnimacion').classList.add('oculto');
           resolve();
-        }, 2150);
+        }, 2350);
       });
     }
 
@@ -900,6 +1050,8 @@
       estado.conteoPorVotante = data.conteoPorVotante || {};
       estado.misVotos = data.misVotos || {};
       estado.miSondeo = data.miSondeo || null;
+      estado.miVotoFideico = data.miVotoFideico || null;
+      estado.conteoFideico = data.conteoFideico || null;
       estado.votosNominales = data.votosNominales || null;
       renderizarTodo();
     }
@@ -1040,6 +1192,7 @@
       if (!usuarioActivo) return;
       renderKPIs();
       renderListaElecciones();
+      renderFideico();
       renderSondeoSubdirecciones();
       renderTransparencia();
       if (usuarioActivo.rol === "ADMIN") renderAdmin();
@@ -1051,11 +1204,18 @@
       const pct = Math.round((votantes / total) * 100);
       const quorumValido = votantes >= Math.floor(total / 2) + 1;
 
-      document.getElementById('kpiPorcentaje').textContent = `${pct}%`;
-      document.getElementById('kpiConteo').textContent = `${votantes}/${estado.padron.length}`;
+      const elPct = document.getElementById('kpiPorcentaje');
+      const elCon = document.getElementById('kpiConteo');
       const elQ = document.getElementById('kpiQuorum');
+
+      elPct.textContent = `${pct}%`;
+      elCon.textContent = `${votantes}/${estado.padron.length}`;
       elQ.textContent = quorumValido ? "VÁLIDO" : "PEND.";
       elQ.className = quorumValido ? "ok" : "pend";
+
+      animarPop(elPct);
+      animarPop(elCon);
+      animarPop(elQ);
     }
 
     function renderListaElecciones() {
@@ -1087,12 +1247,53 @@
       });
     }
 
+    function renderFideico() {
+      const cont = document.getElementById('accionesFideico');
+      const esAdmin = usuarioActivo.rol === "ADMIN";
+      const yaVoto = Boolean(estado.miVotoFideico);
+
+      if (yaVoto) {
+        cont.innerHTML = `<div class="badge-voto si" style="text-align:center; padding:8px;">✓ Validación registrada: ${estado.miVotoFideico}</div>`;
+        return;
+      }
+
+      const dis = (!estado.urnaAbierta || esAdmin) ? 'disabled' : '';
+      cont.innerHTML = `
+        <button type="button" class="btn-azul btn-mini" ${dis} onclick="votarFideico('MANTENER DIRECCIÓN ACTUAL')">
+          Mantener dirección actual de FiDEICO
+        </button>
+        <button type="button" class="btn-cristal btn-mini" ${dis} onclick="votarFideico('SOLICITAR CAMBIO DE DIRECCIÓN')">
+          Solicitar cambio de dirección
+        </button>
+      `;
+    }
+
+    async function votarFideico(decision) {
+      if (!confirm(`¿Confirmas tu voto en la Validación de FiDEICO?\n\nOpción: ${decision}\n(Esta decisión es definitiva).`)) return;
+      mostrarAnimacion("REGISTRANDO VALIDACIÓN", "Guardando consenso de FiDEICO...");
+      try {
+        const data = await llamarAPI({
+          accion: "votarFideico",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          decision
+        });
+        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
+        await mostrarExitoVuelo("¡VALIDACIÓN REGISTRADA!", "Tu voto en FiDEICO fue sellado");
+        aplicarEstado(data);
+      } catch (e) {
+        ocultarAnimacion();
+        alert("Error: " + e.message);
+      }
+    }
+
     function abrirBoleta(idEleccion) {
       eleccionActiva = ELECCIONES_META.find(e => e.id === idEleccion);
       if (!eleccionActiva) return;
 
       const esAdmin = usuarioActivo.rol === "ADMIN";
       document.getElementById('contenedorListaElecciones').classList.add('oculto');
+      document.getElementById('bloqueFideico').classList.add('oculto');
       document.getElementById('contenedorBoleta').classList.remove('oculto');
       document.getElementById('tituloBoleta').textContent = `${eleccionActiva.id} — ${eleccionActiva.nombre}`;
       document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
@@ -1126,6 +1327,7 @@
       eleccionActiva = null;
       document.getElementById('contenedorBoleta').classList.add('oculto');
       document.getElementById('contenedorListaElecciones').classList.remove('oculto');
+      document.getElementById('bloqueFideico').classList.remove('oculto');
     }
 
     function abrirModalVoto(candNombre) {
@@ -1239,11 +1441,13 @@
       }).join('');
 
       const contConteo = document.getElementById('contenidoConteo');
+      const contFideico = document.getElementById('contenidoFideicoRes');
       const contNominal = document.getElementById('contenidoNominal');
 
       if (estado.urnaAbierta || !estado.votosNominales) {
         const msg = `<p style="margin:0; font-size:12px; color:#444;">Se revelará automáticamente al cerrar la urna.</p>`;
         contConteo.innerHTML = msg;
+        contFideico.innerHTML = msg;
         contNominal.innerHTML = msg;
         return;
       }
@@ -1260,6 +1464,23 @@
           || `<div style="font-size:12px; color:#666;">Sin votos registrados</div>`;
         return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${el.id} — ${el.nombre}</div>${filas}</div>`;
       }).join('');
+
+      // Resultados Validación FiDEICO (Mayoría simple)
+      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
+      const totalFid = fid.MANTENER + fid.CAMBIO;
+      let veredictoFid = "Sin votos registrados";
+      if (totalFid > 0) {
+        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Se MANTIENE la dirección actual";
+        else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Mayoría simple: Se aprueba CAMBIO de dirección";
+        else veredictoFid = "Empate técnico (sin mayoría simple)";
+      }
+      contFideico.innerHTML = `
+        <div class="card-resultado-puesto">
+          <div class="res-fila"><span>Mantener dirección actual</span><span class="res-votos-pill">${fid.MANTENER} ${fid.MANTENER === 1 ? 'voto' : 'votos'}</span></div>
+          <div class="res-fila"><span>Solicitar cambio de dirección</span><span class="res-votos-pill">${fid.CAMBIO} ${fid.CAMBIO === 1 ? 'voto' : 'votos'}</span></div>
+          <div style="font-size:11.5px; font-weight:800; color:#15803d; margin-top:4px;">${veredictoFid}</div>
+        </div>
+      `;
 
       const entries = Object.entries(nominales);
       contNominal.innerHTML = entries.length === 0
@@ -1292,7 +1513,7 @@
 
       const waCont = document.getElementById('adminWhatsappGanadores');
       if (estado.urnaAbierta || !estado.votosNominales) {
-        waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar los avisos de WhatsApp a los ganadores.</p>`;
+        waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar las notificaciones oficiales de WhatsApp a los ganadores.</p>`;
         return;
       }
 
@@ -1307,11 +1528,17 @@
           return `<div style="font-size:12px; color:#e72125; font-weight:700;">${el.id}: Empate técnico (${ord[0][0]} y ${ord[1][0]})</div>`;
         }
         const ganador = ord[0][0];
+        const votosGanador = ord[0][1];
         const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
         const telLimpio = cand ? String(cand.tel).replace(/\D/g, '') : '';
-        const msg = `¡Felicidades ${ganador}! Has sido electo/a en ${el.nombre} para el Periodo 27-1 mediante SISEI (Comisión Electoral CEFIX).`;
+        const msg =
+          `*COMISIÓN ELECTORAL CEFIX — NOTIFICACIÓN OFICIAL DE RESULTADOS*\n\n` +
+          `Estimado/a *${ganador}*:\n\n` +
+          `Con base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se hace constar que, al haber obtenido *${votosGanador} ${votosGanador === 1 ? 'voto' : 'votos'}*, ha sido formalmente electo/a para asumir la titularidad de *${el.nombre}*.\n\n` +
+          `A través del presente se valida su designación oficial para el periodo correspondiente.\n\n` +
+          `Atentamente,\n*Comisión Electoral · CEFIX*`;
         const url = `https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`;
-        return `<button type="button" class="btn-verde btn-mini" onclick="window.open('${url}','_blank')">WhatsApp ganador ${el.id}: ${ganador}</button>`;
+        return `<button type="button" class="btn-verde btn-mini" onclick="window.open('${url}','_blank')">Notificar ganador ${el.id}: ${ganador}</button>`;
       }).join('');
     }
 
@@ -1454,6 +1681,14 @@
         entries.forEach(([nom, c]) => { doc.text(`- ${nom}: ${c} voto(s)`, 18, y); y += 6; });
         y += 4;
       });
+
+      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
+      doc.setFont("helvetica", "bold");
+      doc.text("VALIDACIÓN FiDEICO (MAYORÍA SIMPLE)", 14, y + 2);
+      doc.setFont("helvetica", "normal");
+      doc.text(`- Mantener dirección actual: ${fid.MANTENER} voto(s)`, 18, y + 8);
+      doc.text(`- Solicitar cambio de dirección: ${fid.CAMBIO} voto(s)`, 18, y + 14);
+
       doc.save("Acta_Oficial_SISEI_27-1_CEFIX.pdf");
     }
 
