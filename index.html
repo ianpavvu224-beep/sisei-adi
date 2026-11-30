@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
@@ -225,7 +225,7 @@
       box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25);
     }
 
-    /* PANEL UNIFICADO DE LAS 4 ELECCIONES */
+    /* PANEL UNIFICADO DE ELECCIONES + FiDEICO */
     .lista-elecciones { display: flex; flex-direction: column; gap: 10px; }
     .fila-eleccion {
       display: flex;
@@ -262,7 +262,7 @@
     .subdir-tag { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
     .subdir-titulo { font-size: 13px; font-weight: 700; color: #111111; line-height: 1.3; }
 
-    /* BOLETA DE CANDIDATOS (FOTOS 1:1) */
+    /* BOLETA DE CANDIDATOS Y TARJETAS VERDE/ROJA DE FiDEICO */
     .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .card-candidato {
       background: rgba(255, 255, 255, 0.25);
@@ -282,6 +282,34 @@
     .card-candidato:hover { transform: translateY(-2px); border-color: rgba(5, 0, 255, 0.55); }
     .card-candidato.solo-preview { cursor: default; }
     .card-candidato.solo-preview:hover { transform: none; border-color: rgba(255, 255, 255, 0.72); }
+
+    .card-fideico-si {
+      background: linear-gradient(145deg, rgba(22, 163, 74, 0.22), rgba(52, 211, 153, 0.14));
+      border: 1.5px solid rgba(22, 163, 74, 0.65);
+    }
+    .card-fideico-si:hover { border-color: #16a34a; }
+    .card-fideico-no {
+      background: linear-gradient(145deg, rgba(231, 33, 37, 0.20), rgba(255, 71, 75, 0.12));
+      border: 1.5px solid rgba(231, 33, 37, 0.62);
+    }
+    .card-fideico-no:hover { border-color: #e72125; }
+
+    .fideico-icono-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+    }
+    .fideico-icono-box.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
+    .fideico-icono-box.no { background: rgba(231, 33, 37, 0.15); color: #dc2626; }
+    .fideico-grande { font-size: 38px; font-weight: 900; line-height: 1; }
+    .fideico-sub { font-size: 11px; font-weight: 700; opacity: 0.9; line-height: 1.25; }
+
     .foto-box {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -306,6 +334,17 @@
       border: 1px solid rgba(5, 0, 255, 0.2);
       padding: 8px 12px;
       border-radius: 12px;
+    }
+
+    .contexto-boleta {
+      font-size: 12px;
+      color: #222222;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 10px 12px;
+      border-radius: 14px;
+      line-height: 1.45;
+      text-align: center;
     }
 
     /* INPUTS Y CAMPO PIN CON OJITO */
@@ -492,7 +531,7 @@
     .nominal-linea { display: flex; justify-content: space-between; gap: 8px; color: #222222; }
     .nominal-linea b { color: #0500ff; flex-shrink: 0; }
 
-    /* MODAL CONFIRMACIÓN */
+    /* MODAL CONFIRMACIÓN CENTRADO LIQUID GLASS */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -640,7 +679,7 @@
 <body>
 
   <header class="encabezado-logos">
-    <img src="logo-sisei.png" alt="SISEI" class="logo-sisei" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo-sisei.png'}else{this.style.display='none'}">
+    <img src="LOGO-SISEI.png" alt="SISEI" class="logo-sisei" onerror="const r=['LOGO-SISEI.PNG','sisei-logo.png','LOGO-SISEI.JPG']; const i=Number(this.dataset.i||0); if(i<r.length){this.dataset.i=i+1; this.src=r[i];}else{this.style.display='none';}">
     <span class="badge-periodo">Proceso Electoral · Periodo 27-1</span>
   </header>
 
@@ -718,19 +757,9 @@
         <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
       </nav>
 
-      <!-- VISTA A: LAS 4 ELECCIONES + VALIDACIÓN FiDEICO -->
+      <!-- VISTA A: LAS 4 ELECCIONES + VALIDACIÓN FiDEICO (MISMO FORMATO) -->
       <div id="vistaVotar">
         <div id="contenedorListaElecciones" class="lista-elecciones"></div>
-
-        <!-- VALIDACIÓN FiDEICO -->
-        <div id="bloqueFideico" class="bloque-info" style="margin-top: 14px;">
-          <h4>Validación · Unidad Financiera (FiDEICO)</h4>
-          <p style="margin:0; font-size:12px; color:#333; line-height:1.45;">
-            ¿Estás de acuerdo con que la actual dirección continúe al frente de <strong>FiDEICO</strong>, o prefieres un cambio de dirección?
-            <br><em>Se requiere <strong>mayoría simple</strong> (50% + 1 de los votos emitidos) para determinar el resultado.</em>
-          </p>
-          <div id="accionesFideico" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
 
         <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -740,6 +769,7 @@
           <div id="avisoPreviewAdmin" class="aviso-preview oculto">
             Modo Vista Previa (Comisión Electoral) — Así ven los integrantes esta boleta.
           </div>
+          <div id="contextoBoleta" class="contexto-boleta oculto"></div>
           <div id="gridCandidatos" class="grid-candidatos"></div>
           <button type="button" class="btn-cristal" id="btnAbstenerse" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO')">
             Abstenerme en esta elección
@@ -826,7 +856,7 @@
         </div>
 
         <div class="bloque-info">
-          <h4>Cierre Oficial y WhatsApp</h4>
+          <h4>Cierre Oficial, Constancias y WhatsApp</h4>
           <div id="adminWhatsappGanadores" style="display:flex; flex-direction:column; gap:8px;"></div>
           <button type="button" class="btn-oscuro" onclick="descargarActaPDF()">Descargar Acta Oficial (PDF)</button>
         </div>
@@ -839,7 +869,7 @@
     <p class="leyenda-cargo">Proceso Electoral Periodo 27-1 · Administrado y operado por la <strong>Comisión Electoral</strong>.</p>
   </footer>
 
-  <!-- MODAL CONFIRMACIÓN -->
+  <!-- MODAL CONFIRMACIÓN CENTRADO LIQUID GLASS -->
   <div id="modalConfirmar" class="modal-overlay oculto">
     <div class="modal-card">
       <h3>Confirmar voto</h3>
@@ -1192,7 +1222,6 @@
       if (!usuarioActivo) return;
       renderKPIs();
       renderListaElecciones();
-      renderFideico();
       renderSondeoSubdirecciones();
       renderTransparencia();
       if (usuarioActivo.rol === "ADMIN") renderAdmin();
@@ -1245,46 +1274,28 @@
         `;
         cont.appendChild(fila);
       });
-    }
 
-    function renderFideico() {
-      const cont = document.getElementById('accionesFideico');
-      const esAdmin = usuarioActivo.rol === "ADMIN";
-      const yaVoto = Boolean(estado.miVotoFideico);
+      // Fila de Validación FiDEICO con el mismo formato
+      const yaVotoFid = Boolean(estado.miVotoFideico);
+      const fidDisabled = esAdmin ? false : (yaVotoFid || !estado.urnaAbierta);
+      const fidTexto = esAdmin ? 'Vista previa' : (yaVotoFid ? 'Votado' : 'Votar');
+      const fidClase = esAdmin ? 'btn-cristal' : (yaVotoFid ? 'btn-verde' : 'btn-azul');
 
-      if (yaVoto) {
-        cont.innerHTML = `<div class="badge-voto si" style="text-align:center; padding:8px;">✓ Validación registrada: ${estado.miVotoFideico}</div>`;
-        return;
-      }
-
-      const dis = (!estado.urnaAbierta || esAdmin) ? 'disabled' : '';
-      cont.innerHTML = `
-        <button type="button" class="btn-azul btn-mini" ${dis} onclick="votarFideico('MANTENER DIRECCIÓN ACTUAL')">
-          Mantener dirección actual de FiDEICO
-        </button>
-        <button type="button" class="btn-cristal btn-mini" ${dis} onclick="votarFideico('SOLICITAR CAMBIO DE DIRECCIÓN')">
-          Solicitar cambio de dirección
+      const filaFid = document.createElement('div');
+      filaFid.className = `fila-eleccion ${yaVotoFid ? 'votada' : ''}`;
+      filaFid.innerHTML = `
+        <div class="eleccion-id">
+          <div class="sigla-badge">Fi<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
+          <div>
+            <div class="eleccion-nombre">Validación · FiDEICO</div>
+            <div class="eleccion-sub">${esAdmin ? 'Revisar boleta de consenso' : (yaVotoFid ? '✓ Validación registrada' : (estado.urnaAbierta ? 'Mayoría simple (50% + 1)' : 'Urna cerrada'))}</div>
+          </div>
+        </div>
+        <button type="button" class="${fidClase} btn-votar-mini" ${fidDisabled ? 'disabled' : ''} onclick="abrirBoletaFideico()">
+          ${fidTexto}
         </button>
       `;
-    }
-
-    async function votarFideico(decision) {
-      if (!confirm(`¿Confirmas tu voto en la Validación de FiDEICO?\n\nOpción: ${decision}\n(Esta decisión es definitiva).`)) return;
-      mostrarAnimacion("REGISTRANDO VALIDACIÓN", "Guardando consenso de FiDEICO...");
-      try {
-        const data = await llamarAPI({
-          accion: "votarFideico",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          decision
-        });
-        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
-        await mostrarExitoVuelo("¡VALIDACIÓN REGISTRADA!", "Tu voto en FiDEICO fue sellado");
-        aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion();
-        alert("Error: " + e.message);
-      }
+      cont.appendChild(filaFid);
     }
 
     function abrirBoleta(idEleccion) {
@@ -1293,10 +1304,10 @@
 
       const esAdmin = usuarioActivo.rol === "ADMIN";
       document.getElementById('contenedorListaElecciones').classList.add('oculto');
-      document.getElementById('bloqueFideico').classList.add('oculto');
       document.getElementById('contenedorBoleta').classList.remove('oculto');
       document.getElementById('tituloBoleta').textContent = `${eleccionActiva.id} — ${eleccionActiva.nombre}`;
       document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
+      document.getElementById('contextoBoleta').classList.add('oculto');
       document.getElementById('btnAbstenerse').classList.toggle('oculto', esAdmin);
 
       const cands = estado.candidatos.filter(c => c.eleccionId === idEleccion);
@@ -1323,17 +1334,71 @@
       });
     }
 
+    function abrirBoletaFideico() {
+      eleccionActiva = { id: "Fi", nombre: "Validación · FiDEICO", esFideico: true };
+      const esAdmin = usuarioActivo.rol === "ADMIN";
+
+      document.getElementById('contenedorListaElecciones').classList.add('oculto');
+      document.getElementById('contenedorBoleta').classList.remove('oculto');
+      document.getElementById('tituloBoleta').textContent = `Fi — Validación FiDEICO`;
+      document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
+      document.getElementById('btnAbstenerse').classList.toggle('oculto', esAdmin);
+
+      const ctxEl = document.getElementById('contextoBoleta');
+      ctxEl.innerHTML = `¿Estás de acuerdo con que <strong>IAN PABLO REYES RAMÍREZ</strong> continúe al frente de la dirección de <strong>FiDEICO</strong>?<br><em>Se requiere <strong>mayoría simple</strong> (50% + 1).</em>`;
+      ctxEl.classList.remove('oculto');
+
+      const grid = document.getElementById('gridCandidatos');
+      grid.innerHTML = "";
+
+      // Recuadro VERDE: Sí quiero que siga
+      const cardSi = document.createElement('div');
+      cardSi.className = `card-candidato card-fideico-si ${esAdmin ? 'solo-preview' : ''}`;
+      if (!esAdmin) cardSi.onclick = () => abrirModalFideico('MANTENER A IAN PABLO REYES RAMÍREZ');
+      cardSi.innerHTML = `
+        <div class="fideico-icono-box si">
+          <span class="fideico-grande">✓</span>
+          <span class="fideico-sub">SÍ, QUE SIGA</span>
+        </div>
+        <div class="candidato-nombre" style="color:#15803d;">QUE CONTINÚE IAN PABLO</div>
+      `;
+      grid.appendChild(cardSi);
+
+      // Recuadro ROJO: No quiero, quiero un cambio
+      const cardNo = document.createElement('div');
+      cardNo.className = `card-candidato card-fideico-no ${esAdmin ? 'solo-preview' : ''}`;
+      if (!esAdmin) cardNo.onclick = () => abrirModalFideico('SOLICITAR CAMBIO DE DIRECCIÓN');
+      cardNo.innerHTML = `
+        <div class="fideico-icono-box no">
+          <span class="fideico-grande">✕</span>
+          <span class="fideico-sub">NO, QUIERO UN CAMBIO</span>
+        </div>
+        <div class="candidato-nombre" style="color:#dc2626;">CAMBIO DE DIRECCIÓN</div>
+      `;
+      grid.appendChild(cardNo);
+    }
+
     function volverALista() {
       eleccionActiva = null;
       document.getElementById('contenedorBoleta').classList.add('oculto');
       document.getElementById('contenedorListaElecciones').classList.remove('oculto');
-      document.getElementById('bloqueFideico').classList.remove('oculto');
     }
 
     function abrirModalVoto(candNombre) {
-      votoPendiente = { eleccionId: eleccionActiva.id, candNombre };
+      if (eleccionActiva && eleccionActiva.esFideico) {
+        abrirModalFideico(candNombre);
+        return;
+      }
+      votoPendiente = { tipo: "eleccion", eleccionId: eleccionActiva.id, candNombre };
       document.getElementById('textoModalConfirmar').innerHTML =
         `¿Confirmas tu voto en <strong>${eleccionActiva.nombre}</strong> por:<br><strong style="color:#0500ff; font-size:15px;">${candNombre}</strong>?`;
+      document.getElementById('modalConfirmar').classList.remove('oculto');
+    }
+
+    function abrirModalFideico(decision) {
+      votoPendiente = { tipo: "fideico", decision };
+      document.getElementById('textoModalConfirmar').innerHTML =
+        `¿Confirmas tu voto en la <strong>Validación de FiDEICO</strong>?<br><strong style="color:#0500ff; font-size:14.5px;">${decision}</strong>`;
       document.getElementById('modalConfirmar').classList.remove('oculto');
     }
 
@@ -1344,18 +1409,37 @@
 
     async function confirmarVotoDefinitivo() {
       if (!votoPendiente || !usuarioActivo) return;
-      const { eleccionId, candNombre } = votoPendiente;
+      const pendiente = votoPendiente;
       cerrarModal();
 
-      mostrarAnimacion("DEPOSITANDO VOTO", `Insertando tu boleta de ${eleccionId} en la urna...`);
+      if (pendiente.tipo === "fideico") {
+        mostrarAnimacion("REGISTRANDO VALIDACIÓN", "Guardando consenso de FiDEICO...");
+        try {
+          const data = await llamarAPI({
+            accion: "votarFideico",
+            matricula: usuarioActivo.matricula,
+            pin: pinActivo,
+            decision: pendiente.decision
+          });
+          if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
+          await mostrarExitoVuelo("¡VALIDACIÓN REGISTRADA!", "Tu voto en FiDEICO fue sellado");
+          volverALista();
+          aplicarEstado(data);
+        } catch (e) {
+          ocultarAnimacion();
+          alert("Error: " + e.message);
+        }
+        return;
+      }
 
+      mostrarAnimacion("DEPOSITANDO VOTO", `Insertando tu boleta de ${pendiente.eleccionId} en la urna...`);
       try {
         const data = await llamarAPI({
           accion: "votar",
           matricula: usuarioActivo.matricula,
           pin: pinActivo,
-          eleccionId: eleccionId,
-          candidatoNombre: candNombre
+          eleccionId: pendiente.eleccionId,
+          candidatoNombre: pendiente.candNombre
         });
         if (!data.ok) {
           ocultarAnimacion();
@@ -1465,19 +1549,18 @@
         return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${el.id} — ${el.nombre}</div>${filas}</div>`;
       }).join('');
 
-      // Resultados Validación FiDEICO (Mayoría simple)
       const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
       const totalFid = fid.MANTENER + fid.CAMBIO;
       let veredictoFid = "Sin votos registrados";
       if (totalFid > 0) {
-        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Se MANTIENE la dirección actual";
+        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Continúa IAN PABLO REYES RAMÍREZ";
         else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Mayoría simple: Se aprueba CAMBIO de dirección";
         else veredictoFid = "Empate técnico (sin mayoría simple)";
       }
       contFideico.innerHTML = `
         <div class="card-resultado-puesto">
-          <div class="res-fila"><span>Mantener dirección actual</span><span class="res-votos-pill">${fid.MANTENER} ${fid.MANTENER === 1 ? 'voto' : 'votos'}</span></div>
-          <div class="res-fila"><span>Solicitar cambio de dirección</span><span class="res-votos-pill">${fid.CAMBIO} ${fid.CAMBIO === 1 ? 'voto' : 'votos'}</span></div>
+          <div class="res-fila"><span>Sí, que continúe Ian Pablo</span><span class="res-votos-pill">${fid.MANTENER} ${fid.MANTENER === 1 ? 'voto' : 'votos'}</span></div>
+          <div class="res-fila"><span>No, solicitar cambio de dirección</span><span class="res-votos-pill">${fid.CAMBIO} ${fid.CAMBIO === 1 ? 'voto' : 'votos'}</span></div>
           <div style="font-size:11.5px; font-weight:800; color:#15803d; margin-top:4px;">${veredictoFid}</div>
         </div>
       `;
@@ -1513,11 +1596,11 @@
 
       const waCont = document.getElementById('adminWhatsappGanadores');
       if (estado.urnaAbierta || !estado.votosNominales) {
-        waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar las notificaciones oficiales de WhatsApp a los ganadores.</p>`;
+        waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar las constancias oficiales y notificaciones de WhatsApp.</p>`;
         return;
       }
 
-      waCont.innerHTML = ELECCIONES_META.map(el => {
+      let htmlBotones = ELECCIONES_META.map(el => {
         const conteo = {};
         Object.values(estado.votosNominales).forEach(v => {
           if (v[el.id] && !v[el.id].startsWith('ABSTENCIÓN')) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
@@ -1531,15 +1614,254 @@
         const votosGanador = ord[0][1];
         const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
         const telLimpio = cand ? String(cand.tel).replace(/\D/g, '') : '';
+        return `<button type="button" class="btn-verde btn-mini" onclick="notificarGanadorConConstancia('${el.id}','${el.nombre}','${ganador}',${votosGanador},'${telLimpio}')">Constancia y WhatsApp ${el.id}: ${ganador}</button>`;
+      }).join('');
+
+      // Botón de Constancia FiDEICO (solo si se ratifica por mayoría simple)
+      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
+      const totalFid = fid.MANTENER + fid.CAMBIO;
+      if (fid.MANTENER > fid.CAMBIO) {
+        htmlBotones += `<button type="button" class="btn-azul btn-mini" onclick="generarConstanciaFideicoAdmin(${fid.MANTENER}, ${totalFid})">Generar Constancia FiDEICO: IAN PABLO REYES RAMÍREZ</button>`;
+      } else if (fid.CAMBIO > fid.MANTENER) {
+        htmlBotones += `<div style="font-size:12px; color:#e72125; font-weight:700;">FiDEICO: Mayoría simple solicita cambio de dirección.</div>`;
+      } else {
+        htmlBotones += `<div style="font-size:12px; color:#555;">FiDEICO: Sin mayoría simple para ratificación.</div>`;
+      }
+
+      waCont.innerHTML = htmlBotones;
+    }
+
+    function cargarImagenSeguro(rutas) {
+      return new Promise((resolve) => {
+        let idx = 0;
+        const intentar = () => {
+          if (idx >= rutas.length) { resolve(null); return; }
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(img);
+          img.onerror = () => { idx++; intentar(); };
+          img.src = rutas[idx];
+        };
+        intentar();
+      });
+    }
+
+    function dibujarFechaNombreYSello(ctx, w, h, nombre, votos, totalVotos) {
+      const ahora = new Date();
+      const mes = ahora.toLocaleDateString('es-MX', { month: 'long' });
+      const mesCap = mes.charAt(0).toUpperCase() + mes.slice(1);
+      const fechaTexto = `${ahora.getDate()} de ${mesCap} de ${ahora.getFullYear()}`;
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#111111';
+      ctx.font = `500 ${Math.round(h * 0.0145)}px Inter, sans-serif`;
+      ctx.fillText(fechaTexto, w * 0.50, h * 0.166);
+
+      // Nombre auto-adaptado al recuadro negro (Blinker Bold)
+      const maxAnchoNombre = w * 0.52;
+      const palabras = String(nombre).trim().toUpperCase().split(/\s+/);
+      let lineas = [palabras.join(' ')];
+      if (palabras.length >= 3) {
+        const mitad = Math.ceil(palabras.length / 2);
+        lineas = [palabras.slice(0, mitad).join(' '), palabras.slice(mitad).join(' ')];
+      }
+
+      let fontSize = Math.round(h * (lineas.length === 1 ? 0.052 : 0.044));
+      const minFontSize = Math.round(h * 0.022);
+      while (fontSize > minFontSize) {
+        ctx.font = `700 ${fontSize}px Blinker, sans-serif`;
+        if (lineas.every(l => ctx.measureText(l).width <= maxAnchoNombre)) break;
+        fontSize -= 2;
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 ${fontSize}px Blinker, sans-serif`;
+      const centroYNombre = h * 0.415;
+      if (lineas.length === 1) {
+        ctx.fillText(lineas[0], w * 0.50, centroYNombre);
+      } else {
+        const salto = fontSize * 1.04;
+        ctx.fillText(lineas[0], w * 0.50, centroYNombre - salto * 0.5);
+        ctx.fillText(lineas[1], w * 0.50, centroYNombre + salto * 0.5);
+      }
+
+      // Sello oficial estampado SISEI + votos
+      ctx.save();
+      ctx.translate(w * 0.785, h * 0.617);
+      ctx.rotate(-0.18);
+
+      const r = w * 0.095;
+      ctx.strokeStyle = 'rgba(5, 0, 255, 0.85)';
+      ctx.fillStyle = 'rgba(5, 0, 255, 0.05)';
+      ctx.lineWidth = Math.max(3, w * 0.0045);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.lineWidth = Math.max(1.5, w * 0.002);
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.86, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(5, 0, 255, 0.92)';
+      ctx.font = `900 ${Math.round(r * 0.20)}px Inter, sans-serif`;
+      ctx.fillText('OFICIAL · SISEI', 0, -r * 0.36);
+
+      ctx.font = `900 ${Math.round(r * 0.34)}px Blinker, sans-serif`;
+      ctx.fillText(`${votos} ${votos === 1 ? 'VOTO' : 'VOTOS'}`, 0, r * 0.02);
+
+      ctx.font = `700 ${Math.round(r * 0.165)}px Inter, sans-serif`;
+      ctx.fillText(`DE ${totalVotos} EMITIDOS`, 0, r * 0.32);
+
+      ctx.font = `800 ${Math.round(r * 0.15)}px Inter, sans-serif`;
+      ctx.fillText('PERIODO 27-1', 0, r * 0.56);
+      ctx.restore();
+    }
+
+    async function generarConstanciaBase64(eleccionId, eleccionNombre, ganador, votos, totalVotosEleccion) {
+      await document.fonts.ready;
+
+      const plantilla = await cargarImagenSeguro([
+        'constancia-de-resultados-plantilla.png',
+        'constancia-de-resultados-plantilla.PNG',
+        'constancia-de-resultados-plantilla.jpg'
+      ]);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = plantilla ? plantilla.naturalWidth : 1080;
+      canvas.height = plantilla ? plantilla.naturalHeight : 1400;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h);
+      else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+
+      dibujarFechaNombreYSello(ctx, w, h, ganador, votos, totalVotosEleccion);
+
+      // Logo de la dirección
+      const logoDir = await cargarImagenSeguro([
+        `logo-${eleccionId}.png`,
+        `logo-${eleccionId}.PNG`,
+        `logo-${eleccionId}.jpg`
+      ]);
+
+      const boxW = w * 0.22;
+      const boxH = h * 0.158;
+
+      if (logoDir) {
+        const escala = Math.min(boxW / logoDir.naturalWidth, boxH / logoDir.naturalHeight);
+        const dw = logoDir.naturalWidth * escala;
+        const dh = logoDir.naturalHeight * escala;
+        ctx.drawImage(logoDir, w * 0.50 - dw / 2, h * 0.617 - dh / 2, dw, dh);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${Math.round(h * 0.068)}px Inter, sans-serif`;
+        ctx.fillText(eleccionId, w * 0.482, h * 0.595);
+
+        ctx.font = `900 ${Math.round(h * 0.015)}px Inter, sans-serif`;
+        ctx.fillText('✕', w * 0.568, h * 0.574);
+        ctx.fillText('✕', w * 0.568, h * 0.593);
+        ctx.fillText('✕', w * 0.568, h * 0.612);
+
+        ctx.font = `italic 500 ${Math.round(h * 0.0175)}px Inter, sans-serif`;
+        const partesDir = eleccionNombre.split(' ');
+        const midDir = Math.ceil(partesDir.length / 2);
+        ctx.fillText(partesDir.slice(0, midDir).join(' '), w * 0.50, h * 0.652);
+        ctx.fillText(partesDir.slice(midDir).join(' '), w * 0.50, h * 0.673);
+      }
+
+      return canvas.toDataURL('image/png').split(',')[1];
+    }
+
+    async function generarConstanciaFideicoBase64(votos, totalVotos) {
+      await document.fonts.ready;
+
+      const plantilla = await cargarImagenSeguro([
+        'constancia-de-resultados-plantilla-fi.png',
+        'constancia-de-resultados-plantilla-fi.PNG',
+        'constancia-de-resultados-plantilla-fi.jpg'
+      ]);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = plantilla ? plantilla.naturalWidth : 1080;
+      canvas.height = plantilla ? plantilla.naturalHeight : 1400;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h);
+      else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+
+      dibujarFechaNombreYSello(ctx, w, h, "IAN PABLO REYES RAMÍREZ", votos, totalVotos);
+
+      return canvas.toDataURL('image/png').split(',')[1];
+    }
+
+    async function notificarGanadorConConstancia(eleccionId, eleccionNombre, ganador, votos, telLimpio) {
+      mostrarAnimacion("GENERANDO CONSTANCIA", "Creando documento oficial y subiendo a Drive...");
+      try {
+        const totalVotosEleccion = Object.values(estado.votosNominales || {})
+          .filter(v => Boolean(v[eleccionId])).length || votos;
+
+        const imagenBase64 = await generarConstanciaBase64(eleccionId, eleccionNombre, ganador, votos, totalVotosEleccion);
+        const nombreArchivo = `Constancia_${eleccionId}_${ganador.replace(/\s+/g, '_')}`;
+
+        const data = await llamarAPI({
+          accion: "adminSubirConstancia",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          imagenBase64,
+          nombreArchivo
+        });
+
+        ocultarAnimacion();
+        if (!data.ok) { alert(data.mensaje); return; }
+
+        const articulo = (eleccionId === 'OP' || eleccionId === 'OV') ? 'del' : 'de la';
         const msg =
           `*COMISIÓN ELECTORAL CEFIX — NOTIFICACIÓN OFICIAL DE RESULTADOS*\n\n` +
-          `Estimado/a *${ganador}*:\n\n` +
-          `Con base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se hace constar que, al haber obtenido *${votosGanador} ${votosGanador === 1 ? 'voto' : 'votos'}*, ha sido formalmente electo/a para asumir la titularidad de *${el.nombre}*.\n\n` +
+          `Estimadx *${ganador}*:\n\n` +
+          `Con base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se hace constar que, al haber obtenido *${votos} ${votos === 1 ? 'voto' : 'votos'}* de un total de *${totalVotosEleccion}*, ha sido formalmente electx para asumir la titularidad ${articulo} *${eleccionNombre}*.\n\n` +
           `A través del presente se valida su designación oficial para el periodo correspondiente.\n\n` +
+          `📄 *Constancia Oficial de Resultados:*\n${data.url}\n\n` +
           `Atentamente,\n*Comisión Electoral · CEFIX*`;
-        const url = `https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`;
-        return `<button type="button" class="btn-verde btn-mini" onclick="window.open('${url}','_blank')">Notificar ganador ${el.id}: ${ganador}</button>`;
-      }).join('');
+
+        window.open(`https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`, '_blank');
+      } catch (e) {
+        ocultarAnimacion();
+        alert("Error al generar la constancia: " + e.message);
+      }
+    }
+
+    async function generarConstanciaFideicoAdmin(votos, totalVotos) {
+      mostrarAnimacion("CONSTANCIA FiDEICO", "Generando constancia de ratificación y subiendo a Drive...");
+      try {
+        const imagenBase64 = await generarConstanciaFideicoBase64(votos, totalVotos);
+        const data = await llamarAPI({
+          accion: "adminSubirConstancia",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          imagenBase64,
+          nombreArchivo: "Constancia_FiDEICO_IAN_PABLO_REYES_RAMIREZ"
+        });
+        ocultarAnimacion();
+        if (!data.ok) { alert(data.mensaje); return; }
+
+        const msg =
+          `*COMISIÓN ELECTORAL CEFIX — VALIDACIÓN OFICIAL FiDEICO*\n\n` +
+          `Estimadx *IAN PABLO REYES RAMÍREZ*:\n\n` +
+          `Con base en los resultados oficiales obtenidos en la *Validación de la Unidad Financiera (FiDEICO)* del *Periodo 27-1*, registrados mediante *SISEI*, se hace constar que por mayoría simple (*${votos} de ${totalVotos} votos*) ha sido ratificada su continuidad al frente de la dirección de *FiDEICO*.\n\n` +
+          `📄 *Constancia Oficial:*\n${data.url}\n\n` +
+          `Atentamente,\n*Comisión Electoral · CEFIX*`;
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      } catch (e) {
+        ocultarAnimacion();
+        alert("Error al generar constancia de FiDEICO: " + e.message);
+      }
     }
 
     function leerArchivoBase64(file) {
@@ -1686,8 +2008,8 @@
       doc.setFont("helvetica", "bold");
       doc.text("VALIDACIÓN FiDEICO (MAYORÍA SIMPLE)", 14, y + 2);
       doc.setFont("helvetica", "normal");
-      doc.text(`- Mantener dirección actual: ${fid.MANTENER} voto(s)`, 18, y + 8);
-      doc.text(`- Solicitar cambio de dirección: ${fid.CAMBIO} voto(s)`, 18, y + 14);
+      doc.text(`- Sí, que continúe Ian Pablo: ${fid.MANTENER} voto(s)`, 18, y + 8);
+      doc.text(`- No, solicitar cambio de dirección: ${fid.CAMBIO} voto(s)`, 18, y + 14);
 
       doc.save("Acta_Oficial_SISEI_27-1_CEFIX.pdf");
     }
