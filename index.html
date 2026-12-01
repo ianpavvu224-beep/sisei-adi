@@ -131,7 +131,7 @@
     .info-usuario strong { font-size: 15px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
     .info-usuario span { font-size: 11px; color: #333333; font-weight: 600; }
 
-    /* RELOJ SPLIT-FLAP LIMPIO (SIN SOMBRAS PESADAS) */
+    /* RELOJ SPLIT-FLAP LIMPIO */
     .caja-timer {
       background: rgba(255, 255, 255, 0.44);
       backdrop-filter: blur(12px);
@@ -293,6 +293,45 @@
       text-transform: uppercase;
     }
 
+    /* MARCO LIQUID GLASS DETRÁS DE CADA FOTO */
+    .foto-glass-marco {
+      padding: 6px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.36));
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 22px rgba(5, 0, 255, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .foto-glass-marco img {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      object-fit: cover;
+      display: block;
+    }
+    .foto-glass-marco.mini img { width: 58px; height: 58px; border-radius: 12px; }
+    .foto-glass-marco.asp img  { width: 64px; height: 64px; border-radius: 12px; }
+    .foto-glass-ini {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: 'Blinker', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .foto-glass-marco.mini .foto-glass-ini { width: 58px; height: 58px; font-size: 20px; }
+    .foto-glass-marco.asp .foto-glass-ini  { width: 64px; height: 64px; font-size: 22px; }
+
     /* SUBDIRECCIONES CON ASPIRANTES + PROPUESTA LIBRE */
     .lista-subdir { display: flex; flex-direction: column; gap: 14px; }
     .card-subdir {
@@ -309,25 +348,27 @@
     .subdir-tag { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
     .subdir-titulo { font-size: 13px; font-weight: 700; color: #111111; line-height: 1.3; }
     .aspirantes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .chip-aspirante {
+    .card-aspirante {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 8px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.65);
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.62);
       border: 1.5px solid rgba(5, 0, 255, 0.18);
       cursor: pointer;
+      text-align: center;
       transition: all 0.2s ease;
     }
-    .chip-aspirante.seleccionado {
-      background: rgba(5, 0, 255, 0.12);
-      border-color: #0500ff;
-      box-shadow: 0 4px 12px rgba(5, 0, 255, 0.18);
+    .card-aspirante.seleccionado {
+      background: rgba(240, 253, 244, 0.85);
+      border-color: #16a34a;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.2);
     }
-    .chip-aspirante img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-    .chip-aspirante .mini-ini { width: 34px; height: 34px; border-radius: 10px; background: rgba(5, 0, 255, 0.12); color: #0500ff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; flex-shrink: 0; }
-    .chip-aspirante span { font-size: 10.5px; font-weight: 800; color: #0f172a; line-height: 1.2; text-align: left; }
+    .card-aspirante strong { font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1.2; text-transform: uppercase; }
+    .card-aspirante small  { font-size: 9.5px; font-weight: 800; color: #0500ff; text-transform: uppercase; }
+    .card-aspirante.seleccionado small { color: #15803d; }
 
     /* BOLETA DE CANDIDATOS Y TARJETAS VERDE/ROJA */
     .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -388,15 +429,17 @@
     .foto-box {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      overflow: hidden;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 16px;
+      padding: 5px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.32));
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
-    .foto-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .foto-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
     .foto-iniciales { font-size: 30px; font-weight: 900; color: #0500ff; opacity: 0.75; }
     .candidato-nombre { font-size: 12.5px; font-weight: 800; color: #000000; line-height: 1.2; text-transform: uppercase; }
 
@@ -453,28 +496,6 @@
     .res-hero-ganador.sin-mayoria {
       background: rgba(254, 242, 242, 0.88);
       border-color: rgba(231, 33, 37, 0.45);
-    }
-    .res-hero-foto {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 2px solid #ffffff;
-      flex-shrink: 0;
-    }
-    .res-hero-ini {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      background: #0f172a;
-      color: #ffffff;
-      font-family: 'Blinker', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
     }
     .cartel-estado {
       display: inline-block;
@@ -673,12 +694,9 @@
     .modal-card button { width: 100%; }
     .modal-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
     .modal-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.45; }
-    .modal-foto-wrap { width: 104px; height: 104px; border-radius: 20px; overflow: hidden; border: 2.5px solid rgba(5, 0, 255, 0.28); box-shadow: 0 10px 22px rgba(5, 0, 255, 0.14); }
-    .modal-foto-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .proyeccion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .proy-card { background: #ffffff; border: 1.5px solid rgba(5, 0, 255, 0.18); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
-    .proy-card img { width: 88px; height: 88px; border-radius: 16px; object-fit: cover; }
 
     .telemetria-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
     .tel-item { background: rgba(5, 0, 255, 0.06); border: 1px solid rgba(5, 0, 255, 0.16); border-radius: 12px; padding: 8px 10px; }
@@ -985,23 +1003,14 @@
         </div>
 
         <div class="bloque-info">
-          <h4>Registrar Candidato o Aspirante (Foto 1:1)</h4>
+          <h4>Registrar Candidato Oficial (Foto 1:1)</h4>
           <div>
-            <label for="candEleccion">Puesto o Subdirección</label>
+            <label for="candEleccion">Puesto en elección</label>
             <select id="candEleccion">
-              <optgroup label="Elecciones Oficiales">
-                <option value="OP">OP — Órgano de Presidencia</option>
-                <option value="OV">OV — Órgano de Vicepresidencia</option>
-                <option value="Di">Di — Dirección de Ingeniería</option>
-                <option value="DA">DA — Dirección de Administración</option>
-              </optgroup>
-              <optgroup label="Aspirantes a Subdirecciones">
-                <option value="SDVS">SDVS — Divulgación y Vinculación</option>
-                <option value="SRPM">SRPM — Relaciones Públicas y Merc.</option>
-                <option value="SAS">SAS — Aviónica y Sistemas</option>
-                <option value="SER">SER — Estructuras y Recuperación</option>
-                <option value="SSOC">SSOC — Seguridad y Operaciones</option>
-              </optgroup>
+              <option value="OP">OP — Órgano de Presidencia</option>
+              <option value="OV">OV — Órgano de Vicepresidencia</option>
+              <option value="Di">Di — Dirección de Ingeniería</option>
+              <option value="DA">DA — Dirección de Administración</option>
             </select>
           </div>
           <div>
@@ -1016,7 +1025,30 @@
             <label for="candFoto">Foto cuadrada 1:1 (JPG o PNG)</label>
             <input type="file" id="candFoto" accept="image/png, image/jpeg">
           </div>
-          <button type="button" class="btn-azul" onclick="guardarCandidatoDrive()">Subir a SISEI</button>
+          <button type="button" class="btn-azul" onclick="guardarCandidatoDrive()">Subir Candidato a SISEI</button>
+        </div>
+
+        <div class="bloque-info">
+          <h4>Registrar Aspirantes a Subdirecciones (Foto 1:1)</h4>
+          <div>
+            <label for="aspSubdir">Subdirección</label>
+            <select id="aspSubdir">
+              <option value="SDVS">SDVS — Divulgación y Vinculación Social</option>
+              <option value="SRPM">SRPM — Relaciones Públicas y Mercadotecnia</option>
+              <option value="SAS">SAS — Aviónica y Sistemas</option>
+              <option value="SER">SER — Estructuras y Recuperación</option>
+              <option value="SSOC">SSOC — Seguridad y Operaciones de Campo</option>
+            </select>
+          </div>
+          <div>
+            <label for="aspNombre">Nombre completo del aspirante</label>
+            <input type="text" id="aspNombre" placeholder="EJ. NOMBRE DEL ASPIRANTE" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
+          </div>
+          <div>
+            <label for="aspFoto">Foto cuadrada 1:1 (JPG o PNG)</label>
+            <input type="file" id="aspFoto" accept="image/png, image/jpeg">
+          </div>
+          <button type="button" class="btn-azul" onclick="guardarAspiranteSubdir()">Agregar Aspirante a SISEI</button>
         </div>
 
         <div class="bloque-info">
@@ -1025,7 +1057,7 @@
         </div>
 
         <div class="bloque-info">
-          <h4>Cierre Oficial, Constancias y Asamblea</h4>
+          <h4>Cierre Oficial, Constancias y Notificaciones</h4>
           <div id="adminWhatsappGanadores" style="display:flex; flex-direction:column; gap:8px;"></div>
           <button type="button" class="btn-azul btn-mini" onclick="abrirModoProyeccion()">Modo Proyección / Asamblea</button>
           <button type="button" class="btn-oscuro btn-mini" onclick="descargarActaPDF()">Descargar Acta Oficial (PDF)</button>
@@ -1049,11 +1081,11 @@
     <p class="leyenda-cargo">Proceso Electoral Periodo 27-1 · Administrado y operado por la <strong>Comisión Electoral</strong>.</p>
   </footer>
 
-  <!-- MODAL CONFIRMACIÓN CENTRADO CON FOTO -->
+  <!-- MODAL CONFIRMACIÓN CENTRADO CON MARCO GLASS -->
   <div id="modalConfirmar" class="modal-overlay oculto">
     <div class="modal-card">
       <h3>Confirmar voto</h3>
-      <div id="modalFotoWrap" class="modal-foto-wrap oculto">
+      <div id="modalFotoWrap" class="foto-glass-marco oculto">
         <img id="modalFotoImg" src="" alt="Candidato">
       </div>
       <p id="textoModalConfirmar"></p>
@@ -1230,6 +1262,15 @@
       div.textContent = mensaje;
       cont.appendChild(div);
       setTimeout(() => { div.remove(); }, 3200);
+    }
+
+    function renderFotoGlassHtml(foto, nombre, extraClass = '') {
+      const ini = String(nombre).split(' ').slice(0, 2).map(p => p[0]).join('');
+      return `
+        <div class="foto-glass-marco ${extraClass}">
+          ${foto ? `<img src="${foto}" alt="${nombre}">` : `<div class="foto-glass-ini">${ini}</div>`}
+        </div>
+      `;
     }
 
     function reiniciarInactividad() {
@@ -1789,7 +1830,7 @@
       }
     }
 
-    // COMPROBANTE DE PARTICIPACIÓN CON PLANTILLA comprobante-de-participacio
+    // COMPROBANTE DE PARTICIPACIÓN CON SELLO DORADO DE VERIFICACIÓN
     async function descargarComprobanteParticipacion() {
       if (document.fonts && document.fonts.load) {
         await Promise.all([
@@ -1866,6 +1907,55 @@
       ctx.fillText(folios.DA || 'SELLADO',      w * 0.736, h * 0.660);
       ctx.fillText(folios.FiDEiCO || 'SELLADO', w * 0.600, h * 0.734);
 
+      // SELLO DORADO DE VERIFICACIÓN
+      ctx.save();
+      const sw = w * 0.155, sh = h * 0.145;
+      ctx.translate(w * 0.855, h * 0.845);
+
+      const oroGrad = ctx.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2);
+      oroGrad.addColorStop(0, '#8a6200');
+      oroGrad.addColorStop(0.25, '#e8c45e');
+      oroGrad.addColorStop(0.5, '#fff4bd');
+      oroGrad.addColorStop(0.75, '#c89b2b');
+      oroGrad.addColorStop(1, '#785200');
+
+      const x0 = -sw / 2, y0 = -sh / 2, rC = sw * 0.1;
+      ctx.beginPath();
+      ctx.moveTo(x0 + rC, y0);
+      ctx.lineTo(x0 + sw - rC, y0);
+      ctx.quadraticCurveTo(x0 + sw, y0, x0 + sw, y0 + rC);
+      ctx.lineTo(x0 + sw, y0 + sh * 0.78);
+      ctx.lineTo(0, y0 + sh);
+      ctx.lineTo(x0, y0 + sh * 0.78);
+      ctx.lineTo(x0, y0 + rC);
+      ctx.quadraticCurveTo(x0, y0, x0 + rC, y0);
+      ctx.closePath();
+
+      ctx.shadowColor = 'rgba(138, 98, 0, 0.30)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = oroGrad;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = Math.max(2, w * 0.0028);
+      ctx.strokeStyle = '#fff8d6';
+      ctx.stroke();
+
+      ctx.fillStyle = '#4a3300';
+      ctx.font = `900 ${Math.round(sw * 0.10)}px "Inter", sans-serif`;
+      ctx.fillText('★★★★★', 0, -sh * 0.33);
+      ctx.fillText('VERIFICADO', 0, -sh * 0.19);
+
+      ctx.fillStyle = '#1f1500';
+      ctx.font = `700 ${Math.round(sw * 0.24)}px "Blinker", sans-serif`;
+      ctx.fillText(`${completadas} DE 5`, 0, sh * 0.01);
+
+      ctx.fillStyle = '#4a3300';
+      ctx.font = `700 ${Math.round(sw * 0.09)}px "Inter", sans-serif`;
+      ctx.fillText('BOLETAS SISEI', 0, sh * 0.15);
+      ctx.fillText('PERIODO 27-1', 0, sh * 0.24);
+      ctx.restore();
+
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
       a.download = `Comprobante_SISEI_${usuarioActivo.matricula}.png`;
@@ -1899,24 +1989,24 @@
         aspirantes.forEach(a => nombresPadron.add(a.nombre));
 
         const opciones = [
-          `<option value="NO PROPONER A NADIE">— No proponer a nadie —</option>`,
+          `<option value="NO PROPONER A NADIE">— No postular a nadie —</option>`,
           ...Array.from(nombresPadron).sort().map(nom => `<option value="${nom}">${nom}</option>`)
         ].join('');
 
         let htmlAspirantes = "";
         if (aspirantes.length > 0) {
           htmlAspirantes = `
-            <div style="font-size:10.5px; font-weight:800; color:#475569; text-transform:uppercase;">Apoyar una postulación registrada:</div>
+            <div style="font-size:11px; font-weight:900; color:#0500ff; text-transform:uppercase; letter-spacing:0.04em;">
+              Aspirantes (toca para apoyar su postulación):
+            </div>
             <div class="aspirantes-grid">
-              ${aspirantes.map(a => {
-                const ini = a.nombre.split(' ').slice(0, 2).map(p => p[0]).join('');
-                return `
-                  <div class="chip-aspirante asp-grupo-${idx}" data-nombre="${a.nombre}" onclick="seleccionarAspiranteSubdir(${idx}, '${a.nombre.replace(/'/g, "\\'")}')">
-                    ${a.foto ? `<img src="${a.foto}" alt="${a.nombre}">` : `<div class="mini-ini">${ini}</div>`}
-                    <span>${a.nombre}</span>
-                  </div>
-                `;
-              }).join('')}
+              ${aspirantes.map(a => `
+                <div class="card-aspirante asp-grupo-${idx}" data-nombre="${a.nombre}" onclick="seleccionarAspiranteSubdir(${idx}, '${a.nombre.replace(/'/g, "\\'")}')">
+                  ${renderFotoGlassHtml(a.foto, a.nombre, 'asp')}
+                  <strong>${a.nombre}</strong>
+                  <small>Apoyar postulación</small>
+                </div>
+              `).join('')}
             </div>
           `;
         }
@@ -1927,7 +2017,9 @@
             <span class="subdir-titulo">${sub.nombre.replace(` (${sub.sigla})`, '')}</span>
           </div>
           ${htmlAspirantes}
-          <div style="font-size:10.5px; font-weight:700; color:#475569; margin-top:2px;">O proponer a otro integrante del padrón:</div>
+          <div style="font-size:10.5px; font-weight:700; color:#475569; margin-top:2px;">
+            O postular a otra persona (o no postular a nadie):
+          </div>
           <select id="subSel${idx}" ${deshabilitado ? 'disabled' : ''} onchange="seleccionarAspiranteSubdir(${idx}, this.value)">
             ${opciones}
           </select>
@@ -1945,8 +2037,8 @@
 
       const btn = document.getElementById('btnGuardarSubdir');
       btn.disabled = deshabilitado;
-      btn.textContent = yaEnvio ? "✓ Propuestas enviadas" : "Enviar propuestas de subdirección";
-      btn.className = yaEnvio ? "btn-verde" : "btn-azul";
+      btn.textContent = esAdmin ? "Vista previa (Comisión Electoral)" : (yaEnvio ? "✓ Propuestas enviadas" : "Enviar propuestas de subdirección");
+      btn.className = esAdmin ? "btn-cristal" : (yaEnvio ? "btn-verde" : "btn-azul");
     }
 
     async function guardarSondeoSubdirecciones() {
@@ -1972,19 +2064,27 @@
       }
     }
 
-    // OPINIONES 27-1
+    // OPINIONES 27-1 (BLOQUEADO PARA ADMIN)
     function renderOpinionUI() {
       const btn = document.getElementById('btnEnviarOpinion');
       const t1 = document.getElementById('opExpectativas');
       const t2 = document.getElementById('opPropuestas');
       const chk = document.getElementById('opAnonimo');
+      const esAdmin = usuarioActivo.rol === "ADMIN";
       const ya = estado.miOpinionEnviada;
-      t1.disabled = ya;
-      t2.disabled = ya;
-      chk.disabled = ya;
-      btn.disabled = ya;
-      btn.textContent = ya ? "✓ Opinión enviada para el Periodo 27-1" : "Enviar opinión al Consejo Directivo";
-      btn.className = ya ? "btn-verde" : "btn-azul";
+
+      t1.disabled = ya || esAdmin;
+      t2.disabled = ya || esAdmin;
+      chk.disabled = ya || esAdmin;
+      btn.disabled = ya || esAdmin;
+
+      if (esAdmin) {
+        btn.textContent = "Vista previa (Comisión Electoral no envía opiniones)";
+        btn.className = "btn-cristal";
+      } else {
+        btn.textContent = ya ? "✓ Opinión enviada para el Periodo 27-1" : "Enviar opinión al Consejo Directivo";
+        btn.className = ya ? "btn-verde" : "btn-azul";
+      }
     }
 
     async function enviarOpinion27() {
@@ -2115,22 +2215,27 @@
           const pctLider = Math.round((liderVotos / totalEl) * 100);
           const alcanzoMayoria = liderVotos >= mayoriaNecesaria;
           const candObj = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === liderNom);
-          const ini = liderNom.split(' ').slice(0, 2).map(p => p[0]).join('');
 
           if (esEmpate) {
+            const c1 = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === validos[0][0]);
+            const c2 = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === validos[1][0]);
             heroHtml = `
               <div class="res-hero-ganador empate">
-                <div style="width:100%;">
+                <div style="display:flex; gap:6px;">
+                  ${renderFotoGlassHtml(c1?.foto, validos[0][0], 'mini')}
+                  ${renderFotoGlassHtml(c2?.foto, validos[1][0], 'mini')}
+                </div>
+                <div style="min-width:0;">
                   <span class="cartel-estado empate">EMPATE — SEGUNDA VUELTA</span>
-                  <div style="font-size:13px; font-weight:800; color:#1f1500;">${validos[0][0]} y ${validos[1][0]}</div>
-                  <div style="font-size:11.5px; font-weight:600; color:#713f12;">Empatados con ${liderVotos} de ${totalEl} votos (${pctLider}%)</div>
+                  <div style="font-size:12.5px; font-weight:800; color:#1f1500;">${validos[0][0]} y ${validos[1][0]}</div>
+                  <div style="font-size:11px; font-weight:600; color:#713f12;">${liderVotos} de ${totalEl} votos (${pctLider}%)</div>
                 </div>
               </div>
             `;
           } else if (alcanzoMayoria) {
             heroHtml = `
               <div class="res-hero-ganador">
-                ${candObj && candObj.foto ? `<img class="res-hero-foto" src="${candObj.foto}" alt="${liderNom}">` : `<div class="res-hero-ini">${ini}</div>`}
+                ${renderFotoGlassHtml(candObj?.foto, liderNom, 'mini')}
                 <div style="min-width:0;">
                   <span class="cartel-estado electo">ELECTO · MAYORÍA SIMPLE</span>
                   <div style="font-size:14px; font-weight:900; color:#0f172a; line-height:1.2;">${liderNom}</div>
@@ -2141,11 +2246,11 @@
           } else {
             heroHtml = `
               <div class="res-hero-ganador sin-mayoria">
-                ${candObj && candObj.foto ? `<img class="res-hero-foto" src="${candObj.foto}" alt="${liderNom}">` : `<div class="res-hero-ini">${ini}</div>`}
+                ${renderFotoGlassHtml(candObj?.foto, liderNom, 'mini')}
                 <div style="min-width:0;">
                   <span class="cartel-estado invalido">SIN MAYORÍA SIMPLE</span>
                   <div style="font-size:13px; font-weight:800; color:#0f172a;">${liderNom}</div>
-                  <div style="font-size:11px; font-weight:700; color:#b91c1c;">Obtuvo ${liderVotos} de ${totalEl} votos (se requieren ${mayoriaNecesaria})</div>
+                  <div style="font-size:11px; font-weight:700; color:#b91c1c;">Obtuvo ${liderVotos} de ${totalEl} votos (requiere ${mayoriaNecesaria})</div>
                 </div>
               </div>
             `;
@@ -2196,7 +2301,7 @@
       renderRegistroNominal();
     }
 
-    // MODO PROYECCIÓN / ASAMBLEA
+    // MODO PROYECCIÓN / ASAMBLEA (FOTOS CON MARCO GLASS EN TODOS LOS RECUADROS)
     function abrirModoProyeccion() {
       if (estado.urnaAbierta || !estado.votosNominales) {
         toast("Cierra primero la votación para proyectar resultados", "err");
@@ -2219,21 +2324,45 @@
 
         const mayoria = Math.floor(tot / 2) + 1;
         if (ord.length > 1 && ord[0][1] === ord[1][1]) {
-          return `<div class="proy-card" style="border-color:#eab308; background:#fefce8;"><span class="cartel-estado empate">EMPATE · 2DA VUELTA</span><strong>${el.nombre}</strong><span style="font-size:12px;">${ord[0][0]} y ${ord[1][0]}</span></div>`;
+          const c1 = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ord[0][0]);
+          const c2 = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ord[1][0]);
+          return `
+            <div class="proy-card" style="border-color:#eab308; background:#fefce8;">
+              <span class="cartel-estado empate">EMPATE · 2DA VUELTA</span>
+              <span style="font-size:11px; font-weight:800; color:#854d0e;">${el.id} · ${el.nombre}</span>
+              <div style="display:flex; gap:8px; justify-content:center;">
+                ${renderFotoGlassHtml(c1?.foto, ord[0][0], 'mini')}
+                ${renderFotoGlassHtml(c2?.foto, ord[1][0], 'mini')}
+              </div>
+              <strong style="font-size:12.5px; color:#1f1500;">${ord[0][0]} y ${ord[1][0]}</strong>
+              <span class="badge-voto no">${ord[0][1]} de ${tot} votos c/u</span>
+            </div>
+          `;
         }
+
         const ganador = ord[0][0];
         const votos = ord[0][1];
         const pct = tot ? Math.round((votos / tot) * 100) : 0;
-        if (votos < mayoria) {
-          return `<div class="proy-card" style="border-color:#e72125; background:#fef2f2;"><span class="cartel-estado invalido">SIN MAYORÍA SIMPLE</span><strong>${el.nombre}</strong><span style="font-size:12px;">${ganador} (${votos}/${tot})</span></div>`;
-        }
         const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
+
+        if (votos < mayoria) {
+          return `
+            <div class="proy-card" style="border-color:#e72125; background:#fef2f2;">
+              <span class="cartel-estado invalido">SIN MAYORÍA SIMPLE</span>
+              <span style="font-size:11px; font-weight:800; color:#b91c1c; text-transform:uppercase;">${el.id} · ${el.nombre}</span>
+              ${renderFotoGlassHtml(cand?.foto, ganador)}
+              <strong style="font-size:14px; color:#0f172a;">${ganador}</strong>
+              <span class="badge-voto no">${votos} de ${tot} votos (requiere ${mayoria})</span>
+            </div>
+          `;
+        }
+
         return `
           <div class="proy-card">
             <span class="cartel-estado electo">ELECTO</span>
             <span style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase;">${el.id} · ${el.nombre}</span>
-            ${cand && cand.foto ? `<img src="${cand.foto}" alt="${ganador}">` : ''}
-            <strong style="font-size:16px; color:#0f172a;">${ganador}</strong>
+            ${renderFotoGlassHtml(cand?.foto, ganador)}
+            <strong style="font-size:15px; color:#0f172a;">${ganador}</strong>
             <span class="badge-voto si">${votos} de ${tot} votos (${pct}%)</span>
           </div>
         `;
@@ -2260,6 +2389,18 @@
       if (navigator.clipboard) {
         navigator.clipboard.writeText(txt).then(() => toast(`Copiados ${pend.length} pendientes al portapapeles`, "ok"));
       }
+    }
+
+    function notificarNoElecto(eleccionId, eleccionNombre, candidatoNombre, votos, totalVotos, motivo, telLimpio) {
+      const articulo = (eleccionId === 'OP' || eleccionId === 'OV') ? 'del' : 'de la';
+      const msg =
+        `*COMISIÓN ELECTORAL CEFIX — NOTIFICACIÓN OFICIAL DE RESULTADOS*\n\n` +
+        `Estimadx *${candidatoNombre}*:\n\n` +
+        `Con base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se le informa que, al haber obtenido *${votos} ${votos === 1 ? 'voto' : 'votos'}* de un total de *${totalVotos} emitidos* para la titularidad ${articulo} *${eleccionNombre}*, ${motivo}.\n\n` +
+        `La Comisión Electoral agradece sinceramente su postulación, compromiso e interés por contribuir al desarrollo del *Club de Cohetería Experimental CEFIX*.\n\n` +
+        `Atentamente,\n*Comisión Electoral · Club de Cohetería Experimental CEFIX*`;
+
+      window.open(`https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function renderAdmin() {
@@ -2307,15 +2448,28 @@
         if (ord.length > 1 && ord[0][1] === ord[1][1]) {
           return `<div style="font-size:12px; background:#fef9c3; color:#713f12; padding:8px 10px; border-radius:10px; font-weight:800;">${el.id}: EMPATE (${ord[0][0]} y ${ord[1][0]}) — Segunda vuelta</div>`;
         }
+
         const ganador = ord[0][0];
         const votosGanador = ord[0][1];
         const mayoria = Math.floor(totalEl / 2) + 1;
+
+        const noElectos = estado.candidatos.filter(c => c.eleccionId === el.id && (votosGanador < mayoria || c.nombre !== ganador));
+        const botonesNoElectos = noElectos.map(c => {
+          const vCand = conteo[c.nombre] || 0;
+          const telC = String(c.tel || '').replace(/\D/g, '');
+          const motivo = (votosGanador < mayoria && c.nombre === ganador)
+            ? "no se alcanzó la mayoría simple requerida (50% + 1 de los votos emitidos) para concretar la elección"
+            : "no resultó electx en el presente proceso electoral";
+          return `<button type="button" class="btn-cristal btn-mini" onclick="notificarNoElecto('${el.id}','${el.nombre}','${c.nombre}',${vCand},${totalEl},'${motivo}','${telC}')">Notificar resultado ${el.id}: ${c.nombre}</button>`;
+        }).join('');
+
         if (votosGanador < mayoria) {
-          return `<div style="font-size:12px; background:#fef2f2; color:#b91c1c; padding:8px 10px; border-radius:10px; font-weight:800;">${el.id}: ${ganador} no alcanzó mayoría simple (${votosGanador}/${totalEl}, requiere ${mayoria})</div>`;
+          return `<div style="font-size:12px; background:#fef2f2; color:#b91c1c; padding:8px 10px; border-radius:10px; font-weight:800;">${el.id}: ${ganador} no alcanzó mayoría simple (${votosGanador}/${totalEl}, requiere ${mayoria})</div>${botonesNoElectos}`;
         }
+
         const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
         const telLimpio = cand ? String(cand.tel).replace(/\D/g, '') : '';
-        return `<button type="button" class="btn-verde btn-mini" onclick="notificarGanadorConConstancia('${el.id}','${el.nombre}','${ganador}',${votosGanador},'${telLimpio}')">Constancia y WhatsApp ${el.id}: ${ganador}</button>`;
+        return `<button type="button" class="btn-verde btn-mini" onclick="notificarGanadorConConstancia('${el.id}','${el.nombre}','${ganador}',${votosGanador},'${telLimpio}')">Constancia y WhatsApp ${el.id}: ${ganador}</button>${botonesNoElectos}`;
       }).join('');
 
       const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
@@ -2470,14 +2624,14 @@
 
       ctx.fillStyle = '#1f1500';
       ctx.font = `700 ${Math.round(sw * 0.245)}px "Blinker", sans-serif`;
-      ctx.fillText(`${votos} ${votos === 1 ? 'VOTO' : 'VOTOS'}`, 0, sh * 0.01);
+      ctx.fillText(`${votos} ${votos === 1 ? 'VOTO' : 'VOTOS'}`, 0, sh * 0.00);
 
       ctx.fillStyle = '#4a3300';
       ctx.font = `700 ${Math.round(sw * 0.092)}px "Inter", sans-serif`;
-      ctx.fillText(`DE ${totalVotos} EMITIDOS`, 0, sh * 0.22);
+      ctx.fillText(`DE ${totalVotos} EMITIDOS`, 0, sh * 0.145);
 
       ctx.font = `800 ${Math.round(sw * 0.088)}px "Inter", sans-serif`;
-      ctx.fillText('PERIODO 27-1', 0, sh * 0.31);
+      ctx.fillText('PERIODO 27-1', 0, sh * 0.235);
 
       ctx.restore();
     }
@@ -2666,7 +2820,7 @@
 
       if (!nombre) { toast("Escribe el nombre del postulante", "err"); return; }
 
-      mostrarAnimacion("SUBIENDO REGISTRO", "Optimizando foto 1:1 y guardando en Drive...");
+      mostrarAnimacion("SUBIENDO CANDIDATO", "Optimizando foto 1:1 y guardando en Drive...");
       try {
         let fotoBase64 = "";
         let fotoMime = "";
@@ -2687,11 +2841,46 @@
         document.getElementById('candNombre').value = "";
         document.getElementById('candTel').value = "";
         document.getElementById('candFoto').value = "";
-        await mostrarExitoVuelo("¡REGISTRO LISTO!", "Ya aparece en SISEI");
+        await mostrarExitoVuelo("¡CANDIDATO LISTO!", "Ya aparece en SISEI");
         aplicarEstado(data);
       } catch (e) {
         ocultarAnimacion();
-        toast("Error al subir registro", "err");
+        toast("Error al subir candidato", "err");
+      }
+    }
+
+    async function guardarAspiranteSubdir() {
+      const eleccionId = document.getElementById('aspSubdir').value;
+      const nombre = document.getElementById('aspNombre').value.trim().toUpperCase();
+      const file = document.getElementById('aspFoto').files[0];
+
+      if (!nombre) { toast("Escribe el nombre del aspirante", "err"); return; }
+
+      mostrarAnimacion("SUBIENDO ASPIRANTE", "Optimizando foto 1:1 y guardando en Drive...");
+      try {
+        let fotoBase64 = "";
+        let fotoMime = "";
+        if (file) {
+          const resFile = await comprimirFotoCandidato(file);
+          fotoBase64 = resFile.base64;
+          fotoMime = resFile.mime;
+        }
+
+        const data = await llamarAPI({
+          accion: "adminGuardarCandidato",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          eleccionId, nombre, telefono: "", fotoBase64, fotoMime
+        });
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
+
+        document.getElementById('aspNombre').value = "";
+        document.getElementById('aspFoto').value = "";
+        await mostrarExitoVuelo("¡ASPIRANTE LISTO!", "Ya aparece en Subdirecciones");
+        aplicarEstado(data);
+      } catch (e) {
+        ocultarAnimacion();
+        toast("Error al subir aspirante", "err");
       }
     }
 
