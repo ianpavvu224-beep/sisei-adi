@@ -42,6 +42,37 @@
     .oculto { display: none !important; }
     .precarga-fuente { position: absolute; opacity: 0; pointer-events: none; font-family: 'Blinker', sans-serif; font-weight: 700; }
 
+    /* TOAST NOTIFICATIONS (SIN ALERT DEL NAVEGADOR) */
+    #toastContainer {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 380px);
+      pointer-events: none;
+    }
+    .toast {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      text-align: center;
+      animation: toastIn 0.28s ease-out;
+    }
+    .toast.ok { background: rgba(21, 128, 61, 0.94); }
+    .toast.err { background: rgba(220, 38, 38, 0.94); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
     /* LIQUID GLASS */
     .encabezado-logos,
     .panel,
@@ -85,7 +116,7 @@
     }
 
     .contenido-central { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-    .panel { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+    .panel { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 
     /* BARRA DE SESIÓN */
     .barra-sesion {
@@ -97,48 +128,105 @@
       gap: 8px;
     }
     .acciones-sesion { display: flex; gap: 6px; flex-shrink: 0; }
-    .info-usuario strong { font-size: 15.5px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
-    .info-usuario span { font-size: 11.5px; color: #333333; font-weight: 600; }
+    .info-usuario strong { font-size: 15px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
+    .info-usuario span { font-size: 11px; color: #333333; font-weight: 600; }
 
-    /* EFECTO HOLOGRÁFICO / METÁLICO EN LOS NÚMEROS */
-    @keyframes brilloNumeros {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes popNumero {
-      0%   { transform: scale(0.88); opacity: 0.6; }
-      60%  { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* TEMPORIZADOR AEROESPACIAL T- */
+    /* RELOJ SPLIT-FLAP (TABLERO MECÁNICO) */
     .caja-timer {
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.44);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 20px;
-      padding: 16px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 22px;
+      padding: 16px 12px;
       text-align: center;
       box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9);
     }
-    .timer-etiqueta { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.10em; color: #334155; margin-bottom: 4px; }
-    .timer-digitos {
-      font-variant-numeric: tabular-nums;
-      font-size: 40px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      background: linear-gradient(110deg, #020617 0%, #0500ff 38%, #00a8ff 52%, #0500ff 66%, #020617 100%);
-      background-size: 240% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: brilloNumeros 5s ease-in-out infinite;
-      filter: drop-shadow(0 4px 10px rgba(5, 0, 255, 0.18));
+    .timer-etiqueta { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.10em; color: #334155; margin-bottom: 10px; }
+
+    .split-flap-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .timer-fecha { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #222222; }
+    .flap-prefix {
+      font-family: 'Blinker', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0500ff;
+      margin-right: 2px;
+      letter-spacing: -0.02em;
+    }
+    .flap-sep {
+      font-weight: 900;
+      font-size: 22px;
+      color: #0f172a;
+      opacity: 0.45;
+      margin-top: -12px;
+    }
+    .flap-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .flap-unit small {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #475569;
+      text-transform: uppercase;
+    }
+    .flap-card {
+      position: relative;
+      width: 64px;
+      height: 58px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 49%, #020617 51%, #0f172a 100%);
+      color: #ffffff;
+      font-family: 'Blinker', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+    .flap-card.azul {
+      background: linear-gradient(180deg, #0500ff 0%, #1d4ed8 49%, #0400cc 51%, #0500ff 100%);
+      box-shadow: 0 8px 18px rgba(5, 0, 255, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .flap-card.alerta {
+      background: linear-gradient(180deg, #e72125 0%, #dc2626 49%, #b91c1c 51%, #e72125 100%);
+      box-shadow: 0 8px 18px rgba(231, 33, 37, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .flap-card::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 2px;
+      background: rgba(0, 0, 0, 0.45);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .flap-card::before {
+      content: "";
+      position: absolute;
+      left: 3px; right: 3px; top: calc(50% - 3px);
+      height: 6px;
+      border-left: 3px solid rgba(255, 255, 255, 0.25);
+      border-right: 3px solid rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+    }
+    @keyframes flipTick {
+      0%   { transform: perspective(220px) rotateX(-28deg); filter: brightness(1.18); }
+      100% { transform: perspective(220px) rotateX(0deg); filter: brightness(1); }
+    }
+    .flap-card.tick { animation: flipTick 0.26s ease-out; }
+
+    .timer-fecha { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: #222222; }
     .timer-estado {
       display: inline-flex;
       align-items: center;
@@ -154,7 +242,7 @@
     .timer-estado.abierta { background: rgba(22, 163, 74, 0.16); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.4); }
     .timer-estado.inminente, .timer-estado.cerrada { background: rgba(231, 33, 37, 0.14); color: #e72125; border: 1px solid rgba(231, 33, 37, 0.4); }
 
-    /* CHECKLIST DE IGNICIÓN (PROGRESO DEL VOTANTE) */
+    /* AVANCE DE VOTACIÓN */
     .barra-progreso-wrap {
       background: rgba(255, 255, 255, 0.48);
       border: 1px solid rgba(255, 255, 255, 0.8);
@@ -169,7 +257,10 @@
     .barra-progreso-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(5, 0, 255, 0.12); overflow: hidden; }
     .barra-progreso-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0500ff, #00c6ff, #16a34a); transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* KPIs GRANDES */
+    /* KPIs */
+    @keyframes brilloNumeros { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes popNumero { 0% { transform: scale(0.88); opacity: 0.6; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
     .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .dato-resumen {
       background: rgba(255, 255, 255, 0.45);
@@ -181,7 +272,7 @@
     }
     .dato-resumen strong {
       display: block;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.03em;
@@ -191,43 +282,24 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .dato-resumen strong.ok {
-      background: linear-gradient(135deg, #16a34a, #059669, #34d399);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: brilloNumeros 4s ease infinite;
-    }
-    .dato-resumen strong.azul {
-      background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: brilloNumeros 4s ease infinite;
-    }
-    .dato-resumen strong.pend {
-      background: linear-gradient(135deg, #dc2626, #ef4444, #f97316);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .dato-resumen strong.ok { background: linear-gradient(135deg, #16a34a, #059669, #34d399); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-resumen strong.azul { background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-resumen strong.pend { background: linear-gradient(135deg, #dc2626, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .dato-resumen strong.pop-num { animation: popNumero 0.35s ease-out; }
     .dato-resumen span { display: block; margin-top: 3px; font-size: 10px; font-weight: 700; color: #333333; text-transform: uppercase; }
 
     /* TABS */
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: rgba(255, 255, 255, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.75);
-      padding: 5px;
+      padding: 4px;
       border-radius: 999px;
     }
-    .nav-tabs.con-admin { grid-template-columns: repeat(4, 1fr); }
-    .tab-btn { padding: 9px 6px; font-size: 12px; font-weight: 700; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #222222; box-shadow: none; }
+    .nav-tabs.con-admin { grid-template-columns: repeat(5, 1fr); }
+    .tab-btn { padding: 8px 4px; font-size: 11px; font-weight: 700; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #222222; box-shadow: none; }
     .tab-btn.activo {
       background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85));
       color: #ffffff;
@@ -251,17 +323,17 @@
     .fila-eleccion.votada { background: rgba(240, 253, 244, 0.62); border-color: rgba(22, 163, 74, 0.55); }
     .eleccion-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .sigla-badge { display: flex; align-items: center; gap: 3px; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; color: #000000; flex-shrink: 0; }
-    .sigla-badge.fideico-badge { font-size: 13px; letter-spacing: -0.02em; background: rgba(5, 0, 255, 0.09); color: #0500ff; padding: 4px 7px; border-radius: 8px; }
+    .sigla-badge.fideico-texto { font-size: 14px; letter-spacing: -0.03em; color: #000000; }
     .sigla-equis { display: flex; flex-direction: column; font-size: 7px; line-height: 7px; font-weight: 900; color: #0500ff; }
     .eleccion-nombre { font-size: 13px; font-weight: 800; color: #111111; line-height: 1.2; }
     .eleccion-sub { font-size: 11px; font-weight: 600; color: #444444; }
     .btn-votar-mini { padding: 9px 14px; font-size: 12px; flex-shrink: 0; }
 
-    /* SUBDIRECCIONES */
+    /* SUBDIRECCIONES CON ASPIRANTES + PROPUESTA LIBRE */
     .lista-subdir { display: flex; flex-direction: column; gap: 14px; }
     .card-subdir {
-      background: rgba(255, 255, 255, 0.44);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       border-radius: 18px;
       padding: 14px 16px;
       display: flex;
@@ -272,6 +344,26 @@
     .subdir-header { display: flex; align-items: center; gap: 8px; }
     .subdir-tag { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
     .subdir-titulo { font-size: 13px; font-weight: 700; color: #111111; line-height: 1.3; }
+    .aspirantes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .chip-aspirante {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid rgba(5, 0, 255, 0.18);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip-aspirante.seleccionado {
+      background: rgba(5, 0, 255, 0.12);
+      border-color: #0500ff;
+      box-shadow: 0 4px 12px rgba(5, 0, 255, 0.18);
+    }
+    .chip-aspirante img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .chip-aspirante .mini-ini { width: 34px; height: 34px; border-radius: 10px; background: rgba(5, 0, 255, 0.12); color: #0500ff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; flex-shrink: 0; }
+    .chip-aspirante span { font-size: 10.5px; font-weight: 800; color: #0f172a; line-height: 1.2; text-align: left; }
 
     /* BOLETA DE CANDIDATOS Y TARJETAS VERDE/ROJA */
     .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -302,8 +394,6 @@
       box-shadow: 0 12px 24px rgba(22, 163, 74, 0.30), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55);
       color: #ffffff;
     }
-    .card-fideico-si:hover { border-color: #ffffff; }
-
     .card-fideico-no {
       background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125);
       background-size: 220% 220%;
@@ -312,7 +402,6 @@
       box-shadow: 0 12px 24px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45);
       color: #ffffff;
     }
-    .card-fideico-no:hover { border-color: #ffffff; }
 
     .fideico-icono-box {
       width: 100%;
@@ -357,7 +446,6 @@
       padding: 8px 12px;
       border-radius: 12px;
     }
-
     .contexto-boleta {
       font-size: 12px;
       color: #1e293b;
@@ -369,27 +457,65 @@
       text-align: center;
     }
 
-    /* INPUTS Y CAMPO PIN CON OJITO */
+    /* BÓVEDA SELLADA Y RESULTADOS CON BARRAS */
+    .boveda-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(5, 0, 255, 0.78));
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 32px rgba(5, 0, 255, 0.22);
+    }
+    .boveda-card h4 { margin: 0; color: #ffffff; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .boveda-card p { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.85); line-height: 1.45; }
+
+    .res-bar-item { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+    .res-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; }
+    .res-bar-user { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .res-bar-user img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(5, 0, 255, 0.25); }
+    .res-bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(5, 0, 255, 0.10); overflow: hidden; }
+    .res-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0500ff, #00a8ff); transition: width 0.6s ease; }
+    .res-bar-fill.ganador { background: linear-gradient(90deg, #16a34a, #34d399); }
+
+    .filtros-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .filtro-pill {
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 1px solid rgba(5, 0, 255, 0.2);
+      background: rgba(255, 255, 255, 0.65);
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .filtro-pill.activo { background: #0500ff; color: #ffffff; border-color: #0500ff; }
+
+    /* INPUTS Y TEXTAREA */
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #111111; }
-    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select {
+    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select, textarea {
       width: 100%;
       padding: 12px 15px;
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.56);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #000000;
       font-family: 'Inter', sans-serif;
-      font-size: 14.5px;
+      font-size: 14px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
       transition: all 0.2s ease;
     }
-    input:focus, select:focus {
+    textarea { resize: vertical; min-height: 82px; }
+    input:focus, select:focus, textarea:focus {
       outline: none;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.85);
       border-color: rgba(5, 0, 255, 0.55);
-      box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 1);
+      box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12);
     }
     .pin-wrapper { position: relative; display: flex; align-items: center; }
     .pin-wrapper input { padding-right: 46px; }
@@ -409,9 +535,20 @@
       box-shadow: none;
       backdrop-filter: none;
     }
-    .btn-ojo:hover { background: rgba(0, 0, 0, 0.06); transform: none; }
 
-    /* BOTONES LIQUID GLASS + PUSH SQUISH */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .switch-row input { width: 18px; height: 18px; accent-color: #0500ff; cursor: pointer; }
+
+    /* BOTONES LIQUID GLASS */
     @keyframes flujoLiquido { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes destelloCristal { 0% { left: -120%; } 35%, 100% { left: 140%; } }
     @keyframes reboteSlime {
@@ -428,7 +565,7 @@
       padding: 13px 18px;
       border-radius: 999px;
       font-family: 'Inter', sans-serif;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(16px) saturate(160%);
@@ -443,41 +580,11 @@
     button:active { animation: none; transform: scale(0.85, 0.82) translateY(3px); transition: transform 0.08s ease-out; filter: brightness(0.94); }
     button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; animation: none; }
 
-    .btn-azul {
-      background: linear-gradient(120deg, rgba(5, 0, 255, 0.88), rgba(0, 140, 255, 0.82), rgba(45, 30, 255, 0.9), rgba(5, 0, 255, 0.88));
-      background-size: 250% 250%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      color: #ffffff;
-      box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55);
-    }
-    .btn-verde {
-      background: linear-gradient(120deg, rgba(22, 163, 74, 0.9), rgba(52, 211, 153, 0.85), rgba(16, 185, 129, 0.92));
-      background-size: 250% 250%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
-    }
-    .btn-critico {
-      background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125);
-      background-size: 250% 250%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      box-shadow: 0 10px 22px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45);
-    }
-    .btn-cristal {
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      color: #111111;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
-    }
-    .btn-oscuro {
-      background: linear-gradient(135deg, rgba(20, 20, 20, 0.86), rgba(0, 0, 0, 0.76));
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-    }
+    .btn-azul { background: linear-gradient(120deg, rgba(5, 0, 255, 0.88), rgba(0, 140, 255, 0.82), rgba(45, 30, 255, 0.9), rgba(5, 0, 255, 0.88)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.48); color: #ffffff; box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); }
+    .btn-verde { background: linear-gradient(120deg, rgba(22, 163, 74, 0.9), rgba(52, 211, 153, 0.85), rgba(16, 185, 129, 0.92)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
+    .btn-critico { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.45); color: #ffffff; box-shadow: 0 10px 22px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45); }
+    .btn-cristal { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #111111; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
+    .btn-oscuro { background: linear-gradient(135deg, rgba(20, 20, 20, 0.86), rgba(0, 0, 0, 0.76)); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; }
     .btn-mini { padding: 8px 12px; font-size: 12px; }
 
     .btn-azul::after, .btn-verde::after, .btn-critico::after {
@@ -503,57 +610,22 @@
     }
     .bloque-info h4 { margin: 0; font-size: 13px; font-weight: 800; color: #0500ff; text-transform: uppercase; }
     .lista-padron { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-    .fila-padron {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      gap: 8px;
-    }
+    .fila-padron { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.8); gap: 8px; }
     .badge-voto { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
     .badge-voto.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
     .badge-voto.no { background: rgba(0, 0, 0, 0.08); color: #555555; }
 
-    .card-resultado-puesto {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .card-resultado-puesto { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .res-puesto-titulo { font-size: 12.5px; font-weight: 800; color: #0500ff; }
     .res-fila { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
-    .res-votos-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(5, 0, 255, 0.12);
-      color: #0500ff;
-      flex-shrink: 0;
-    }
+    .res-votos-pill { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
 
-    .card-nominal {
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 14px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 11.5px;
-    }
-    .nominal-header { font-weight: 800; color: #000000; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 5px; }
+    .card-nominal { background: rgba(255, 255, 255, 0.60); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; }
+    .nominal-header { font-weight: 800; color: #000000; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 4px; }
     .nominal-linea { display: flex; justify-content: space-between; gap: 8px; color: #222222; }
     .nominal-linea b { color: #0500ff; flex-shrink: 0; }
 
-    /* MODAL CONFIRMACIÓN Y TELEMETRÍA */
+    /* MODAL CONFIRMACIÓN, TELEMETRÍA Y PROYECCIÓN */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -562,9 +634,10 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(10, 14, 28, 0.55);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(10, 14, 28, 0.60);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow-y: auto;
     }
     .modal-card {
       width: 100%;
@@ -580,18 +653,16 @@
       align-items: center;
       gap: 12px;
     }
+    .modal-card.proyeccion { max-width: 820px; text-align: left; align-items: stretch; }
     .modal-card button { width: 100%; }
     .modal-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
     .modal-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.45; }
-    .modal-foto-wrap {
-      width: 104px;
-      height: 104px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2.5px solid rgba(5, 0, 255, 0.28);
-      box-shadow: 0 10px 22px rgba(5, 0, 255, 0.14);
-    }
+    .modal-foto-wrap { width: 104px; height: 104px; border-radius: 20px; overflow: hidden; border: 2.5px solid rgba(5, 0, 255, 0.28); box-shadow: 0 10px 22px rgba(5, 0, 255, 0.14); }
     .modal-foto-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .proyeccion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .proy-card { background: #ffffff; border: 1.5px solid rgba(5, 0, 255, 0.18); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    .proy-card img { width: 88px; height: 88px; border-radius: 16px; object-fit: cover; }
 
     .telemetria-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
     .tel-item { background: rgba(5, 0, 255, 0.06); border: 1px solid rgba(5, 0, 255, 0.16); border-radius: 12px; padding: 8px 10px; }
@@ -637,60 +708,18 @@
     .titulo-anim.verde { color: #15803d; }
     .subtitulo-anim { margin: 0; font-size: 12.5px; font-weight: 600; color: #334155; }
 
-    @keyframes boletaEntrando {
-      0%   { transform: translateY(-22px); opacity: 0; }
-      20%  { transform: translateY(-10px); opacity: 1; }
-      72%  { transform: translateY(48px); opacity: 1; }
-      85%  { transform: translateY(54px); opacity: 0; }
-      100% { transform: translateY(-22px); opacity: 0; }
-    }
-    @keyframes pulsoLinea {
-      0%, 30%, 100% { opacity: 0.25; }
-      65%           { opacity: 0.9; }
-    }
+    @keyframes boletaEntrando { 0% { transform: translateY(-22px); opacity: 0; } 20% { transform: translateY(-10px); opacity: 1; } 72% { transform: translateY(48px); opacity: 1; } 85% { transform: translateY(54px); opacity: 0; } 100% { transform: translateY(-22px); opacity: 0; } }
+    @keyframes pulsoLinea { 0%, 30%, 100% { opacity: 0.25; } 65% { opacity: 0.9; } }
     .boleta-bajando { animation: boletaEntrando 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
     .ranura-pulso   { animation: pulsoLinea 1.3s ease-in-out infinite; }
 
-    @keyframes ignicionCohete {
-      0%   { transform: translateY(24px) scale(0.85); opacity: 0; }
-      14%  { transform: translateY(6px) scale(1); opacity: 1; }
-      20%  { transform: translate(-1.5px, 6px); }
-      26%  { transform: translate(1.5px, 5px); }
-      32%  { transform: translate(-1.5px, 4px); }
-      38%  { transform: translate(1px, 2px); opacity: 1; }
-      88%  { transform: translateY(-240px) scale(0.95); opacity: 1; }
-      100% { transform: translateY(-260px) scale(0.9); opacity: 0; }
-    }
-    @keyframes llamaPlasma {
-      0%, 100% { transform: scaleY(0.88) scaleX(0.92); opacity: 0.9; }
-      50%      { transform: scaleY(1.22) scaleX(1.12); opacity: 1; }
-    }
-    @keyframes estelaLuz {
-      0%, 34% { opacity: 0; transform: scaleY(0.1); }
-      58%     { opacity: 0.85; transform: scaleY(1); }
-      100%    { opacity: 0; transform: scaleY(1.15); }
-    }
-    @keyframes chispasDespegue {
-      0%, 18% { opacity: 0; transform: translateY(0) scale(0.5); }
-      35%     { opacity: 1; }
-      85%     { opacity: 0; transform: translateY(48px) scale(0.15); }
-      100%    { opacity: 0; }
-    }
-    @keyframes aparecerSello {
-      0%, 48% { opacity: 0; transform: scale(0.45); }
-      72%     { opacity: 1; transform: scale(1.08); }
-      85%     { opacity: 1; transform: scale(0.97); }
-      100%    { opacity: 1; transform: scale(1); }
-    }
-    @keyframes trazoCheck {
-      0%, 56% { stroke-dashoffset: 80; }
-      100%    { stroke-dashoffset: 0; }
-    }
-    @keyframes ondaSello {
-      0%, 52% { opacity: 0; transform: scale(0.55); }
-      70%     { opacity: 0.7; }
-      100%    { opacity: 0; transform: scale(1.65); }
-    }
+    @keyframes ignicionCohete { 0% { transform: translateY(24px) scale(0.85); opacity: 0; } 14% { transform: translateY(6px) scale(1); opacity: 1; } 20% { transform: translate(-1.5px, 6px); } 26% { transform: translate(1.5px, 5px); } 32% { transform: translate(-1.5px, 4px); } 38% { transform: translate(1px, 2px); opacity: 1; } 88% { transform: translateY(-240px) scale(0.95); opacity: 1; } 100% { transform: translateY(-260px) scale(0.9); opacity: 0; } }
+    @keyframes llamaPlasma { 0%, 100% { transform: scaleY(0.88) scaleX(0.92); opacity: 0.9; } 50% { transform: scaleY(1.22) scaleX(1.12); opacity: 1; } }
+    @keyframes estelaLuz { 0%, 34% { opacity: 0; transform: scaleY(0.1); } 58% { opacity: 0.85; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1.15); } }
+    @keyframes chispasDespegue { 0%, 18% { opacity: 0; transform: translateY(0) scale(0.5); } 35% { opacity: 1; } 85% { opacity: 0; transform: translateY(48px) scale(0.15); } 100% { opacity: 0; } }
+    @keyframes aparecerSello { 0%, 48% { opacity: 0; transform: scale(0.45); } 72% { opacity: 1; transform: scale(1.08); } 85% { opacity: 1; transform: scale(0.97); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes trazoCheck { 0%, 56% { stroke-dashoffset: 80; } 100% { stroke-dashoffset: 0; } }
+    @keyframes ondaSello { 0%, 52% { opacity: 0; transform: scale(0.55); } 70% { opacity: 0.7; } 100% { opacity: 0; transform: scale(1.65); } }
 
     .cohete-vuelo { transform-origin: 110px 95px; animation: ignicionCohete 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
     .flama-plasma { transform-origin: 110px 124px; animation: llamaPlasma 0.14s ease-in-out infinite; }
@@ -702,6 +731,7 @@
   </style>
 </head>
 <body>
+  <div id="toastContainer"></div>
   <span class="precarga-fuente" aria-hidden="true">SISEI CEFIX</span>
 
   <header class="encabezado-logos">
@@ -715,7 +745,14 @@
     <section class="panel" id="panelLogin">
       <div class="caja-timer">
         <div class="timer-etiqueta">Cuenta regresiva · Cierre de Urna</div>
-        <div class="timer-digitos" id="timerLogin">T- --:--:--</div>
+        <div class="split-flap-row">
+          <span class="flap-prefix">T-</span>
+          <div class="flap-unit"><div class="flap-card" id="loginHH">--</div><small>HRS</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card" id="loginMM">--</div><small>MIN</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card azul" id="loginSS">--</div><small>SEG</small></div>
+        </div>
         <div class="timer-fecha" id="fechaCierreLogin">Sincronizando telemetría...</div>
         <div class="timer-estado abierta" id="estadoTimerLogin">● Conectando...</div>
       </div>
@@ -756,7 +793,14 @@
 
       <div class="caja-timer">
         <div class="timer-etiqueta">Ventana de Lanzamiento · Periodo 27-1</div>
-        <div class="timer-digitos" id="timerMain">T- --:--:--</div>
+        <div class="split-flap-row">
+          <span class="flap-prefix">T-</span>
+          <div class="flap-unit"><div class="flap-card" id="mainHH">--</div><small>HRS</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card" id="mainMM">--</div><small>MIN</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card azul" id="mainSS">--</div><small>SEG</small></div>
+        </div>
         <div class="timer-fecha" id="fechaCierreMain"></div>
         <div class="timer-estado abierta" id="estadoTimerMain">● Urna abierta</div>
       </div>
@@ -779,6 +823,7 @@
       <nav class="nav-tabs" id="navTabs">
         <button type="button" class="tab-btn activo" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
         <button type="button" class="tab-btn" id="tabSubdir" onclick="cambiarVista('subdir')">Subdir.</button>
+        <button type="button" class="tab-btn" id="tabOpinion" onclick="cambiarVista('opinion')">Opinión</button>
         <button type="button" class="tab-btn" id="tabPublico" onclick="cambiarVista('publico')">Público</button>
         <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
       </nav>
@@ -787,8 +832,8 @@
       <div id="vistaVotar">
         <div id="barraProgresoVotante" class="barra-progreso-wrap oculto">
           <div class="barra-progreso-top">
-            <span>Checklist de Ignición</span>
-            <span id="textoProgresoVotante">0/5 completados</span>
+            <span>Avance de votación</span>
+            <span id="textoProgresoVotante">0 de 5 boletas</span>
           </div>
           <div class="barra-progreso-track">
             <div id="fillProgresoVotante" class="barra-progreso-fill" style="width:0%"></div>
@@ -796,6 +841,10 @@
         </div>
 
         <div id="contenedorListaElecciones" class="lista-elecciones"></div>
+
+        <button type="button" class="btn-oscuro btn-mini oculto" id="btnComprobanteVotante" style="margin-top:12px; width:100%;" onclick="descargarComprobanteParticipacion()">
+          Descargar comprobante de participación (PNG)
+        </button>
 
         <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -813,12 +862,12 @@
         </div>
       </div>
 
-      <!-- VISTA B: SONDEO DE SUBDIRECCIONES -->
+      <!-- VISTA B: SONDEO DE SUBDIRECCIONES (ASPIRANTES + PROPUESTA LIBRE) -->
       <div id="vistaSubdir" class="oculto" style="display:flex; flex-direction:column; gap:16px;">
         <div class="bloque-info">
           <h4>Sondeo de Subdirecciones · 27-1</h4>
           <p style="margin:0; font-size:12.5px; color:#333; line-height:1.5;">
-            Indica quién te gustaría que dirigiera cada subdirección. <strong>Este sondeo es consultivo</strong> y no define automáticamente el nombramiento final.
+            Elige a alguno de los aspirantes postulados o propón libremente a cualquier integrante del padrón. <strong>Este sondeo es consultivo.</strong>
           </p>
         </div>
         <div id="formSubdirecciones" class="lista-subdir"></div>
@@ -827,27 +876,77 @@
         </button>
       </div>
 
-      <!-- VISTA C: TRANSPARENCIA PÚBLICA -->
-      <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- VISTA C: OPINIONES Y PROPUESTAS 27-1 -->
+      <div id="vistaOpinion" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
-          <h4>Padrón en vivo (quiénes ya votaron)</h4>
-          <div id="listaPadronVivo" class="lista-padron"></div>
-        </div>
-        <div class="bloque-info">
-          <h4>1. Conteo Oficial de Resultados</h4>
-          <div id="contenidoConteo" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-        <div class="bloque-info">
-          <h4>2. Validación FiDEiCO (Mayoría Simple)</h4>
-          <div id="contenidoFideicoRes" style="display:flex; flex-direction:column; gap:6px;"></div>
-        </div>
-        <div class="bloque-info">
-          <h4>3. Registro Público (Quién votó por quién)</h4>
-          <div id="contenidoNominal" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <h4>Visión y Propuestas · Periodo 27-1</h4>
+          <p style="margin:0; font-size:12.5px; color:#333; line-height:1.5;">
+            Comparte tus expectativas, proyectos o mejoras que te gustaría impulsar en CEFIX durante el próximo periodo.
+          </p>
+          <div>
+            <label for="opExpectativas">¿Qué esperas del Club en el Periodo 27-1?</label>
+            <textarea id="opExpectativas" placeholder="Escribe tus expectativas o metas para el club..."></textarea>
+          </div>
+          <div>
+            <label for="opPropuestas">Propuestas, proyectos o áreas de mejora</label>
+            <textarea id="opPropuestas" placeholder="Ideas para el nuevo Consejo Directivo..."></textarea>
+          </div>
+          <div class="switch-row">
+            <span>Enviar de forma anónima</span>
+            <input type="checkbox" id="opAnonimo">
+          </div>
+          <button type="button" class="btn-azul" id="btnEnviarOpinion" onclick="enviarOpinion27()">
+            Enviar opinión al Consejo Directivo
+          </button>
         </div>
       </div>
 
-      <!-- VISTA D: PANEL ADMIN -->
+      <!-- VISTA D: TRANSPARENCIA PÚBLICA REDISEÑADA -->
+      <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="bloque-info">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4>Padrón en vivo</h4>
+            <button type="button" class="filtro-pill" id="btnFiltroPendientes" onclick="toggleSoloPendientes()">Solo pendientes</button>
+          </div>
+          <div id="listaPadronVivo" class="lista-padron"></div>
+        </div>
+
+        <!-- Bóveda sellada (visible solo mientras la urna está abierta) -->
+        <div id="bovedaSellada" class="boveda-card">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <h4>Bóveda Electoral Sellada</h4>
+          <p>Los resultados oficiales, la validación de FiDEiCO y el registro nominal se liberarán automáticamente al concluir la cuenta regresiva.</p>
+        </div>
+
+        <!-- Resultados liberados (visible al cerrar la urna) -->
+        <div id="bloqueResultadosAbiertos" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="bloque-info">
+            <h4>1. Conteo Oficial de Resultados</h4>
+            <div id="contenidoConteo" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+          <div class="bloque-info">
+            <h4>2. Validación FiDEiCO (Mayoría Simple)</h4>
+            <div id="contenidoFideicoRes" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+          <div class="bloque-info">
+            <h4>3. Registro Público (Quién votó por quién)</h4>
+            <input type="text" id="buscadorNominal" placeholder="Buscar por nombre o ID..." oninput="renderRegistroNominal()">
+            <div class="filtros-row" id="filtrosNominal">
+              <button type="button" class="filtro-pill activo" onclick="setFiltroNominal('TODOS', this)">Todos</button>
+              <button type="button" class="filtro-pill" onclick="setFiltroNominal('OP', this)">OP</button>
+              <button type="button" class="filtro-pill" onclick="setFiltroNominal('OV', this)">OV</button>
+              <button type="button" class="filtro-pill" onclick="setFiltroNominal('Di', this)">Di</button>
+              <button type="button" class="filtro-pill" onclick="setFiltroNominal('DA', this)">DA</button>
+            </div>
+            <div id="contenidoNominal" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA E: PANEL ADMIN -->
       <div id="vistaAdmin" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Control de Urna y Reloj</h4>
@@ -859,21 +958,31 @@
           <button type="button" class="btn-cristal btn-mini" onclick="adminAccion('sumarMinutos', 5)">+5 minutos al reloj actual</button>
           <button type="button" class="btn-verde" onclick="adminAccion('sumarMinutos', 30)">Abrir / Reanudar Votación (+30 min)</button>
           <button type="button" class="btn-critico" onclick="adminAccion('cerrar')">Cerrar Votación y Revelar Resultados</button>
+          <button type="button" class="btn-cristal btn-mini" onclick="copiarPendientesWhatsApp()">Copiar lista de pendientes (Recordatorio)</button>
         </div>
 
         <div class="bloque-info">
-          <h4>Registrar Candidato y Foto 1:1 (Drive)</h4>
+          <h4>Registrar Candidato o Aspirante (Foto 1:1)</h4>
           <div>
-            <label for="candEleccion">Puesto en elección</label>
+            <label for="candEleccion">Puesto o Subdirección</label>
             <select id="candEleccion">
-              <option value="OP">OP — Órgano de Presidencia</option>
-              <option value="OV">OV — Órgano de Vicepresidencia</option>
-              <option value="Di">Di — Dirección de Ingeniería</option>
-              <option value="DA">DA — Dirección de Administración</option>
+              <optgroup label="Elecciones Oficiales">
+                <option value="OP">OP — Órgano de Presidencia</option>
+                <option value="OV">OV — Órgano de Vicepresidencia</option>
+                <option value="Di">Di — Dirección de Ingeniería</option>
+                <option value="DA">DA — Dirección de Administración</option>
+              </optgroup>
+              <optgroup label="Aspirantes a Subdirecciones">
+                <option value="SDVS">SDVS — Divulgación y Vinculación</option>
+                <option value="SRPM">SRPM — Relaciones Públicas y Merc.</option>
+                <option value="SAS">SAS — Aviónica y Sistemas</option>
+                <option value="SER">SER — Estructuras y Recuperación</option>
+                <option value="SSOC">SSOC — Seguridad y Operaciones</option>
+              </optgroup>
             </select>
           </div>
           <div>
-            <label for="candNombre">Nombre completo del postulante</label>
+            <label for="candNombre">Nombre completo</label>
             <input type="text" id="candNombre" placeholder="EJ. ISABELLA MAPULA ORTIZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
           </div>
           <div>
@@ -884,23 +993,29 @@
             <label for="candFoto">Foto cuadrada 1:1 (JPG o PNG)</label>
             <input type="file" id="candFoto" accept="image/png, image/jpeg">
           </div>
-          <button type="button" class="btn-azul" onclick="guardarCandidatoDrive()">Subir candidato a SISEI</button>
+          <button type="button" class="btn-azul" onclick="guardarCandidatoDrive()">Subir a SISEI</button>
         </div>
 
         <div class="bloque-info">
-          <h4>Candidatos registrados</h4>
+          <h4>Candidatos y Aspirantes registrados</h4>
           <div id="listaCandidatosAdmin" class="lista-padron"></div>
         </div>
 
         <div class="bloque-info">
-          <h4>Cierre Oficial, Constancias y WhatsApp</h4>
+          <h4>Cierre Oficial, Constancias y Asamblea</h4>
           <div id="adminWhatsappGanadores" style="display:flex; flex-direction:column; gap:8px;"></div>
-          <button type="button" class="btn-oscuro" onclick="descargarActaPDF()">Descargar Acta Oficial (PDF)</button>
+          <button type="button" class="btn-azul btn-mini" onclick="abrirModoProyeccion()">Modo Proyección / Asamblea</button>
+          <button type="button" class="btn-oscuro btn-mini" onclick="descargarActaPDF()">Descargar Acta Oficial (PDF)</button>
         </div>
 
         <div class="bloque-info">
           <h4>Resumen Sondeo de Subdirecciones</h4>
           <div id="adminResumenSubdir" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="bloque-info">
+          <h4>Opiniones y Propuestas 27-1</h4>
+          <div id="adminOpinionesLista" class="lista-padron"></div>
         </div>
       </div>
     </section>
@@ -925,15 +1040,29 @@
     </div>
   </div>
 
-  <!-- MODAL TELEMETRÍA (EASTER EGG: 5 CLICS EN LOGO SISEI) -->
+  <!-- MODAL PROYECCIÓN / ASAMBLEA -->
+  <div id="modalProyeccion" class="modal-overlay oculto">
+    <div class="modal-card proyeccion">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h3 style="color:#0500ff;">RESULTADOS OFICIALES · PERIODO 27-1</h3>
+          <p style="font-size:12px;">Club de Cohetería Experimental CEFIX — Validado por SISEI</p>
+        </div>
+        <button type="button" class="btn-critico btn-mini" style="width:auto;" onclick="document.getElementById('modalProyeccion').classList.add('oculto')">Cerrar</button>
+      </div>
+      <div id="proyeccionGrid" class="proyeccion-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL TELEMETRÍA (5 CLICS EN LOGO SISEI) -->
   <div id="modalTelemetria" class="modal-overlay oculto">
     <div class="modal-card">
       <h3 style="color:#0500ff;">CONTROL DE MISIÓN · SISEI</h3>
-      <p style="font-size:11.5px; font-weight:700; color:#475569;">Telemetría en tiempo real — Club de Cohetería Experimental CEFIX</p>
+      <p style="font-size:11.5px; font-weight:700; color:#475569;">Telemetría en tiempo real — CEFIX</p>
       <div class="telemetria-grid">
         <div class="tel-item"><span>Latencia API</span><strong id="telPing">-- ms</strong></div>
         <div class="tel-item"><span>Quórum mínimo</span><strong id="telQuorum">--</strong></div>
-        <div class="tel-item"><span>Estado Pad</span><strong id="telPad">--</strong></div>
+        <div class="tel-item"><span>Estado Urna</span><strong id="telPad">--</strong></div>
         <div class="tel-item"><span>Seguridad</span><strong>SHA-256 + Lock</strong></div>
       </div>
       <button type="button" class="btn-azul btn-mini" onclick="pruebaIgnicion()">Prueba de Ignición (Demo Cohete)</button>
@@ -1051,8 +1180,11 @@
       candidatos: [],
       conteoPorVotante: {},
       misVotos: {},
+      misFolios: {},
       miSondeo: null,
       miVotoFideico: null,
+      miOpinionEnviada: false,
+      opinionesAdmin: [],
       conteoFideico: null,
       resumenSubdir: null,
       votosNominales: null
@@ -1060,24 +1192,34 @@
 
     let eleccionActiva = null;
     let votoPendiente = null;
+    let filtroNominalActivo = "TODOS";
+    let soloPendientes = false;
     let ultimaLatenciaMs = 0;
     let clicksLogo = 0;
     let timerClicksLogo = null;
     let timerInactividad = null;
     const cacheImagenes = {};
 
-    // Auto-cierre de sesión tras 10 minutos de inactividad (Seguridad)
+    function toast(mensaje, tipo = "") {
+      const cont = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = `toast ${tipo}`;
+      div.textContent = mensaje;
+      cont.appendChild(div);
+      setTimeout(() => { div.remove(); }, 3200);
+    }
+
     function reiniciarInactividad() {
       clearTimeout(timerInactividad);
       if (usuarioActivo) {
         timerInactividad = setTimeout(() => {
+          toast("Sesión cerrada por inactividad", "err");
           cerrarSesion();
         }, 600000);
       }
     }
     ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, reiniciarInactividad));
 
-    // Easter Egg: 5 clics en el logo de SISEI abre Control de Misión
     function registrarClickTelemetria() {
       clicksLogo++;
       clearTimeout(timerClicksLogo);
@@ -1178,8 +1320,11 @@
       estado.candidatos = data.candidatos || [];
       estado.conteoPorVotante = data.conteoPorVotante || {};
       estado.misVotos = data.misVotos || {};
+      estado.misFolios = data.misFolios || {};
       estado.miSondeo = data.miSondeo || null;
       estado.miVotoFideico = data.miVotoFideico || null;
+      estado.miOpinionEnviada = Boolean(data.miOpinionEnviada);
+      estado.opinionesAdmin = data.opinionesAdmin || [];
       estado.conteoFideico = data.conteoFideico || null;
       estado.resumenSubdir = data.resumenSubdir || null;
       estado.votosNominales = data.votosNominales || null;
@@ -1212,9 +1357,9 @@
       }
     }
 
-    async function sincronizarEstado() {
+    async function sincronizarEstado(silencioso = false) {
       const btn = document.getElementById('btnSync');
-      if (btn) { btn.disabled = true; btn.textContent = "..."; }
+      if (btn && !silencioso) { btn.disabled = true; btn.textContent = "..."; }
       try {
         if (usuarioActivo) {
           const data = await llamarAPI({ accion: "login", matricula: usuarioActivo.matricula, pin: pinActivo });
@@ -1223,17 +1368,25 @@
           await cargarEstadoInicial();
         }
       } catch (e) {
-        alert("Error al sincronizar: " + e.message);
+        if (!silencioso) toast("Error al sincronizar", "err");
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "↻"; }
+        if (btn && !silencioso) { btn.disabled = false; btn.textContent = "↻"; }
       }
     }
 
-    function formatearTiempo(seg) {
-      const h = String(Math.floor(seg / 3600)).padStart(2, '0');
-      const m = String(Math.floor((seg % 3600) / 60)).padStart(2, '0');
-      const s = String(seg % 60).padStart(2, '0');
-      return `T- ${h}:${m}:${s}`;
+    function setFlap(id, val, alerta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.textContent !== val) {
+        el.textContent = val;
+        el.classList.remove('tick');
+        void el.offsetWidth;
+        el.classList.add('tick');
+      }
+      if (id.endsWith('SS')) {
+        el.classList.toggle('alerta', alerta);
+        el.classList.toggle('azul', !alerta);
+      }
     }
 
     function formatearFechaCierre(iso) {
@@ -1246,10 +1399,20 @@
     }
 
     function actualizarRelojUI() {
-      const txt = formatearTiempo(Math.max(0, estado.segundosRestantes));
+      const seg = Math.max(0, estado.segundosRestantes);
+      const h = String(Math.floor(seg / 3600)).padStart(2, '0');
+      const m = String(Math.floor((seg % 3600) / 60)).padStart(2, '0');
+      const s = String(seg % 60).padStart(2, '0');
+      const enAlerta = !estado.urnaAbierta || seg <= 60;
+
+      setFlap('loginHH', h, enAlerta);
+      setFlap('loginMM', m, enAlerta);
+      setFlap('loginSS', s, enAlerta);
+      setFlap('mainHH', h, enAlerta);
+      setFlap('mainMM', m, enAlerta);
+      setFlap('mainSS', s, enAlerta);
+
       const fechaTxt = formatearFechaCierre(estado.cierreIso);
-      document.getElementById('timerLogin').textContent = txt;
-      document.getElementById('timerMain').textContent = txt;
       document.getElementById('fechaCierreLogin').textContent = fechaTxt;
       document.getElementById('fechaCierreMain').textContent = fechaTxt;
 
@@ -1258,13 +1421,13 @@
         el.classList.remove('abierta', 'inminente', 'cerrada');
         if (!estado.urnaAbierta) {
           el.classList.add('cerrada');
-          el.textContent = '● Misión concluida (Urna cerrada)';
-        } else if (estado.segundosRestantes <= 60) {
+          el.textContent = '● Urna cerrada';
+        } else if (seg <= 60) {
           el.classList.add('inminente');
-          el.textContent = '● Secuencia terminal (T-60s)';
+          el.textContent = '● Cierre inminente (T-60s)';
         } else {
           el.classList.add('abierta');
-          el.textContent = '● Ventana abierta · Go for Vote';
+          el.textContent = '● Urna abierta';
         }
       });
     }
@@ -1273,14 +1436,21 @@
       if (estado.urnaAbierta && estado.segundosRestantes > 0) {
         estado.segundosRestantes--;
         actualizarRelojUI();
-        if (estado.segundosRestantes === 0) sincronizarEstado();
+        if (estado.segundosRestantes === 0) sincronizarEstado(true);
       }
     }, 1000);
+
+    // Sincronización silenciosa cada 45 segundos
+    setInterval(() => {
+      if (usuarioActivo && document.visibilityState === 'visible') {
+        sincronizarEstado(true);
+      }
+    }, 45000);
 
     async function iniciarSesion() {
       const mat = document.getElementById('loginMatricula').value.trim().toUpperCase();
       const pin = document.getElementById('loginPin').value.trim();
-      if (!mat || !pin) { alert("Ingresa tu ID interno y PIN."); return; }
+      if (!mat || !pin) { toast("Ingresa tu ID interno y PIN", "err"); return; }
 
       const btn = document.getElementById('btnLogin');
       btn.disabled = true;
@@ -1288,7 +1458,7 @@
 
       try {
         const data = await llamarAPI({ accion: "login", matricula: mat, pin: pin });
-        if (!data.ok) { alert(data.mensaje); return; }
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
 
         usuarioActivo = data.usuario;
         pinActivo = pin;
@@ -1308,7 +1478,7 @@
 
         if (esAdmin) precargarPlantillas();
       } catch (e) {
-        alert("Error de conexión: " + e.message);
+        toast("Error de conexión con el servidor", "err");
       } finally {
         btn.disabled = false;
         btn.textContent = "Ingresar a SISEI";
@@ -1327,7 +1497,7 @@
     }
 
     function cambiarVista(vista) {
-      ['votar', 'subdir', 'publico', 'admin'].forEach(v => {
+      ['votar', 'subdir', 'opinion', 'publico', 'admin'].forEach(v => {
         const cap = v.charAt(0).toUpperCase() + v.slice(1);
         document.getElementById('vista' + cap).classList.add('oculto');
         document.getElementById('tab' + cap).classList.remove('activo');
@@ -1344,6 +1514,7 @@
       renderKPIs();
       renderListaElecciones();
       renderSondeoSubdirecciones();
+      renderOpinionUI();
       renderTransparencia();
       if (usuarioActivo.rol === "ADMIN") renderAdmin();
     }
@@ -1373,15 +1544,17 @@
       cont.innerHTML = "";
       const esAdmin = usuarioActivo.rol === "ADMIN";
 
-      // Checklist de Ignición del votante (4 elecciones + FiDEiCO = 5)
       const barraWrap = document.getElementById('barraProgresoVotante');
+      const btnComp = document.getElementById('btnComprobanteVotante');
       if (esAdmin) {
         barraWrap.classList.add('oculto');
+        btnComp.classList.add('oculto');
       } else {
         barraWrap.classList.remove('oculto');
         const completadas = ELECCIONES_META.filter(e => Boolean(estado.misVotos[e.id])).length + (estado.miVotoFideico ? 1 : 0);
-        document.getElementById('textoProgresoVotante').textContent = completadas === 5 ? "5/5 · LISTO PARA DESPEGUE" : `${completadas}/5 completados`;
+        document.getElementById('textoProgresoVotante').textContent = completadas === 5 ? "5 de 5 · Completado" : `${completadas} de 5 boletas`;
         document.getElementById('fillProgresoVotante').style.width = `${(completadas / 5) * 100}%`;
+        btnComp.classList.toggle('oculto', completadas < 5);
       }
 
       ELECCIONES_META.forEach(el => {
@@ -1407,7 +1580,7 @@
         cont.appendChild(fila);
       });
 
-      // Fila de Validación FiDEiCO con su distintivo exacto FiDEiCO
+      // Fila FiDEiCO en negro con 3 cruces azules (idéntico a las demás)
       const yaVotoFid = Boolean(estado.miVotoFideico);
       const fidDisabled = esAdmin ? false : (yaVotoFid || !estado.urnaAbierta);
       const fidTexto = esAdmin ? 'Vista previa' : (yaVotoFid ? 'Votado' : 'Votar');
@@ -1417,9 +1590,9 @@
       filaFid.className = `fila-eleccion ${yaVotoFid ? 'votada' : ''}`;
       filaFid.innerHTML = `
         <div class="eleccion-id">
-          <div class="sigla-badge fideico-badge">FiDEiCO</div>
+          <div class="sigla-badge fideico-texto">FiDEiCO<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
           <div>
-            <div class="eleccion-nombre">Validación · Unidad Financiera</div>
+            <div class="eleccion-nombre">Unidad Financiera</div>
             <div class="eleccion-sub">${esAdmin ? 'Revisar boleta de ratificación' : (yaVotoFid ? '✓ Validación registrada' : (estado.urnaAbierta ? 'Mayoría simple (50% + 1)' : 'Urna cerrada'))}</div>
           </div>
         </div>
@@ -1436,6 +1609,7 @@
 
       const esAdmin = usuarioActivo.rol === "ADMIN";
       document.getElementById('barraProgresoVotante').classList.add('oculto');
+      document.getElementById('btnComprobanteVotante').classList.add('oculto');
       document.getElementById('contenedorListaElecciones').classList.add('oculto');
       document.getElementById('contenedorBoleta').classList.remove('oculto');
       document.getElementById('tituloBoleta').textContent = `${eleccionActiva.id} — ${eleccionActiva.nombre}`;
@@ -1472,6 +1646,7 @@
       const esAdmin = usuarioActivo.rol === "ADMIN";
 
       document.getElementById('barraProgresoVotante').classList.add('oculto');
+      document.getElementById('btnComprobanteVotante').classList.add('oculto');
       document.getElementById('contenedorListaElecciones').classList.add('oculto');
       document.getElementById('contenedorBoleta').classList.remove('oculto');
       document.getElementById('tituloBoleta').textContent = `Validación FiDEiCO`;
@@ -1515,7 +1690,7 @@
       document.getElementById('contenedorBoleta').classList.add('oculto');
       document.getElementById('contenedorListaElecciones').classList.remove('oculto');
       if (usuarioActivo && usuarioActivo.rol !== "ADMIN") {
-        document.getElementById('barraProgresoVotante').classList.remove('oculto');
+        renderListaElecciones();
       }
     }
 
@@ -1528,13 +1703,8 @@
 
       const wrap = document.getElementById('modalFotoWrap');
       const img = document.getElementById('modalFotoImg');
-      if (fotoUrl) {
-        img.src = fotoUrl;
-        wrap.classList.remove('oculto');
-      } else {
-        img.src = "";
-        wrap.classList.add('oculto');
-      }
+      if (fotoUrl) { img.src = fotoUrl; wrap.classList.remove('oculto'); }
+      else { img.src = ""; wrap.classList.add('oculto'); }
 
       document.getElementById('textoModalConfirmar').innerHTML =
         `¿Confirmas tu voto en <strong>${eleccionActiva.nombre}</strong> por:<br><strong style="color:#0500ff; font-size:15px;">${candNombre}</strong>?`;
@@ -1568,13 +1738,13 @@
             pin: pinActivo,
             decision: pendiente.decision
           });
-          if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
-          await mostrarExitoVuelo("¡VALIDACIÓN REGISTRADA!", `Folio de verificación: ${data.folio || 'SELLADO'}`);
+          if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
+          await mostrarExitoVuelo("¡VALIDACIÓN REGISTRADA!", `Folio: ${data.folio || 'SELLADO'}`);
           volverALista();
           aplicarEstado(data);
         } catch (e) {
           ocultarAnimacion();
-          alert("Error: " + e.message);
+          toast("Error al registrar validación", "err");
         }
         return;
       }
@@ -1588,18 +1758,73 @@
           eleccionId: pendiente.eleccionId,
           candidatoNombre: pendiente.candNombre
         });
-        if (!data.ok) {
-          ocultarAnimacion();
-          alert(data.mensaje);
-          return;
-        }
-        await mostrarExitoVuelo("¡VOTO REGISTRADO!", `Folio de verificación: ${data.folio || 'SELLADO'}`);
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
+        await mostrarExitoVuelo("¡VOTO REGISTRADO!", `Folio: ${data.folio || 'SELLADO'}`);
         volverALista();
         aplicarEstado(data);
       } catch (e) {
         ocultarAnimacion();
-        alert("Error al registrar el voto: " + e.message);
+        toast("Error al registrar el voto", "err");
       }
+    }
+
+    // COMPROBANTE DE PARTICIPACIÓN PARA EL VOTANTE (SIN REVELAR VOTOS)
+    function descargarComprobanteParticipacion() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 560;
+      const ctx = canvas.getContext('2d');
+
+      const g = ctx.createLinearGradient(0, 0, 900, 560);
+      g.addColorStop(0, '#0f172a');
+      g.addColorStop(1, '#0500ff');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 900, 560);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.fillRect(28, 28, 844, 504);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0500ff';
+      ctx.font = '900 26px Inter, sans-serif';
+      ctx.fillText('COMPROBANTE DE PARTICIPACIÓN · SISEI', 450, 92);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 15px Inter, sans-serif';
+      ctx.fillText('PROCESO ELECTORAL INTERNO · PERIODO 27-1 | CEFIX', 450, 124);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 38px Blinker, sans-serif';
+      ctx.fillText(usuarioActivo.nombre, 450, 210);
+
+      ctx.fillStyle = '#15803d';
+      ctx.font = '800 18px Inter, sans-serif';
+      ctx.fillText(`ID ${usuarioActivo.matricula} · 5 DE 5 BOLETAS EMITIDAS`, 450, 255);
+
+      const foliosTxt = Object.entries(estado.misFolios || {}).map(([k, v]) => `${k}: ${v}`).join('  |  ') || 'SELLADO SHA-256';
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 13px Inter, sans-serif';
+      ctx.fillText(foliosTxt, 450, 345);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 13px Inter, sans-serif';
+      ctx.fillText(`Generado el ${new Date().toLocaleString('es-MX')} · Este comprobante no revela el sentido del voto.`, 450, 470);
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `Comprobante_SISEI_${usuarioActivo.matricula}.png`;
+      a.click();
+      toast("Comprobante descargado", "ok");
+    }
+
+    // SUBDIRECCIONES CON ASPIRANTES POSTULADOS + PROPUESTA LIBRE
+    function seleccionarAspiranteSubdir(idx, nombre) {
+      const sel = document.getElementById(`subSel${idx}`);
+      if (!sel || sel.disabled) return;
+      sel.value = nombre;
+      document.querySelectorAll(`.asp-grupo-${idx}`).forEach(el => {
+        el.classList.toggle('seleccionado', el.dataset.nombre === nombre);
+      });
     }
 
     function renderSondeoSubdirecciones() {
@@ -1607,30 +1832,62 @@
       cont.innerHTML = "";
       const yaEnvio = Boolean(estado.miSondeo);
       const esAdmin = usuarioActivo.rol === "ADMIN";
+      const deshabilitado = yaEnvio || !estado.urnaAbierta || esAdmin;
 
       SUBDIRECCIONES.forEach((sub, idx) => {
+        const aspirantes = estado.candidatos.filter(c => c.eleccionId === sub.sigla);
         const card = document.createElement('div');
         card.className = 'card-subdir';
+
+        const nombresPadron = new Set(estado.padron.map(p => p.nombre));
+        aspirantes.forEach(a => nombresPadron.add(a.nombre));
+
         const opciones = [
           `<option value="NO PROPONER A NADIE">— No proponer a nadie —</option>`,
-          ...estado.padron.map(p => `<option value="${p.nombre}">${p.nombre}</option>`)
+          ...Array.from(nombresPadron).sort().map(nom => `<option value="${nom}">${nom}</option>`)
         ].join('');
+
+        let htmlAspirantes = "";
+        if (aspirantes.length > 0) {
+          htmlAspirantes = `
+            <div style="font-size:10.5px; font-weight:800; color:#475569; text-transform:uppercase;">Aspirantes postulados:</div>
+            <div class="aspirantes-grid">
+              ${aspirantes.map(a => {
+                const ini = a.nombre.split(' ').slice(0, 2).map(p => p[0]).join('');
+                return `
+                  <div class="chip-aspirante asp-grupo-${idx}" data-nombre="${a.nombre}" onclick="seleccionarAspiranteSubdir(${idx}, '${a.nombre.replace(/'/g, "\\'")}')">
+                    ${a.foto ? `<img src="${a.foto}" alt="${a.nombre}">` : `<div class="mini-ini">${ini}</div>`}
+                    <span>${a.nombre}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
 
         card.innerHTML = `
           <div class="subdir-header">
             <span class="subdir-tag">${sub.sigla}</span>
             <span class="subdir-titulo">${sub.nombre.replace(` (${sub.sigla})`, '')}</span>
           </div>
-          <select id="subSel${idx}" ${yaEnvio || !estado.urnaAbierta || esAdmin ? 'disabled' : ''}>
+          ${htmlAspirantes}
+          <select id="subSel${idx}" ${deshabilitado ? 'disabled' : ''} onchange="seleccionarAspiranteSubdir(${idx}, this.value)">
             ${opciones}
           </select>
         `;
         cont.appendChild(card);
-        if (yaEnvio) document.getElementById(`subSel${idx}`).value = estado.miSondeo[sub.nombre] || "NO PROPONER A NADIE";
+
+        if (yaEnvio) {
+          const val = estado.miSondeo[sub.nombre] || "NO PROPONER A NADIE";
+          document.getElementById(`subSel${idx}`).value = val;
+          document.querySelectorAll(`.asp-grupo-${idx}`).forEach(el => {
+            el.classList.toggle('seleccionado', el.dataset.nombre === val);
+          });
+        }
       });
 
       const btn = document.getElementById('btnGuardarSubdir');
-      btn.disabled = yaEnvio || !estado.urnaAbierta || esAdmin;
+      btn.disabled = deshabilitado;
       btn.textContent = yaEnvio ? "✓ Propuestas enviadas" : "Enviar propuestas de subdirección";
       btn.className = yaEnvio ? "btn-verde" : "btn-azul";
     }
@@ -1642,7 +1899,6 @@
       });
 
       mostrarAnimacion("GUARDANDO SONDEO", "Enviando tus propuestas de subdirección...");
-
       try {
         const data = await llamarAPI({
           accion: "sondeoSubdir",
@@ -1650,90 +1906,254 @@
           pin: pinActivo,
           respuestas: respuestas
         });
-        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         await mostrarExitoVuelo("¡PROPUESTAS ENVIADAS!", "Gracias por participar en el sondeo");
         aplicarEstado(data);
       } catch (e) {
         ocultarAnimacion();
-        alert("Error al enviar sondeo: " + e.message);
+        toast("Error al enviar sondeo", "err");
       }
     }
 
-    function renderTransparencia() {
-      const lista = document.getElementById('listaPadronVivo');
-      lista.innerHTML = estado.padron.map(p => {
-        const n = estado.conteoPorVotante[p.id] || 0;
-        return `
-          <div class="fila-padron">
-            <span><strong>${p.id}</strong> · ${p.nombre}</span>
-            <span class="badge-voto ${n > 0 ? 'si' : 'no'}">${n > 0 ? `✓ ${n}/4` : 'Pendiente'}</span>
-          </div>
-        `;
-      }).join('');
+    // OPINIONES 27-1
+    function renderOpinionUI() {
+      const btn = document.getElementById('btnEnviarOpinion');
+      const t1 = document.getElementById('opExpectativas');
+      const t2 = document.getElementById('opPropuestas');
+      const chk = document.getElementById('opAnonimo');
+      const ya = estado.miOpinionEnviada;
+      t1.disabled = ya;
+      t2.disabled = ya;
+      chk.disabled = ya;
+      btn.disabled = ya;
+      btn.textContent = ya ? "✓ Opinión enviada para el Periodo 27-1" : "Enviar opinión al Consejo Directivo";
+      btn.className = ya ? "btn-verde" : "btn-azul";
+    }
 
-      const contConteo = document.getElementById('contenidoConteo');
-      const contFideico = document.getElementById('contenidoFideicoRes');
-      const contNominal = document.getElementById('contenidoNominal');
+    async function enviarOpinion27() {
+      const expectativas = document.getElementById('opExpectativas').value.trim();
+      const propuestas = document.getElementById('opPropuestas').value.trim();
+      const anonimo = document.getElementById('opAnonimo').checked;
 
-      if (estado.urnaAbierta || !estado.votosNominales) {
-        const msg = `<p style="margin:0; font-size:12px; color:#444;">Se revelará automáticamente al cerrar la urna.</p>`;
-        contConteo.innerHTML = msg;
-        contFideico.innerHTML = msg;
-        contNominal.innerHTML = msg;
+      if (!expectativas && !propuestas) {
+        toast("Escribe al menos una expectativa o propuesta", "err");
         return;
       }
 
+      mostrarAnimacion("ENVIANDO OPINIÓN", "Guardando tu aporte para el Periodo 27-1...");
+      try {
+        const data = await llamarAPI({
+          accion: "enviarOpinion",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          expectativas, propuestas, anonimo
+        });
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
+        await mostrarExitoVuelo("¡OPINIÓN REGISTRADA!", "Gracias por contribuir a CEFIX 27-1");
+        aplicarEstado(data);
+      } catch (e) {
+        ocultarAnimacion();
+        toast("Error al enviar opinión", "err");
+      }
+    }
+
+    // TRANSPARENCIA PÚBLICA
+    function toggleSoloPendientes() {
+      soloPendientes = !soloPendientes;
+      document.getElementById('btnFiltroPendientes').classList.toggle('activo', soloPendientes);
+      renderPadronVivo();
+    }
+
+    function renderPadronVivo() {
+      const lista = document.getElementById('listaPadronVivo');
+      const filtrados = soloPendientes
+        ? estado.padron.filter(p => !(estado.conteoPorVotante[p.id] > 0))
+        : estado.padron;
+
+      lista.innerHTML = filtrados.length === 0
+        ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Todos los integrantes ya participaron.</p>`
+        : filtrados.map(p => {
+            const n = estado.conteoPorVotante[p.id] || 0;
+            return `
+              <div class="fila-padron">
+                <span><strong>${p.id}</strong> · ${p.nombre}</span>
+                <span class="badge-voto ${n > 0 ? 'si' : 'no'}">${n > 0 ? `✓ ${n}/4` : 'Pendiente'}</span>
+              </div>
+            `;
+          }).join('');
+    }
+
+    function setFiltroNominal(f, btn) {
+      filtroNominalActivo = f;
+      document.querySelectorAll('#filtrosNominal .filtro-pill').forEach(b => b.classList.remove('activo'));
+      if (btn) btn.classList.add('activo');
+      renderRegistroNominal();
+    }
+
+    function renderRegistroNominal() {
+      const contNominal = document.getElementById('contenidoNominal');
+      const nominales = estado.votosNominales || {};
+      const q = (document.getElementById('buscadorNominal')?.value || "").trim().toUpperCase();
+
+      const entries = Object.entries(nominales).filter(([mat, v]) => {
+        const p = estado.padron.find(x => x.id === mat);
+        const nom = p ? p.nombre : mat;
+        const matchTexto = !q || mat.includes(q) || nom.includes(q);
+        const matchPuesto = filtroNominalActivo === "TODOS" || Boolean(v[filtroNominalActivo]);
+        return matchTexto && matchPuesto;
+      });
+
+      contNominal.innerHTML = entries.length === 0
+        ? `<p style="margin:0; font-size:12px; color:#666;">Sin coincidencias.</p>`
+        : entries.map(([mat, v]) => {
+            const p = estado.padron.find(x => x.id === mat);
+            const nombreVotante = p ? p.nombre : mat;
+            const puestos = filtroNominalActivo === "TODOS" ? ['OP', 'OV', 'Di', 'DA'] : [filtroNominalActivo];
+            return `
+              <div class="card-nominal">
+                <div class="nominal-header">${mat} · ${nombreVotante}</div>
+                ${puestos.map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${v[k] || '—'}</span></div>`).join('')}
+              </div>
+            `;
+          }).join('');
+    }
+
+    function renderTransparencia() {
+      renderPadronVivo();
+
+      const boveda = document.getElementById('bovedaSellada');
+      const abiertos = document.getElementById('bloqueResultadosAbiertos');
+
+      if (estado.urnaAbierta || !estado.votosNominales) {
+        boveda.classList.remove('oculto');
+        abiertos.classList.add('oculto');
+        return;
+      }
+
+      boveda.classList.add('oculto');
+      abiertos.classList.remove('oculto');
+
       const nominales = estado.votosNominales;
+      const contConteo = document.getElementById('contenidoConteo');
 
       contConteo.innerHTML = ELECCIONES_META.map(el => {
         const conteo = {};
+        let totalEl = 0;
         Object.values(nominales).forEach(v => {
-          if (v[el.id]) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
+          if (v[el.id]) {
+            conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
+            totalEl++;
+          }
         });
-        const filas = Object.entries(conteo).sort((a, b) => b[1] - a[1])
-          .map(([nom, c]) => `<div class="res-fila"><span>${nom}</span><span class="res-votos-pill">${c} ${c === 1 ? 'voto' : 'votos'}</span></div>`).join('')
-          || `<div style="font-size:12px; color:#666;">Sin votos registrados</div>`;
+        const ord = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
+        const filas = ord.map(([nom, c], idx) => {
+          const pct = totalEl ? Math.round((c / totalEl) * 100) : 0;
+          const candObj = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === nom);
+          const esGanador = idx === 0 && !nom.startsWith('ABSTENCIÓN');
+          return `
+            <div class="res-bar-item">
+              <div class="res-bar-top">
+                <div class="res-bar-user">
+                  ${candObj && candObj.foto ? `<img src="${candObj.foto}" alt="${nom}">` : ''}
+                  <span>${nom}</span>
+                </div>
+                <span class="res-votos-pill">${c} (${pct}%)</span>
+              </div>
+              <div class="res-bar-track"><div class="res-bar-fill ${esGanador ? 'ganador' : ''}" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('') || `<div style="font-size:12px; color:#666;">Sin votos registrados</div>`;
         return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${el.id} — ${el.nombre}</div>${filas}</div>`;
       }).join('');
 
       const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
       const totalFid = fid.MANTENER + fid.CAMBIO;
+      const pctM = totalFid ? Math.round((fid.MANTENER / totalFid) * 100) : 0;
+      const pctC = totalFid ? Math.round((fid.CAMBIO / totalFid) * 100) : 0;
       let veredictoFid = "Sin votos registrados";
       if (totalFid > 0) {
         if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Ratificada continuidad de IAN PABLO REYES RAMÍREZ";
         else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Mayoría simple: Se aprueba renovación de la Dirección FiDEiCO";
         else veredictoFid = "Empate técnico (sin mayoría simple)";
       }
-      contFideico.innerHTML = `
+      document.getElementById('contenidoFideicoRes').innerHTML = `
         <div class="card-resultado-puesto">
-          <div class="res-fila"><span>Ratificar continuidad (Dirección actual)</span><span class="res-votos-pill">${fid.MANTENER} ${fid.MANTENER === 1 ? 'voto' : 'votos'}</span></div>
-          <div class="res-fila"><span>Renovar dirección (Cambio de titular)</span><span class="res-votos-pill">${fid.CAMBIO} ${fid.CAMBIO === 1 ? 'voto' : 'votos'}</span></div>
+          <div class="res-bar-item">
+            <div class="res-bar-top"><span>Ratificar continuidad</span><span class="res-votos-pill">${fid.MANTENER} (${pctM}%)</span></div>
+            <div class="res-bar-track"><div class="res-bar-fill ganador" style="width:${pctM}%"></div></div>
+          </div>
+          <div class="res-bar-item">
+            <div class="res-bar-top"><span>Renovar dirección</span><span class="res-votos-pill">${fid.CAMBIO} (${pctC}%)</span></div>
+            <div class="res-bar-track"><div class="res-bar-fill" style="width:${pctC}%"></div></div>
+          </div>
           <div style="font-size:11.5px; font-weight:800; color:#15803d; margin-top:4px;">${veredictoFid}</div>
         </div>
       `;
 
-      const entries = Object.entries(nominales);
-      contNominal.innerHTML = entries.length === 0
-        ? `<p style="margin:0; font-size:12px; color:#666;">Sin votos registrados.</p>`
-        : entries.map(([mat, v]) => {
-            const p = estado.padron.find(x => x.id === mat);
-            const nombreVotante = p ? p.nombre : mat;
-            return `
-              <div class="card-nominal">
-                <div class="nominal-header">${mat} · ${nombreVotante}</div>
-                <div class="nominal-linea"><b>OP:</b> <span>${v.OP || '—'}</span></div>
-                <div class="nominal-linea"><b>OV:</b> <span>${v.OV || '—'}</span></div>
-                <div class="nominal-linea"><b>Di:</b> <span>${v.Di || '—'}</span></div>
-                <div class="nominal-linea"><b>DA:</b> <span>${v.DA || '—'}</span></div>
-              </div>
-            `;
-          }).join('');
+      renderRegistroNominal();
+    }
+
+    // MODO PROYECCIÓN / ASAMBLEA
+    function abrirModoProyeccion() {
+      if (estado.urnaAbierta || !estado.votosNominales) {
+        toast("Cierra primero la votación para proyectar resultados", "err");
+        return;
+      }
+      const grid = document.getElementById('proyeccionGrid');
+      const nominales = estado.votosNominales;
+
+      let cards = ELECCIONES_META.map(el => {
+        const conteo = {};
+        let tot = 0;
+        Object.values(nominales).forEach(v => {
+          if (v[el.id]) {
+            tot++;
+            if (!v[el.id].startsWith('ABSTENCIÓN')) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
+          }
+        });
+        const ord = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
+        if (ord.length === 0) return `<div class="proy-card"><strong style="color:#0500ff;">${el.nombre}</strong><span>Sin votos válidos</span></div>`;
+        const ganador = ord[0][0];
+        const votos = ord[0][1];
+        const pct = tot ? Math.round((votos / tot) * 100) : 0;
+        const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
+        return `
+          <div class="proy-card">
+            <span style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase;">${el.id} · ${el.nombre}</span>
+            ${cand && cand.foto ? `<img src="${cand.foto}" alt="${ganador}">` : ''}
+            <strong style="font-size:16px; color:#0f172a;">${ganador}</strong>
+            <span class="badge-voto si">${votos} votos (${pct}%)</span>
+          </div>
+        `;
+      }).join('');
+
+      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
+      const veredicto = fid.MANTENER > fid.CAMBIO ? "RATIFICADO: IAN PABLO REYES RAMÍREZ" : (fid.CAMBIO > fid.MANTENER ? "RENOVACIÓN APROBADA" : "EMPATE TÉCNICO");
+      cards += `
+        <div class="proy-card">
+          <span style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>
+          <strong style="font-size:15px; color:#0f172a;">${veredicto}</strong>
+          <span class="badge-voto si">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span>
+        </div>
+      `;
+
+      grid.innerHTML = cards;
+      document.getElementById('modalProyeccion').classList.remove('oculto');
+    }
+
+    function copiarPendientesWhatsApp() {
+      const pend = estado.padron.filter(p => !(estado.conteoPorVotante[p.id] > 0));
+      if (pend.length === 0) { toast("Todos los integrantes ya votaron", "ok"); return; }
+      const txt = `Recordatorio SISEI (Periodo 27-1) — Faltan por emitir su voto:\n` + pend.map(p => `- ${p.nombre}`).join('\n');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => toast(`Copiados ${pend.length} pendientes al portapapeles`, "ok"));
+      }
     }
 
     function renderAdmin() {
       const listaCands = document.getElementById('listaCandidatosAdmin');
       listaCands.innerHTML = estado.candidatos.length === 0
-        ? `<p style="margin:0; font-size:12px; color:#555;">No hay candidatos registrados.</p>`
+        ? `<p style="margin:0; font-size:12px; color:#555;">No hay registros.</p>`
         : estado.candidatos.map(c => `
           <div class="fila-padron">
             <span><strong>${c.eleccionId}</strong> · ${c.nombre} ${c.foto ? '[Foto]' : ''}</span>
@@ -1741,11 +2161,22 @@
           </div>
         `).join('');
 
+      const opCont = document.getElementById('adminOpinionesLista');
+      opCont.innerHTML = estado.opinionesAdmin.length === 0
+        ? `<p style="margin:0; font-size:12px; color:#555;">Aún no hay opiniones registradas.</p>`
+        : estado.opinionesAdmin.map(o => `
+          <div class="card-nominal">
+            <div class="nominal-header">${o.autor}</div>
+            ${o.expectativas ? `<div><b>Expectativas:</b> ${o.expectativas}</div>` : ''}
+            ${o.propuestas ? `<div><b>Propuestas:</b> ${o.propuestas}</div>` : ''}
+          </div>
+        `).join('');
+
       const waCont = document.getElementById('adminWhatsappGanadores');
       const subCont = document.getElementById('adminResumenSubdir');
 
       if (estado.urnaAbierta || !estado.votosNominales) {
-        waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar las constancias oficiales y notificaciones de WhatsApp.</p>`;
+        waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar constancias, notificaciones y proyección.</p>`;
         subCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Se mostrará el resumen de propuestas al cerrar la urna.</p>`;
         return;
       }
@@ -1778,7 +2209,6 @@
       }
       waCont.innerHTML = htmlBotones;
 
-      // Resumen de Subdirecciones en Admin
       const resSub = estado.resumenSubdir || {};
       subCont.innerHTML = SUBDIRECCIONES.map(sub => {
         const mapa = resSub[sub.nombre] || {};
@@ -1828,7 +2258,6 @@
       ctx.font = `500 ${Math.round(h * 0.0145)}px "Inter", sans-serif`;
       ctx.fillText(fechaTexto, w * 0.50, h * 0.166);
 
-      // Nombre auto-adaptado en BLINKER BOLD
       const maxAnchoNombre = w * 0.54;
       const palabras = String(nombre).trim().toUpperCase().split(/\s+/);
       let lineas = [palabras.join(' ')];
@@ -1959,11 +2388,7 @@
 
       dibujarFechaNombreYSello(ctx, w, h, ganador, votos, totalVotosEleccion);
 
-      const logoDir = await cargarImagenSeguro([
-        `logo-${eleccionId}.png`,
-        `logo-${eleccionId}.jpg`
-      ]);
-
+      const logoDir = await cargarImagenSeguro([`logo-${eleccionId}.png`, `logo-${eleccionId}.jpg`]);
       const centroXCuadro = w * 0.498;
       const centroYCuadro = h * 0.602;
       const maxW = w * 0.195;
@@ -1974,12 +2399,6 @@
         const dw = logoDir.naturalWidth * escala;
         const dh = logoDir.naturalHeight * escala;
         ctx.drawImage(logoDir, centroXCuadro - dw / 2, centroYCuadro - dh / 2, dw, dh);
-      } else {
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `900 ${Math.round(h * 0.064)}px "Inter", sans-serif`;
-        ctx.fillText(eleccionId, centroXCuadro, centroYCuadro - h * 0.02);
-        ctx.font = `italic 500 ${Math.round(h * 0.017)}px "Inter", sans-serif`;
-        ctx.fillText(eleccionNombre, centroXCuadro, centroYCuadro + h * 0.045);
       }
 
       return canvas.toDataURL('image/png').split(',')[1];
@@ -2042,9 +2461,10 @@
         });
 
         ocultarAnimacion();
-        if (!data.ok) { alert(data.mensaje); return; }
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
 
         if (navigator.clipboard) navigator.clipboard.writeText(data.url).catch(() => {});
+        toast("Constancia lista y enlace copiado", "ok");
 
         const articulo = (eleccionId === 'OP' || eleccionId === 'OV') ? 'del' : 'de la';
         const msg =
@@ -2058,7 +2478,7 @@
         window.open(`https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`, '_blank');
       } catch (e) {
         ocultarAnimacion();
-        alert("Error al generar la constancia: " + e.message);
+        toast("Error al generar la constancia", "err");
       }
     }
 
@@ -2074,9 +2494,10 @@
           nombreArchivo: "Constancia_FiDEiCO_IAN_PABLO_REYES_RAMIREZ"
         });
         ocultarAnimacion();
-        if (!data.ok) { alert(data.mensaje); return; }
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
 
         if (navigator.clipboard) navigator.clipboard.writeText(data.url).catch(() => {});
+        toast("Constancia FiDEiCO lista y enlace copiado", "ok");
 
         const msg =
           `*COMISIÓN ELECTORAL CEFIX — VALIDACIÓN OFICIAL FiDEiCO*\n\n` +
@@ -2089,7 +2510,7 @@
         window.open(`https://wa.me/526562784337?text=${encodeURIComponent(msg)}`, '_blank');
       } catch (e) {
         ocultarAnimacion();
-        alert("Error al generar constancia de FiDEiCO: " + e.message);
+        toast("Error al generar constancia FiDEiCO", "err");
       }
     }
 
@@ -2124,10 +2545,9 @@
       const telefono = document.getElementById('candTel').value.trim();
       const file = document.getElementById('candFoto').files[0];
 
-      if (!nombre) { alert("Escribe el nombre del postulante."); return; }
+      if (!nombre) { toast("Escribe el nombre del postulante", "err"); return; }
 
-      mostrarAnimacion("SUBIENDO CANDIDATO", "Optimizando foto 1:1 y registrando en Drive...");
-
+      mostrarAnimacion("SUBIENDO REGISTRO", "Optimizando foto 1:1 y guardando en Drive...");
       try {
         let fotoBase64 = "";
         let fotoMime = "";
@@ -2143,23 +2563,22 @@
           pin: pinActivo,
           eleccionId, nombre, telefono, fotoBase64, fotoMime
         });
-        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
 
         document.getElementById('candNombre').value = "";
         document.getElementById('candTel').value = "";
         document.getElementById('candFoto').value = "";
-        await mostrarExitoVuelo("¡CANDIDATO LISTO!", "Ya aparece en la boleta de SISEI");
+        await mostrarExitoVuelo("¡REGISTRO LISTO!", "Ya aparece en SISEI");
         aplicarEstado(data);
       } catch (e) {
         ocultarAnimacion();
-        alert("Error al subir candidato: " + e.message);
+        toast("Error al subir registro", "err");
       }
     }
 
     async function eliminarCandidato(candidatoId) {
-      if (!confirm("¿Eliminar este candidato de la boleta?")) return;
+      if (!confirm("¿Eliminar este registro de SISEI?")) return;
       mostrarAnimacion("ELIMINANDO", "Actualizando boleta...");
-
       try {
         const data = await llamarAPI({
           accion: "adminEliminarCandidato",
@@ -2168,10 +2587,10 @@
           candidatoId
         });
         ocultarAnimacion();
-        if (data.ok) aplicarEstado(data);
+        if (data.ok) { aplicarEstado(data); toast("Registro eliminado", "ok"); }
       } catch (e) {
         ocultarAnimacion();
-        alert("Error: " + e.message);
+        toast("Error al eliminar", "err");
       }
     }
 
@@ -2179,7 +2598,6 @@
       if (subaccion === "cerrar" && !confirm("¿Cerrar definitivamente la urna y revelar resultados públicos?")) return;
 
       mostrarAnimacion("ACTUALIZANDO URNA", "Aplicando cambio en Comisión Electoral...");
-
       try {
         const data = await llamarAPI({
           accion: "adminConfig",
@@ -2187,26 +2605,25 @@
           pin: pinActivo,
           subaccion, minutos
         });
-        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         const tituloOk = subaccion === "cerrar" ? "¡URNA CERRADA!" : "¡URNA ACTUALIZADA!";
         const subOk = subaccion === "cerrar" ? "Resultados públicos revelados" : "Horario de votación actualizado";
         await mostrarExitoVuelo(tituloOk, subOk);
         aplicarEstado(data);
       } catch (e) {
         ocultarAnimacion();
-        alert("Error de administrador: " + e.message);
+        toast("Error de administrador", "err");
       }
     }
 
     async function fijarFechaCierreAdmin() {
       const val = document.getElementById('inputFechaCierre').value;
-      if (!val) { alert("Selecciona primero la fecha y hora de cierre."); return; }
+      if (!val) { toast("Selecciona primero la fecha y hora de cierre", "err"); return; }
 
       const fechaLocal = new Date(val);
-      if (isNaN(fechaLocal.getTime())) { alert("Fecha inválida."); return; }
+      if (isNaN(fechaLocal.getTime())) { toast("Fecha inválida", "err"); return; }
 
       mostrarAnimacion("ACTUALIZANDO RELOJ", "Guardando nueva fecha de cierre en SISEI...");
-
       try {
         const data = await llamarAPI({
           accion: "adminConfig",
@@ -2215,12 +2632,12 @@
           subaccion: "fijarFecha",
           cierreIso: fechaLocal.toISOString()
         });
-        if (!data.ok) { ocultarAnimacion(); alert(data.mensaje); return; }
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         await mostrarExitoVuelo("¡FECHA CONFIRMADA!", "Nuevo horario guardado y urna abierta");
         aplicarEstado(data);
       } catch (e) {
         ocultarAnimacion();
-        alert("Error al actualizar fecha: " + e.message);
+        toast("Error al actualizar fecha", "err");
       }
     }
 
