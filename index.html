@@ -1291,16 +1291,31 @@
       cards += `<div class="proy-card" style="${estiloFid}"><span class="cartel-estado ${esRat ? 'electo' : (esCam ? 'invalido' : 'empate')}">${esRat ? 'RATIFICADO' : (esCam ? 'CAMBIO DE DIRECCIÓN' : 'EMPATE')}</span><span style="font-size:11px; font-weight:800; color:${colorSubFid}; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ')}<strong style="font-size:14px; color:#0f172a;">${esRat ? 'RATIFICADO: IAN PABLO REYES RAMÍREZ' : (esCam ? 'CAMBIO DE DIRECCIÓN APROBADO' : 'EMPATE — 2DA VUELTA')}</strong><span class="badge-voto ${esRat ? 'si' : 'no'}">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span></div>`;
       grid.innerHTML = cards;
 
-      const resSub = estado.resumenSubdir || {};
+     const resSub = estado.resumenSubdir || {};
+      const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toUpperCase();
+
       gridSub.innerHTML = SUBDIRECCIONES.map(sub => {
         const ord = Object.entries(resSub[sub.nombre] || {}).sort((a, b) => b[1] - a[1]);
-        if (!ord.length) return `<div class="proy-card"><span style="font-size:11px; font-weight:800; color:#0500ff;">${sub.sigla}</span><span style="font-size:11.5px; color:#64748b;">Sin nominaciones</span></div>`;
-        const [topNom, topVotos] = ord[0], candObj = estado.candidatos.find(c => c.nombre === topNom);
-        const listaResto = ord.slice(1, 3).map(([n, v]) => `<div style="font-size:10.5px; color:#475569;">${n} (${v})</div>`).join('');
-        return `<div class="proy-card"><span class="cartel-estado" style="background:#0500ff; color:#fff;">NOMINADX · ${sub.sigla}</span>${renderFotoGlassHtml(candObj?.foto, topNom, 'mini')}<strong style="font-size:13.5px; color:#0f172a;">${topNom}</strong><span class="badge-voto si">${topVotos} ${topVotos === 1 ? 'propuesta' : 'propuestas'}</span>${listaResto}</div>`;
+        if (!ord.length) {
+          return `
+            <div class="proy-card">
+              <span style="font-size:11px; font-weight:800; color:#0500ff;">${sub.sigla}</span>
+              <span style="font-size:11.5px; color:#64748b;">Sin nominaciones</span>
+            </div>
+          `;
+        }
+        return ord.map(([nom, votos]) => {
+          const candObj = estado.candidatos.find(c => norm(c.nombre) === norm(nom) && c.foto);
+          return `
+            <div class="proy-card">
+              <span class="cartel-estado" style="background:#0500ff; color:#fff;">NOMINADX · ${sub.sigla}</span>
+              ${renderFotoGlassHtml(candObj?.foto, nom, 'mini')}
+              <strong style="font-size:13.5px; color:#0f172a;">${nom}</strong>
+              <span class="badge-voto si">${votos} ${votos === 1 ? 'propuesta' : 'propuestas'}</span>
+            </div>
+          `;
+        }).join('');
       }).join('');
-      document.getElementById('modalProyeccion').classList.remove('oculto');
-    }
 
     function copiarPendientesWhatsApp() {
       const pend = estado.padron.filter(p => !(estado.conteoPorVotante[p.id] > 0));
