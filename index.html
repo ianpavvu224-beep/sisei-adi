@@ -2492,16 +2492,26 @@
       }).join('');
 
       const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
-      const veredicto = fid.MANTENER > fid.CAMBIO ? "RATIFICADO: IAN PABLO REYES RAMÍREZ" : (fid.CAMBIO > fid.MANTENER ? "CAMBIO DE DIRECCIÓN APROBADO" : "EMPATE — 2DA VUELTA");
+      const esRatificado = fid.MANTENER > fid.CAMBIO;
+      const esCambio = fid.CAMBIO > fid.MANTENER;
+
+      const estiloFid = esRatificado
+        ? 'border-color:#16a34a; background:#f0fdf4;'
+        : (esCambio ? 'border-color:#e72125; background:#fef2f2;' : 'border-color:#eab308; background:#fefce8;');
+      const colorSubFid = esRatificado ? '#15803d' : (esCambio ? '#b91c1c' : '#854d0e');
+      const veredicto = esRatificado
+        ? 'RATIFICADO: IAN PABLO REYES RAMÍREZ'
+        : (esCambio ? 'CAMBIO DE DIRECCIÓN APROBADO' : 'EMPATE — 2DA VUELTA');
+
       cards += `
-        <div class="proy-card">
-          <span class="cartel-estado ${fid.MANTENER > fid.CAMBIO ? 'electo' : (fid.CAMBIO > fid.MANTENER ? 'invalido' : 'empate')}">
-            ${fid.MANTENER > fid.CAMBIO ? 'RATIFICADO' : (fid.CAMBIO > fid.MANTENER ? 'CAMBIO DE DIRECCIÓN' : 'EMPATE')}
+        <div class="proy-card" style="${estiloFid}">
+          <span class="cartel-estado ${esRatificado ? 'electo' : (esCambio ? 'invalido' : 'empate')}">
+            ${esRatificado ? 'RATIFICADO' : (esCambio ? 'CAMBIO DE DIRECCIÓN' : 'EMPATE')}
           </span>
-          <span style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>
+          <span style="font-size:11px; font-weight:800; color:${colorSubFid}; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>
           ${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ')}
           <strong style="font-size:14px; color:#0f172a;">${veredicto}</strong>
-          <span class="badge-voto ${fid.MANTENER > fid.CAMBIO ? 'si' : 'no'}">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span>
+          <span class="badge-voto ${esRatificado ? 'si' : 'no'}">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span>
         </div>
       `;
       grid.innerHTML = cards;
