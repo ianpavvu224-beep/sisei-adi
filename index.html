@@ -12,7 +12,6 @@
 
   <style>
     * { box-sizing: border-box; }
-
     body {
       font-family: 'Inter', sans-serif;
       background-color: #ffffff;
@@ -31,253 +30,84 @@
       gap: 24px;
       margin: 0;
     }
-
-    @media (max-width: 600px) {
-      body {
-        background-size: cover;
-        padding: 24px 14px 32px 14px;
-      }
-    }
-
+    @media (max-width: 600px) { body { background-size: cover; padding: 24px 14px 32px 14px; } }
     .oculto { display: none !important; }
     .precarga-fuente { position: absolute; opacity: 0; pointer-events: none; font-family: 'Blinker', sans-serif; font-weight: 700; }
 
-    /* TOAST NOTIFICATIONS */
-    #toastContainer {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 12000;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: min(92vw, 380px);
-      pointer-events: none;
-    }
-    .toast {
-      padding: 12px 16px;
-      border-radius: 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
-      text-align: center;
-      animation: toastIn 0.28s ease-out;
-    }
+    #toastContainer { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 12000; display: flex; flex-direction: column; gap: 8px; width: min(92vw, 380px); pointer-events: none; }
+    .toast { padding: 12px 16px; border-radius: 16px; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22); text-align: center; animation: toastIn 0.28s ease-out; }
     .toast.ok { background: rgba(21, 128, 61, 0.94); }
     .toast.err { background: rgba(220, 38, 38, 0.94); }
     @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* LIQUID GLASS */
-    .encabezado-logos,
-    .panel,
-    .pie-institucional {
-      width: 100%;
-      max-width: 440px;
+    .encabezado-logos, .panel, .pie-institucional {
+      width: 100%; max-width: 440px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
       backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
       -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
       border: 1px solid rgba(255, 255, 255, 0.72);
       border-radius: 28px;
-      box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.08),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95),
-        inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45),
-        inset 0 0 24px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95), inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45), inset 0 0 24px rgba(255, 255, 255, 0.25);
     }
-
-    .encabezado-logos {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 18px 24px;
-    }
-
+    .encabezado-logos { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 18px 24px; }
     .logo-sisei { display: block; max-width: 230px; max-height: 78px; object-fit: contain; border-radius: 10px; cursor: pointer; user-select: none; }
-
-    .badge-periodo {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #0500ff;
-      background: rgba(5, 0, 255, 0.1);
-      border: 1px solid rgba(5, 0, 255, 0.22);
-    }
-
+    .badge-periodo { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0500ff; background: rgba(5, 0, 255, 0.1); border: 1px solid rgba(5, 0, 255, 0.22); }
     .contenido-central { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .panel { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 
-    /* BARRA DE SESIÓN */
-    .barra-sesion {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-      padding-bottom: 12px;
-      gap: 8px;
-    }
+    .barra-sesion { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.1); padding-bottom: 12px; gap: 8px; }
     .acciones-sesion { display: flex; gap: 6px; flex-shrink: 0; }
     .info-usuario strong { font-size: 15px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
     .info-usuario span { font-size: 11px; color: #333333; font-weight: 600; }
 
-    /* RELOJ SPLIT-FLAP (T- ALINEADA AL CENTRO DE LAS CAJAS) */
-    .caja-timer {
-      background: rgba(255, 255, 255, 0.44);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 22px;
-      padding: 16px 12px;
-      text-align: center;
-      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9);
-    }
+    .caja-timer { background: rgba(255, 255, 255, 0.44); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 22px; padding: 16px 12px; text-align: center; box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
     .timer-etiqueta { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.10em; color: #334155; margin-bottom: 10px; }
-
     .split-flap-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .flap-prefix {
-      font-family: 'Blinker', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: #0500ff;
-      margin-right: 2px;
-      margin-top: -15px;
-      letter-spacing: -0.02em;
-    }
+    .flap-prefix { font-family: 'Blinker', sans-serif; font-size: 26px; font-weight: 800; color: #0500ff; margin-right: 2px; margin-top: -15px; letter-spacing: -0.02em; }
     .flap-sep { font-weight: 900; font-size: 22px; color: #0f172a; opacity: 0.45; margin-top: -15px; }
     .flap-unit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .flap-unit small { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: #475569; text-transform: uppercase; }
-    .flap-card {
-      position: relative;
-      width: 62px;
-      height: 56px;
-      border-radius: 12px;
-      background: #0b0f19;
-      color: #ffffff;
-      font-family: 'Blinker', sans-serif;
-      font-size: 36px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: none;
-      overflow: hidden;
-    }
+    .flap-card { position: relative; width: 62px; height: 56px; border-radius: 12px; background: #0b0f19; color: #ffffff; font-family: 'Blinker', sans-serif; font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.14); overflow: hidden; }
     .flap-card.azul { background: #0500ff; border-color: rgba(255, 255, 255, 0.25); }
     .flap-card.alerta { background: #e72125; border-color: rgba(255, 255, 255, 0.25); }
     .flap-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: rgba(0, 0, 0, 0.35); }
-    @keyframes flipTick {
-      0%   { transform: perspective(220px) rotateX(-24deg); filter: brightness(1.12); }
-      100% { transform: perspective(220px) rotateX(0deg); filter: brightness(1); }
-    }
+    @keyframes flipTick { 0% { transform: perspective(220px) rotateX(-24deg); filter: brightness(1.12); } 100% { transform: perspective(220px) rotateX(0deg); filter: brightness(1); } }
     .flap-card.tick { animation: flipTick 0.24s ease-out; }
-
     .timer-fecha { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: #222222; }
-    .timer-estado {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    .timer-estado { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
     .timer-estado.abierta { background: rgba(22, 163, 74, 0.16); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.4); }
     .timer-estado.inminente, .timer-estado.cerrada { background: rgba(231, 33, 37, 0.14); color: #e72125; border: 1px solid rgba(231, 33, 37, 0.4); }
 
-    /* AVANCE DE VOTACIÓN */
-    .barra-progreso-wrap {
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .ruta-stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(255, 255, 255, 0.48); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 8px; }
+    .ruta-paso { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #64748b; text-align: center; }
+    .ruta-paso.activo { background: rgba(5, 0, 255, 0.10); color: #0500ff; }
+    .ruta-paso.hecho { background: rgba(22, 163, 74, 0.14); color: #15803d; }
+
+    .barra-progreso-wrap { background: rgba(255, 255, 255, 0.48); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
     .barra-progreso-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.04em; }
     .barra-progreso-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(5, 0, 255, 0.12); overflow: hidden; }
     .barra-progreso-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0500ff, #00c6ff, #16a34a); transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* KPIs */
     @keyframes brilloNumeros { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes popNumero { 0% { transform: scale(0.88); opacity: 0.6; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .dato-resumen {
-      background: rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 16px;
-      padding: 12px 6px 10px 6px;
-      text-align: center;
-      box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
-    }
-    .dato-resumen strong {
-      display: block;
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      background: linear-gradient(135deg, #0f172a, #334155);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .dato-resumen { background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 16px; padding: 12px 6px 10px 6px; text-align: center; box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85); }
+    .dato-resumen strong { display: block; font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #0f172a, #334155); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .dato-resumen strong.ok { background: linear-gradient(135deg, #16a34a, #059669, #34d399); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
     .dato-resumen strong.azul { background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
     .dato-resumen strong.pend { background: linear-gradient(135deg, #dc2626, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .dato-resumen strong.pop-num { animation: popNumero 0.35s ease-out; }
     .dato-resumen span { display: block; margin-top: 3px; font-size: 10px; font-weight: 700; color: #333333; text-transform: uppercase; }
 
-    /* TABS */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      padding: 4px;
-      border-radius: 999px;
-    }
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(255, 255, 255, 0.75); padding: 4px; border-radius: 999px; }
     .nav-tabs.con-admin { grid-template-columns: repeat(5, 1fr); }
     .tab-btn { padding: 8px 4px; font-size: 11px; font-weight: 700; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #222222; box-shadow: none; }
-    .tab-btn.activo {
-      background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85));
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25);
-    }
+    .tab-btn.activo { background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85)); color: #ffffff; border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25); }
+    .tab-btn.bloqueado { opacity: 0.38; }
 
-    /* PANEL UNIFICADO DE ELECCIONES + FiDEiCO */
     .lista-elecciones { display: flex; flex-direction: column; gap: 10px; }
-    .fila-eleccion {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.46);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
-    }
+    .fila-eleccion { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 18px; background: rgba(255, 255, 255, 0.46); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
     .fila-eleccion.votada { background: rgba(240, 253, 244, 0.62); border-color: rgba(22, 163, 74, 0.55); }
     .eleccion-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .sigla-badge { display: flex; align-items: center; gap: 3px; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; color: #000000; flex-shrink: 0; }
@@ -286,269 +116,64 @@
     .eleccion-nombre { font-size: 13px; font-weight: 800; color: #111111; line-height: 1.2; }
     .eleccion-sub { font-size: 11px; font-weight: 600; color: #444444; }
     .btn-votar-mini { padding: 9px 14px; font-size: 12px; flex-shrink: 0; }
-
-    /* BARRA DE NAVEGACIÓN ENTRE BOLETAS */
     .nav-boleta-pasos { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* TÍTULO NEGRO VISIÓN 27-1 CON EFECTO GLASSY OSCURO */
     .titulo-vision-box {
       background: linear-gradient(135deg, rgba(18, 22, 32, 0.86) 0%, rgba(0, 0, 0, 0.74) 100%);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 12px 24px rgba(0, 0, 0, 0.20),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.28),
-        inset -1px -1px 2px rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      font-family: 'Blinker', sans-serif;
-      font-weight: 800;
-      font-size: 24px;
-      letter-spacing: 0.04em;
-      text-align: center;
-      padding: 11px 18px;
-      border-radius: 16px;
-      text-transform: uppercase;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.20), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.28), inset -1px -1px 2px rgba(255, 255, 255, 0.08);
+      color: #ffffff; font-family: 'Blinker', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.04em; text-align: center; padding: 11px 18px; border-radius: 16px; text-transform: uppercase;
     }
 
-    /* MARCO LIQUID GLASS DETRÁS DE CADA FOTO */
-    .foto-glass-marco {
-      padding: 6px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.36));
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 10px 22px rgba(5, 0, 255, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 0.95);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .foto-glass-marco { padding: 6px; border-radius: 20px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.36)); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 10px 22px rgba(5, 0, 255, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 0.95); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .foto-glass-marco img { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; display: block; }
     .foto-glass-marco.mini img { width: 58px; height: 58px; border-radius: 12px; }
-    .foto-glass-marco.asp img  { width: 76px; height: 76px; border-radius: 14px; }
-    .foto-glass-ini {
-      width: 88px;
-      height: 88px;
-      border-radius: 14px;
-      background: #0f172a;
-      color: #ffffff;
-      font-family: 'Blinker', sans-serif;
-      font-size: 28px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .foto-glass-marco.asp img { width: 76px; height: 76px; border-radius: 14px; }
+    .foto-glass-ini { width: 88px; height: 88px; border-radius: 14px; background: #0f172a; color: #ffffff; font-family: 'Blinker', sans-serif; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     .foto-glass-marco.mini .foto-glass-ini { width: 58px; height: 58px; font-size: 20px; }
-    .foto-glass-marco.asp .foto-glass-ini  { width: 76px; height: 76px; font-size: 24px; }
+    .foto-glass-marco.asp .foto-glass-ini { width: 76px; height: 76px; font-size: 24px; }
 
-    /* REDISEÑO JERÁRQUICO DE SUBDIRECCIONES */
     .lista-subdir { display: flex; flex-direction: column; gap: 14px; }
-    .card-subdir {
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-radius: 22px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.95);
-    }
-    .subdir-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(5, 0, 255, 0.10);
-    }
-    .subdir-tag {
-      font-family: 'Blinker', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 10px;
-      background: #000000;
-      color: #ffffff;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
+    .card-subdir { background: rgba(255, 255, 255, 0.56); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.95); }
+    .subdir-header { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(5, 0, 255, 0.10); }
+    .subdir-tag { font-family: 'Blinker', sans-serif; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: #000000; color: #ffffff; letter-spacing: 0.04em; flex-shrink: 0; }
     .subdir-titulo { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.25; }
-    .subdir-divider {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    .subdir-divider { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
     .subdir-divider::before, .subdir-divider::after { content: ""; flex: 1; height: 1px; background: rgba(0, 0, 0, 0.08); }
     .aspirantes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .card-aspirante {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 10px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1.5px solid rgba(5, 0, 255, 0.16);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s ease;
-    }
+    .card-aspirante { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 10px; border-radius: 18px; background: rgba(255, 255, 255, 0.78); border: 1.5px solid rgba(5, 0, 255, 0.16); cursor: pointer; text-align: center; transition: all 0.2s ease; }
     .card-aspirante strong { font-size: 12px; font-weight: 900; color: #0f172a; line-height: 1.2; text-transform: uppercase; }
-    .card-aspirante .pill-apoyo {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(5, 0, 255, 0.10);
-      color: #0500ff;
-      text-transform: uppercase;
-    }
-    .card-aspirante.seleccionado {
-      background: rgba(240, 253, 244, 0.92);
-      border-color: #16a34a;
-      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.18);
-    }
+    .card-aspirante .pill-apoyo { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(5, 0, 255, 0.10); color: #0500ff; text-transform: uppercase; }
+    .card-aspirante.seleccionado { background: rgba(240, 253, 244, 0.92); border-color: #16a34a; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.18); }
     .card-aspirante.seleccionado .pill-apoyo { background: #16a34a; color: #ffffff; }
 
-    /* BOLETA DE CANDIDATOS Y TARJETAS VERDE/ROJA */
     .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .card-candidato {
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 20px;
-      padding: 10px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), inset 1px 1px 2px rgba(255, 255, 255, 0.85);
-      transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
-    }
+    .card-candidato { background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.72); border-radius: 20px; padding: 10px; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), inset 1px 1px 2px rgba(255, 255, 255, 0.85); transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease; }
     .card-candidato:hover { transform: translateY(-2px); border-color: rgba(5, 0, 255, 0.55); filter: brightness(1.04); }
     .card-candidato.solo-preview { cursor: default; }
     .card-candidato.solo-preview:hover { transform: none; filter: none; }
-
-    .card-fideico-si {
-      background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.88), rgba(16, 185, 129, 0.94));
-      background-size: 220% 220%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.30), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55);
-      color: #ffffff;
-    }
-    .card-fideico-no {
-      background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125);
-      background-size: 220% 220%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 12px 24px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-    }
-
-    .fideico-icono-box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #ffffff;
-    }
+    .card-fideico-si { background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.88), rgba(16, 185, 129, 0.94)); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1.5px solid rgba(255, 255, 255, 0.65); box-shadow: 0 12px 24px rgba(22, 163, 74, 0.30), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); color: #ffffff; }
+    .card-fideico-no { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1.5px solid rgba(255, 255, 255, 0.55); box-shadow: 0 12px 24px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45); color: #ffffff; }
+    .fideico-icono-box { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32); color: #ffffff; }
     .fideico-grande { font-size: 40px; font-weight: 900; line-height: 1; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); }
     .fideico-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.25; text-transform: uppercase; }
     .fideico-titulo-card { font-size: 11.5px; font-weight: 800; color: #ffffff; line-height: 1.2; text-transform: uppercase; padding: 2px 0; }
-
-    .foto-box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      padding: 5px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.32));
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+    .foto-box { width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; padding: 5px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.32)); border: 1.5px solid rgba(255, 255, 255, 0.88); box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .foto-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
     .foto-iniciales { font-size: 30px; font-weight: 900; color: #0500ff; opacity: 0.75; }
     .candidato-nombre { font-size: 12.5px; font-weight: 800; color: #000000; line-height: 1.2; text-transform: uppercase; }
+    .aviso-preview { font-size: 11.5px; font-weight: 700; text-align: center; color: #0500ff; background: rgba(5, 0, 255, 0.08); border: 1px solid rgba(5, 0, 255, 0.2); padding: 8px 12px; border-radius: 12px; }
+    .contexto-boleta { font-size: 12px; color: #1e293b; background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.88); padding: 12px 14px; border-radius: 16px; line-height: 1.48; text-align: center; }
 
-    .aviso-preview {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-align: center;
-      color: #0500ff;
-      background: rgba(5, 0, 255, 0.08);
-      border: 1px solid rgba(5, 0, 255, 0.2);
-      padding: 8px 12px;
-      border-radius: 12px;
-    }
-    .contexto-boleta {
-      font-size: 12px;
-      color: #1e293b;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      padding: 12px 14px;
-      border-radius: 16px;
-      line-height: 1.48;
-      text-align: center;
-    }
-
-    /* BÓVEDA SELLADA Y RESULTADOS */
-    .boveda-card {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(5, 0, 255, 0.78));
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 16px 32px rgba(5, 0, 255, 0.22);
-    }
+    .boveda-card { background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(5, 0, 255, 0.78)); color: #ffffff; border-radius: 22px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 16px 32px rgba(5, 0, 255, 0.22); }
     .boveda-card h4 { margin: 0; color: #ffffff; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
     .boveda-card p { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.85); line-height: 1.45; }
 
-    .res-hero-ganador {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(240, 253, 244, 0.88);
-      border: 1.5px solid rgba(22, 163, 74, 0.55);
-    }
+    .res-hero-ganador { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: rgba(240, 253, 244, 0.88); border: 1.5px solid rgba(22, 163, 74, 0.55); }
     .res-hero-ganador.empate { background: rgba(254, 249, 195, 0.90); border-color: rgba(234, 179, 8, 0.75); }
     .res-hero-ganador.sin-mayoria { background: rgba(254, 242, 242, 0.88); border-color: rgba(231, 33, 37, 0.45); }
-    .cartel-estado {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-family: 'Blinker', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
+    .cartel-estado { display: inline-block; padding: 3px 10px; border-radius: 8px; font-family: 'Blinker', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
     .cartel-estado.electo { background: #16a34a; color: #ffffff; }
     .cartel-estado.empate { background: #eab308; color: #1f1500; }
     .cartel-estado.invalido { background: #e72125; color: #ffffff; }
@@ -563,99 +188,24 @@
     .res-bar-fill.gris { background: #94a3b8; }
 
     .filtros-row { display: flex; gap: 5px; flex-wrap: wrap; }
-    .filtro-pill {
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      border-radius: 999px;
-      border: 1px solid rgba(5, 0, 255, 0.2);
-      background: rgba(255, 255, 255, 0.65);
-      color: #1e293b;
-      cursor: pointer;
-    }
+    .filtro-pill { padding: 5px 10px; font-size: 11px; font-weight: 800; border-radius: 999px; border: 1px solid rgba(5, 0, 255, 0.2); background: rgba(255, 255, 255, 0.65); color: #1e293b; cursor: pointer; }
     .filtro-pill.activo { background: #0500ff; color: #ffffff; border-color: #0500ff; }
 
-    /* INPUTS Y TEXTAREA */
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #111111; }
-    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select, textarea {
-      width: 100%;
-      padding: 12px 15px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #000000;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
-      transition: all 0.2s ease;
-    }
+    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select, textarea { width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.56); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #000000; font-family: 'Inter', sans-serif; font-size: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9); transition: all 0.2s ease; }
     textarea { resize: vertical; min-height: 82px; }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      background: rgba(255, 255, 255, 0.85);
-      border-color: rgba(5, 0, 255, 0.55);
-      box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; background: rgba(255, 255, 255, 0.85); border-color: rgba(5, 0, 255, 0.55); box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12); }
     .pin-wrapper { position: relative; display: flex; align-items: center; }
     .pin-wrapper input { padding-right: 46px; }
-    .btn-ojo {
-      position: absolute;
-      right: 8px;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: #333333;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: none;
-      backdrop-filter: none;
-    }
-
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.55);
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
+    .btn-ojo { position: absolute; right: 8px; width: 34px; height: 34px; padding: 0; border-radius: 999px; border: none; background: transparent; color: #333333; display: flex; align-items: center; justify-content: center; box-shadow: none; backdrop-filter: none; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.55); padding: 10px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 700; }
     .switch-row input { width: 18px; height: 18px; accent-color: #0500ff; cursor: pointer; }
 
-    /* BOTONES LIQUID GLASS */
     @keyframes flujoLiquido { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes destelloCristal { 0% { left: -120%; } 35%, 100% { left: 140%; } }
-    @keyframes reboteSlime {
-      0%   { transform: scale(0.85, 0.82) translateY(3px); }
-      35%  { transform: scale(1.06, 1.05) translateY(-1px); }
-      62%  { transform: scale(0.96, 0.97) translateY(1px); }
-      82%  { transform: scale(1.02, 1.01) translateY(0); }
-      100% { transform: scale(1, 1) translateY(0); }
-    }
+    @keyframes reboteSlime { 0% { transform: scale(0.85, 0.82) translateY(3px); } 35% { transform: scale(1.06, 1.05) translateY(-1px); } 62% { transform: scale(0.96, 0.97) translateY(1px); } 82% { transform: scale(1.02, 1.01) translateY(0); } 100% { transform: scale(1, 1) translateY(0); } }
 
-    button {
-      position: relative;
-      overflow: hidden;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      user-select: none;
-      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
-    }
+    button { position: relative; overflow: hidden; padding: 13px 18px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease; }
     button:hover { transform: scale(1.02) translateY(-1px); filter: brightness(1.04); }
     button.slime-bounce { animation: reboteSlime 0.52s cubic-bezier(0.25, 1, 0.5, 1); }
     button:active { animation: none; transform: scale(0.85, 0.82) translateY(3px); transition: transform 0.08s ease-out; filter: brightness(0.94); }
@@ -668,28 +218,9 @@
     .btn-cristal { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #111111; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
     .btn-oscuro { background: linear-gradient(135deg, rgba(20, 20, 20, 0.86), rgba(0, 0, 0, 0.76)); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; }
     .btn-mini { padding: 8px 12px; font-size: 12px; }
+    .btn-azul::after, .btn-verde::after, .btn-critico::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent); transform: skewX(-25deg); animation: destelloCristal 4.5s ease-in-out infinite; pointer-events: none; }
 
-    .btn-azul::after, .btn-verde::after, .btn-critico::after {
-      content: "";
-      position: absolute;
-      top: 0; left: -120%;
-      width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-      transform: skewX(-25deg);
-      animation: destelloCristal 4.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    /* BLOQUES, RESULTADOS Y TARJETAS NOMINALES */
-    .bloque-info {
-      background: rgba(255, 255, 255, 0.46);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .bloque-info { background: rgba(255, 255, 255, 0.46); border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .bloque-info h4 { margin: 0; font-size: 13px; font-weight: 800; color: #0500ff; text-transform: uppercase; }
     .lista-padron { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
     .fila-padron { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.8); gap: 8px; }
@@ -701,97 +232,32 @@
     .res-puesto-titulo { font-size: 12.5px; font-weight: 800; color: #0500ff; }
     .res-fila { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
     .res-votos-pill { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
-
     .card-nominal { background: rgba(255, 255, 255, 0.60); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; }
     .nominal-header { font-weight: 800; color: #000000; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 4px; }
     .nominal-linea { display: flex; justify-content: space-between; gap: 8px; color: #222222; }
     .nominal-linea b { color: #0500ff; flex-shrink: 0; }
 
-    /* MODAL CONFIRMACIÓN, TELEMETRÍA Y PROYECCIÓN */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(10, 14, 28, 0.60);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      overflow-y: auto;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 360px;
-      padding: 24px;
-      border-radius: 26px;
-      text-align: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(242, 246, 255, 0.88));
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
+    .modal-overlay { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(10, 14, 28, 0.60); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow-y: auto; }
+    .modal-card { width: 100%; max-width: 360px; padding: 24px; border-radius: 26px; text-align: center; background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(242, 246, 255, 0.88)); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22); display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .modal-card.proyeccion { max-width: 860px; max-height: 90vh; overflow-y: auto; text-align: left; align-items: stretch; }
     .modal-card button { width: 100%; }
     .modal-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
     .modal-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.45; }
-
-    .proyeccion-seccion-titulo {
-      margin: 6px 0 2px 0;
-      font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #0500ff;
-      border-bottom: 1.5px solid rgba(5, 0, 255, 0.14);
-      padding-bottom: 6px;
-    }
+    .proyeccion-seccion-titulo { margin: 6px 0 2px 0; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: #0500ff; border-bottom: 1.5px solid rgba(5, 0, 255, 0.14); padding-bottom: 6px; }
     .proyeccion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .proy-card { background: #ffffff; border: 1.5px solid rgba(5, 0, 255, 0.18); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
-
     .telemetria-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
     .tel-item { background: rgba(5, 0, 255, 0.06); border: 1px solid rgba(5, 0, 255, 0.16); border-radius: 12px; padding: 8px 10px; }
     .tel-item span { display: block; font-size: 9.5px; font-weight: 800; color: #475569; text-transform: uppercase; }
     .tel-item strong { font-size: 13px; font-weight: 900; color: #0500ff; }
 
-    /* PIE INSTITUCIONAL */
     .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 24px; text-align: center; }
     .logo-cefix { width: 175px; max-width: 100%; height: auto; object-fit: contain; border-radius: 10px; }
     .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
     .leyenda-cargo strong { font-style: normal; font-weight: 800; color: #000000; }
 
-    /* ANIMACIÓN */
-    .overlay-maquinando {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(6, 10, 24, 0.74);
-      backdrop-filter: blur(20px) saturate(165%);
-      -webkit-backdrop-filter: blur(20px) saturate(165%);
-    }
-    .tarjeta-animacion {
-      width: 100%;
-      max-width: 340px;
-      padding: 28px 22px;
-      border-radius: 30px;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 243, 255, 0.85));
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      overflow: hidden;
-    }
+    .overlay-maquinando { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(6, 10, 24, 0.74); backdrop-filter: blur(20px) saturate(165%); -webkit-backdrop-filter: blur(20px) saturate(165%); }
+    .tarjeta-animacion { width: 100%; max-width: 340px; padding: 28px 22px; border-radius: 30px; text-align: center; background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 243, 255, 0.85)); border: 1.5px solid rgba(255, 255, 255, 0.92); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95); display: flex; flex-direction: column; align-items: center; gap: 12px; overflow: hidden; }
     .escena-voto { position: relative; width: 220px; height: 180px; display: flex; align-items: center; justify-content: center; }
     .titulo-anim { margin: 0; font-size: 18.5px; font-weight: 900; color: #0500ff; text-transform: uppercase; letter-spacing: 0.02em; }
     .titulo-anim.verde { color: #15803d; }
@@ -800,8 +266,7 @@
     @keyframes boletaEntrando { 0% { transform: translateY(-22px); opacity: 0; } 20% { transform: translateY(-10px); opacity: 1; } 72% { transform: translateY(48px); opacity: 1; } 85% { transform: translateY(54px); opacity: 0; } 100% { transform: translateY(-22px); opacity: 0; } }
     @keyframes pulsoLinea { 0%, 30%, 100% { opacity: 0.25; } 65% { opacity: 0.9; } }
     .boleta-bajando { animation: boletaEntrando 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-    .ranura-pulso   { animation: pulsoLinea 1.3s ease-in-out infinite; }
-
+    .ranura-pulso { animation: pulsoLinea 1.3s ease-in-out infinite; }
     @keyframes ignicionCohete { 0% { transform: translateY(24px) scale(0.85); opacity: 0; } 14% { transform: translateY(6px) scale(1); opacity: 1; } 20% { transform: translate(-1.5px, 6px); } 26% { transform: translate(1.5px, 5px); } 32% { transform: translate(-1.5px, 4px); } 38% { transform: translate(1px, 2px); opacity: 1; } 88% { transform: translateY(-240px) scale(0.95); opacity: 1; } 100% { transform: translateY(-260px) scale(0.9); opacity: 0; } }
     @keyframes llamaPlasma { 0%, 100% { transform: scaleY(0.88) scaleX(0.92); opacity: 0.9; } 50% { transform: scaleY(1.22) scaleX(1.12); opacity: 1; } }
     @keyframes estelaLuz { 0%, 34% { opacity: 0; transform: scaleY(0.1); } 58% { opacity: 0.85; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1.15); } }
@@ -809,14 +274,13 @@
     @keyframes aparecerSello { 0%, 48% { opacity: 0; transform: scale(0.45); } 72% { opacity: 1; transform: scale(1.08); } 85% { opacity: 1; transform: scale(0.97); } 100% { opacity: 1; transform: scale(1); } }
     @keyframes trazoCheck { 0%, 56% { stroke-dashoffset: 80; } 100% { stroke-dashoffset: 0; } }
     @keyframes ondaSello { 0%, 52% { opacity: 0; transform: scale(0.55); } 70% { opacity: 0.7; } 100% { opacity: 0; transform: scale(1.65); } }
-
     .cohete-vuelo { transform-origin: 110px 95px; animation: ignicionCohete 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
     .flama-plasma { transform-origin: 110px 124px; animation: llamaPlasma 0.14s ease-in-out infinite; }
     .estela-vuelo { transform-origin: 110px 150px; animation: estelaLuz 1.05s ease-out forwards; }
-    .chispa-item  { animation: chispasDespegue 0.95s ease-out forwards; }
-    .sello-grupo  { transform-origin: 110px 90px; animation: aparecerSello 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .check-path   { stroke-dasharray: 80; stroke-dashoffset: 80; animation: trazoCheck 1.15s ease-out forwards; }
-    .onda-check   { transform-origin: 110px 90px; animation: ondaSello 1.25s ease-out forwards; }
+    .chispa-item { animation: chispasDespegue 0.95s ease-out forwards; }
+    .sello-grupo { transform-origin: 110px 90px; animation: aparecerSello 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .check-path { stroke-dasharray: 80; stroke-dashoffset: 80; animation: trazoCheck 1.15s ease-out forwards; }
+    .onda-check { transform-origin: 110px 90px; animation: ondaSello 1.25s ease-out forwards; }
   </style>
 </head>
 <body>
@@ -829,8 +293,6 @@
   </header>
 
   <main class="contenido-central">
-
-    <!-- 1. PANTALLA DE LOGIN -->
     <section class="panel" id="panelLogin">
       <div class="caja-timer">
         <div class="timer-etiqueta">Cuenta regresiva · Cierre de Urna</div>
@@ -856,10 +318,7 @@
         <div class="pin-wrapper">
           <input type="password" id="loginPin" placeholder="••••" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') iniciarSesion()">
           <button type="button" class="btn-ojo" id="btnOjoPin" onclick="togglePin()" aria-label="Mostrar u ocultar PIN">
-            <svg id="iconoOjo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
+            <svg id="iconoOjo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           </button>
         </div>
       </div>
@@ -867,7 +326,6 @@
       <button class="btn-azul" id="btnLogin" onclick="iniciarSesion()">Ingresar a SISEI</button>
     </section>
 
-    <!-- 2. PANEL PRINCIPAL -->
     <section class="panel oculto" id="panelPrincipal">
       <div class="barra-sesion">
         <div class="info-usuario">
@@ -895,18 +353,15 @@
       </div>
 
       <div class="resumen-kpis">
-        <div class="dato-resumen">
-          <strong id="kpiPorcentaje" class="azul">0%</strong>
-          <span>Participación</span>
-        </div>
-        <div class="dato-resumen">
-          <strong id="kpiConteo">0/0</strong>
-          <span>Votantes</span>
-        </div>
-        <div class="dato-resumen">
-          <strong id="kpiQuorum" class="pend">PEND.</strong>
-          <span>Quórum</span>
-        </div>
+        <div class="dato-resumen"><strong id="kpiPorcentaje" class="azul">0%</strong><span>Participación</span></div>
+        <div class="dato-resumen"><strong id="kpiConteo">0/0</strong><span>Votantes</span></div>
+        <div class="dato-resumen"><strong id="kpiQuorum" class="pend">PEND.</strong><span>Quórum</span></div>
+      </div>
+
+      <div id="rutaStepper" class="ruta-stepper oculto">
+        <div class="ruta-paso activo" id="step1"><span>Paso 1</span><strong>5 Boletas</strong></div>
+        <div class="ruta-paso" id="step2"><span>Paso 2</span><strong>Subdir.</strong></div>
+        <div class="ruta-paso" id="step3"><span>Paso 3</span><strong>Opinión</strong></div>
       </div>
 
       <nav class="nav-tabs" id="navTabs">
@@ -917,23 +372,16 @@
         <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
       </nav>
 
-      <!-- VISTA A: LAS 4 ELECCIONES + VALIDACIÓN FiDEiCO -->
       <div id="vistaVotar">
         <div id="barraProgresoVotante" class="barra-progreso-wrap oculto">
           <div class="barra-progreso-top">
-            <span>Avance de votación (Obligatorio 5/5)</span>
+            <span>Paso 1 · Avance de votación</span>
             <span id="textoProgresoVotante">0 de 5 boletas</span>
           </div>
-          <div class="barra-progreso-track">
-            <div id="fillProgresoVotante" class="barra-progreso-fill" style="width:0%"></div>
-          </div>
+          <div class="barra-progreso-track"><div id="fillProgresoVotante" class="barra-progreso-fill" style="width:0%"></div></div>
         </div>
-
         <div id="contenedorListaElecciones" class="lista-elecciones"></div>
-
-        <button type="button" class="btn-oscuro btn-mini oculto" id="btnComprobanteVotante" style="margin-top:12px; width:100%;" onclick="descargarComprobanteParticipacion()">
-          Descargar comprobante de participación (PNG)
-        </button>
+        <button type="button" class="btn-oscuro btn-mini oculto" id="btnComprobanteVotante" style="margin-top:12px; width:100%;" onclick="descargarComprobanteParticipacion()">Descargar comprobante de participación (PNG)</button>
 
         <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
           <div class="nav-boleta-pasos">
@@ -941,71 +389,43 @@
             <strong id="tituloBoleta" style="font-size:14px; text-align:center; flex:1;"></strong>
             <button type="button" class="btn-azul btn-mini" id="btnSiguienteBoleta" onclick="irASiguienteBoleta()">Siguiente →</button>
           </div>
-          <div id="avisoPreviewAdmin" class="aviso-preview oculto">
-            Modo Vista Previa (Comisión Electoral) — Así ven los integrantes esta boleta.
-          </div>
+          <div id="avisoPreviewAdmin" class="aviso-preview oculto">Modo Vista Previa (Comisión Electoral) — Así ven los integrantes esta boleta.</div>
           <div id="contextoBoleta" class="contexto-boleta oculto"></div>
           <div id="gridCandidatos" class="grid-candidatos"></div>
-          <button type="button" class="btn-cristal" id="btnAbstenerse" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO', '')">
-            Abstenerme en esta elección
-          </button>
+          <button type="button" class="btn-cristal" id="btnAbstenerse" onclick="abrirModalVoto('ABSTENCIÓN / VOTO EN BLANCO', '')">Abstenerme en esta elección</button>
         </div>
       </div>
 
-      <!-- VISTA B: SONDEO DE SUBDIRECCIONES -->
       <div id="vistaSubdir" class="oculto" style="display:flex; flex-direction:column; gap:16px;">
         <div class="bloque-info">
-          <h4>Sondeo de Subdirecciones · 27-1</h4>
-          <p style="margin:0; font-size:12.5px; color:#333; line-height:1.5;">
-            Apoya a alguna de las postulaciones registradas o propón libremente a cualquier integrante del padrón. <strong>Este sondeo es consultivo.</strong>
-          </p>
+          <h4>Paso 2 · Sondeo de Subdirecciones 27-1</h4>
+          <p style="margin:0; font-size:12.5px; color:#333; line-height:1.5;">Apoya a alguna de las postulaciones registradas o propón libremente a cualquier integrante del padrón. <strong>Este sondeo es consultivo.</strong></p>
         </div>
         <div id="formSubdirecciones" class="lista-subdir"></div>
-        <button type="button" class="btn-azul" id="btnGuardarSubdir" onclick="guardarSondeoSubdirecciones()">
-          Enviar propuestas de subdirección
-        </button>
+        <button type="button" class="btn-azul" id="btnGuardarSubdir" onclick="guardarSondeoSubdirecciones()">Enviar propuestas y continuar al Paso 3</button>
       </div>
 
-      <!-- VISTA C: VISIÓN 27-1 + MURO PÚBLICO DE OPINIONES -->
       <div id="vistaOpinion" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <div class="titulo-vision-box">VISIÓN 27-1</div>
-          <p style="margin:0; font-size:12.5px; color:#333; line-height:1.5; text-align:center;">
-            Comparte tus expectativas, proyectos o mejoras que te gustaría impulsar en CEFIX durante el próximo periodo.
-          </p>
-          <div>
-            <label for="opExpectativas">¿Qué esperas del Club en el Periodo 27-1?</label>
-            <textarea id="opExpectativas" placeholder="Escribe tus expectativas o metas para el club..."></textarea>
-          </div>
-          <div>
-            <label for="opPropuestas">Propuestas, proyectos o áreas de mejora</label>
-            <textarea id="opPropuestas" placeholder="Ideas para el nuevo Consejo Directivo..."></textarea>
-          </div>
+          <p style="margin:0; font-size:12.5px; color:#333; line-height:1.5; text-align:center;">Paso 3 · Comparte tus expectativas, proyectos o mejoras que te gustaría impulsar en CEFIX durante el próximo periodo.</p>
+          <div><label for="opExpectativas">¿Qué esperas del Club en el Periodo 27-1?</label><textarea id="opExpectativas" placeholder="Escribe tus expectativas o metas para el club..."></textarea></div>
+          <div><label for="opPropuestas">Propuestas, proyectos o áreas de mejora</label><textarea id="opPropuestas" placeholder="Ideas para el nuevo Consejo Directivo..."></textarea></div>
           <div class="switch-row">
             <span style="display:flex; align-items:center; gap:8px;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 11h18"/>
-                <path d="M5 11l1.5-5.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
-                <circle cx="8.5" cy="16" r="2.5"/>
-                <circle cx="15.5" cy="16" r="2.5"/>
-                <path d="M11 16h2"/>
-              </svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11l1.5-5.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5L19 11"/><circle cx="8.5" cy="16" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/><path d="M11 16h2"/></svg>
               Enviar de forma anónima
             </span>
             <input type="checkbox" id="opAnonimo">
           </div>
-          <button type="button" class="btn-azul" id="btnEnviarOpinion" onclick="enviarOpinion27()">
-            Enviar opinión al Consejo Directivo
-          </button>
+          <button type="button" class="btn-azul" id="btnEnviarOpinion" onclick="enviarOpinion27()">Finalizar y desbloquear resultados</button>
         </div>
-
         <div class="bloque-info">
           <h4>Muro de Opiniones · Visión 27-1</h4>
           <div id="muroOpinionesPublico" class="lista-padron"></div>
         </div>
       </div>
 
-      <!-- VISTA D: TRANSPARENCIA PÚBLICA -->
       <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1016,26 +436,15 @@
         </div>
 
         <div id="bovedaSellada" class="boveda-card">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
           <h4>Bóveda Electoral Sellada</h4>
           <p>Los resultados oficiales, la validación de FiDEiCO y el registro nominal se liberarán automáticamente al concluir la cuenta regresiva.</p>
         </div>
 
         <div id="bloqueResultadosAbiertos" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
-          <button type="button" class="btn-azul" onclick="abrirModoProyeccion()">
-            Ver Resultados Oficiales en Pantalla Completa
-          </button>
-          <div class="bloque-info">
-            <h4>1. Conteo Oficial de Resultados</h4>
-            <div id="contenidoConteo" style="display:flex; flex-direction:column; gap:10px;"></div>
-          </div>
-          <div class="bloque-info">
-            <h4>2. Validación FiDEiCO</h4>
-            <div id="contenidoFideicoRes" style="display:flex; flex-direction:column; gap:6px;"></div>
-          </div>
+          <button type="button" class="btn-azul" onclick="abrirModoProyeccion()">Ver Resultados Oficiales en Pantalla Completa</button>
+          <div class="bloque-info"><h4>1. Conteo Oficial de Resultados</h4><div id="contenidoConteo" style="display:flex; flex-direction:column; gap:10px;"></div></div>
+          <div class="bloque-info"><h4>2. Validación FiDEiCO</h4><div id="contenidoFideicoRes" style="display:flex; flex-direction:column; gap:6px;"></div></div>
           <div class="bloque-info">
             <h4>3. Registro Público (Quién votó por quién)</h4>
             <input type="text" id="buscadorNominal" placeholder="Buscar por nombre o ID..." oninput="renderRegistroNominal()">
@@ -1053,14 +462,10 @@
         </div>
       </div>
 
-      <!-- VISTA E: PANEL ADMIN -->
       <div id="vistaAdmin" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Control de Urna y Reloj</h4>
-          <div>
-            <label for="inputFechaCierre">Fijar fecha y hora exacta de cierre</label>
-            <input type="datetime-local" id="inputFechaCierre">
-          </div>
+          <div><label for="inputFechaCierre">Fijar fecha y hora exacta de cierre</label><input type="datetime-local" id="inputFechaCierre"></div>
           <button type="button" class="btn-azul btn-mini" onclick="fijarFechaCierreAdmin()">Guardar nueva fecha y abrir urna</button>
           <button type="button" class="btn-cristal btn-mini" onclick="adminAccion('sumarMinutos', 5)">+5 minutos al reloj actual</button>
           <button type="button" class="btn-verde" onclick="adminAccion('sumarMinutos', 30)">Abrir / Reanudar Votación (+30 min)</button>
@@ -1068,7 +473,6 @@
           <button type="button" class="btn-cristal btn-mini" onclick="copiarPendientesWhatsApp()">Copiar lista de pendientes (Recordatorio)</button>
         </div>
 
-        <!-- FORMULARIO UNIFICADO: CANDIDATOS OFICIALES + ASPIRANTES A SUBDIRECCIONES -->
         <div class="bloque-info">
           <h4>Registrar Candidato o Aspirante (Foto 1:1)</h4>
           <div>
@@ -1089,25 +493,13 @@
               </optgroup>
             </select>
           </div>
-          <div>
-            <label for="candNombre">Nombre completo</label>
-            <input type="text" id="candNombre" placeholder="EJ. ISABELLA MAPULA ORTIZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
-          </div>
-          <div>
-            <label for="candTel">Teléfono WhatsApp (opcional en Subdirecciones)</label>
-            <input type="tel" id="candTel" placeholder="Ej. 656 123 4567" maxlength="12" oninput="formatearInputTel(this)">
-          </div>
-          <div>
-            <label for="candFoto">Foto cuadrada 1:1 (JPG o PNG)</label>
-            <input type="file" id="candFoto" accept="image/png, image/jpeg">
-          </div>
+          <div><label for="candNombre">Nombre completo</label><input type="text" id="candNombre" placeholder="EJ. ISABELLA MAPULA ORTIZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()"></div>
+          <div><label for="candTel">Teléfono WhatsApp (opcional en Subdirecciones)</label><input type="tel" id="candTel" placeholder="Ej. 656 123 4567" maxlength="12" oninput="formatearInputTel(this)"></div>
+          <div><label for="candFoto">Foto cuadrada 1:1 (JPG o PNG)</label><input type="file" id="candFoto" accept="image/png, image/jpeg"></div>
           <button type="button" class="btn-azul" onclick="guardarCandidatoDrive()">Subir a SISEI</button>
         </div>
 
-        <div class="bloque-info">
-          <h4>Candidatos y Aspirantes registrados</h4>
-          <div id="listaCandidatosAdmin" class="lista-padron"></div>
-        </div>
+        <div class="bloque-info"><h4>Candidatos y Aspirantes registrados</h4><div id="listaCandidatosAdmin" class="lista-padron"></div></div>
 
         <div class="bloque-info">
           <h4>Cierre Oficial, Constancias y Notificaciones</h4>
@@ -1116,10 +508,7 @@
           <button type="button" class="btn-oscuro btn-mini" onclick="descargarActaPDF()">Descargar Acta Oficial (PDF)</button>
         </div>
 
-        <div class="bloque-info">
-          <h4>Resumen Sondeo de Subdirecciones</h4>
-          <div id="adminResumenSubdir" style="display:flex; flex-direction:column; gap:6px;"></div>
-        </div>
+        <div class="bloque-info"><h4>Resumen Sondeo de Subdirecciones</h4><div id="adminResumenSubdir" style="display:flex; flex-direction:column; gap:6px;"></div></div>
       </div>
     </section>
   </main>
@@ -1129,13 +518,10 @@
     <p class="leyenda-cargo">Proceso Electoral Periodo 27-1 · Administrado y operado por la <strong>Comisión Electoral</strong>.</p>
   </footer>
 
-  <!-- MODAL CONFIRMACIÓN CENTRADO CON MARCO GLASS -->
   <div id="modalConfirmar" class="modal-overlay oculto">
     <div class="modal-card">
       <h3>Confirmar voto</h3>
-      <div id="modalFotoWrap" class="foto-glass-marco oculto">
-        <img id="modalFotoImg" src="" alt="Candidato">
-      </div>
+      <div id="modalFotoWrap" class="foto-glass-marco oculto"><img id="modalFotoImg" src="" alt="Candidato"></div>
       <p id="textoModalConfirmar"></p>
       <p style="font-size:11.5px; font-weight:700; color:#555555;">Esta acción es definitiva y se sellará con folio criptográfico SHA-256.</p>
       <button type="button" class="btn-verde" onclick="confirmarVotoDefinitivo()">Sí, emitir voto definitivo</button>
@@ -1143,7 +529,6 @@
     </div>
   </div>
 
-  <!-- MODAL PROYECCIÓN / ASAMBLEA (DIRECCIONES + SUBDIRECCIONES) -->
   <div id="modalProyeccion" class="modal-overlay oculto">
     <div class="modal-card proyeccion">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
@@ -1160,7 +545,6 @@
     </div>
   </div>
 
-  <!-- MODAL TELEMETRÍA (5 CLICS EN LOGO SISEI) -->
   <div id="modalTelemetria" class="modal-overlay oculto">
     <div class="modal-card">
       <h3 style="color:#0500ff;">CONTROL DE MISIÓN · SISEI</h3>
@@ -1176,7 +560,6 @@
     </div>
   </div>
 
-  <!-- OVERLAY ANIMACIÓN -->
   <div id="overlayAnimacion" class="overlay-maquinando oculto">
     <div class="tarjeta-animacion">
       <div class="escena-voto" id="escenaUrna">
@@ -1184,16 +567,9 @@
           <defs><clipPath id="clipBoletaUrna"><rect x="45" y="0" width="130" height="86" /></clipPath></defs>
           <rect x="46" y="84" width="128" height="72" rx="18" fill="rgba(255,255,255,0.65)" stroke="rgba(5,0,255,0.22)" stroke-width="1.8" />
           <line x1="74" y1="86" x2="146" y2="86" stroke="#0500ff" stroke-width="3.5" stroke-linecap="round" class="ranura-pulso" />
-          <g clip-path="url(#clipBoletaUrna)">
-            <g class="boleta-bajando">
-              <rect x="84" y="34" width="52" height="54" rx="8" fill="#ffffff" stroke="rgba(5,0,255,0.35)" stroke-width="1.6" />
-              <line x1="95" y1="50" x2="125" y2="50" stroke="#0500ff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
-              <line x1="95" y1="59" x2="118" y2="59" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.6" />
-            </g>
-          </g>
+          <g clip-path="url(#clipBoletaUrna)"><g class="boleta-bajando"><rect x="84" y="34" width="52" height="54" rx="8" fill="#ffffff" stroke="rgba(5,0,255,0.35)" stroke-width="1.6" /><line x1="95" y1="50" x2="125" y2="50" stroke="#0500ff" stroke-width="2" stroke-linecap="round" opacity="0.7" /><line x1="95" y1="59" x2="118" y2="59" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.6" /></g></g>
         </svg>
       </div>
-
       <div class="escena-voto oculto" id="escenaExito">
         <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
           <defs>
@@ -1227,7 +603,6 @@
           </g>
         </svg>
       </div>
-
       <h3 class="titulo-anim" id="tituloAnim">DEPOSITANDO VOTO</h3>
       <p class="subtitulo-anim" id="subtituloAnim">Registrando en la urna electrónica...</p>
     </div>
@@ -1235,14 +610,12 @@
 
   <script>
     const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwc3CHxiZTf1lh5V8zuucCw22aPZmCn_TnhP-ct_1onsh01ROAq6Xtw3_DxTt1LgdgY/exec";
-
     const ELECCIONES_META = [
       { id: "OP", nombre: "Órgano de Presidencia" },
       { id: "OV", nombre: "Órgano de Vicepresidencia" },
       { id: "Di", nombre: "Dirección de Ingeniería" },
       { id: "DA", nombre: "Dirección de Administración" }
     ];
-
     const SUBDIRECCIONES = [
       { sigla: "SDVS", nombre: "Subdirección de Divulgación y Vinculación Social (SDVS)" },
       { sigla: "SRPM", nombre: "Subdirección de Relaciones Públicas y Mercadotecnia (SRPM)" },
@@ -1251,36 +624,9 @@
       { sigla: "SSOC", nombre: "Subdirección de Seguridad y Operaciones de Campo (SSOC)" }
     ];
 
-    let usuarioActivo = null;
-    let pinActivo = "";
-    let estado = {
-      urnaAbierta: true,
-      segundosRestantes: 0,
-      cierreIso: "",
-      padron: [],
-      candidatos: [],
-      conteoPorVotante: {},
-      misVotos: {},
-      misFolios: {},
-      miSondeo: null,
-      miVotoFideico: null,
-      miOpinionEnviada: false,
-      opinionesAdmin: [],
-      conteoFideico: null,
-      fideicoNominal: null,
-      sondeoNominal: null,
-      resumenSubdir: null,
-      votosNominales: null
-    };
-
-    let eleccionActiva = null;
-    let votoPendiente = null;
-    let filtroNominalActivo = "TODOS";
-    let soloPendientes = false;
-    let ultimaLatenciaMs = 0;
-    let clicksLogo = 0;
-    let timerClicksLogo = null;
-    let timerInactividad = null;
+    let usuarioActivo = null, pinActivo = "";
+    let estado = { urnaAbierta: true, segundosRestantes: 0, cierreIso: "", padron: [], candidatos: [], conteoPorVotante: {}, misVotos: {}, misFolios: {}, miSondeo: null, miVotoFideico: null, miOpinionEnviada: false, opinionesAdmin: [], conteoFideico: null, fideicoNominal: null, sondeoNominal: null, resumenSubdir: null, votosNominales: null };
+    let eleccionActiva = null, votoPendiente = null, filtroNominalActivo = "TODOS", soloPendientes = false, ultimaLatenciaMs = 0, clicksLogo = 0, timerClicksLogo = null, timerInactividad = null;
     const cacheImagenes = {};
 
     function toast(mensaje, tipo = "") {
@@ -1289,16 +635,12 @@
       div.className = `toast ${tipo}`;
       div.textContent = mensaje;
       cont.appendChild(div);
-      setTimeout(() => { div.remove(); }, 3200);
+      setTimeout(() => div.remove(), 3200);
     }
 
     function renderFotoGlassHtml(foto, nombre, extraClass = '') {
       const ini = String(nombre).split(' ').slice(0, 2).map(p => p[0]).join('');
-      return `
-        <div class="foto-glass-marco ${extraClass}">
-          ${foto ? `<img src="${foto}" alt="${nombre}">` : `<div class="foto-glass-ini">${ini}</div>`}
-        </div>
-      `;
+      return `<div class="foto-glass-marco ${extraClass}">${foto ? `<img src="${foto}" alt="${nombre}">` : `<div class="foto-glass-ini">${ini}</div>`}</div>`;
     }
 
     function obtenerFotoFideico() {
@@ -1310,8 +652,27 @@
       return ELECCIONES_META.filter(e => Boolean(estado.misVotos[e.id])).length + (estado.miVotoFideico ? 1 : 0);
     }
 
-    function faltaVotarObligatorio() {
-      return usuarioActivo && usuarioActivo.rol !== "ADMIN" && estado.urnaAbierta && contarBoletasCompletadas() < 5;
+    function obtenerEtapaActual() {
+      if (!usuarioActivo || usuarioActivo.rol === "ADMIN" || !estado.urnaAbierta) return 4;
+      if (contarBoletasCompletadas() < 5) return 1;
+      if (!estado.miSondeo) return 2;
+      if (!estado.miOpinionEnviada) return 3;
+      return 4;
+    }
+
+    function actualizarStepperYCandados() {
+      const stepper = document.getElementById('rutaStepper');
+      const etapa = obtenerEtapaActual();
+      const mostrar = usuarioActivo && usuarioActivo.rol !== "ADMIN" && estado.urnaAbierta;
+      stepper.classList.toggle('oculto', !mostrar);
+      if (mostrar) {
+        document.getElementById('step1').className = `ruta-paso ${etapa > 1 ? 'hecho' : 'activo'}`;
+        document.getElementById('step2').className = `ruta-paso ${etapa > 2 ? 'hecho' : (etapa === 2 ? 'activo' : '')}`;
+        document.getElementById('step3').className = `ruta-paso ${etapa > 3 ? 'hecho' : (etapa === 3 ? 'activo' : '')}`;
+      }
+      document.getElementById('tabSubdir').classList.toggle('bloqueado', etapa < 2);
+      document.getElementById('tabOpinion').classList.toggle('bloqueado', etapa < 3);
+      document.getElementById('tabPublico').classList.toggle('bloqueado', etapa < 4);
     }
 
     function irASiguienteBoleta() {
@@ -1332,10 +693,7 @@
     function reiniciarInactividad() {
       clearTimeout(timerInactividad);
       if (usuarioActivo) {
-        timerInactividad = setTimeout(() => {
-          toast("Sesión cerrada por inactividad", "err");
-          forzarCierreSesion();
-        }, 600000);
+        timerInactividad = setTimeout(() => { toast("Sesión cerrada por inactividad", "err"); forzarCierreSesion(); }, 600000);
       }
     }
     ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, reiniciarInactividad));
@@ -1347,9 +705,8 @@
       if (clicksLogo >= 5) {
         clicksLogo = 0;
         const total = estado.padron.length || 0;
-        const minQ = total ? Math.floor(total / 2) + 1 : "--";
         document.getElementById('telPing').textContent = ultimaLatenciaMs ? `${ultimaLatenciaMs} ms` : "OK";
-        document.getElementById('telQuorum').textContent = `${minQ} de ${total}`;
+        document.getElementById('telQuorum').textContent = `${total ? Math.floor(total / 2) + 1 : '--'} de ${total}`;
         document.getElementById('telPad').textContent = estado.urnaAbierta ? "ACTIVO (GO)" : "CERRADO";
         document.getElementById('modalTelemetria').classList.remove('oculto');
       }
@@ -1358,9 +715,7 @@
     async function pruebaIgnicion() {
       document.getElementById('modalTelemetria').classList.add('oculto');
       mostrarAnimacion("PRUEBA DE IGNICIÓN", "Verificando sistemas de propulsión CEFIX...");
-      setTimeout(async () => {
-        await mostrarExitoVuelo("SISTEMAS NOMINALES", "Telemetría SISEI lista para lanzamiento");
-      }, 900);
+      setTimeout(async () => { await mostrarExitoVuelo("SISTEMAS NOMINALES", "Telemetría SISEI lista para lanzamiento"); }, 900);
     }
 
     function togglePin() {
@@ -1379,18 +734,13 @@
       else input.value = d;
     }
 
-    function animarPop(el) {
-      el.classList.remove('pop-num');
-      void el.offsetWidth;
-      el.classList.add('pop-num');
-    }
+    function animarPop(el) { el.classList.remove('pop-num'); void el.offsetWidth; el.classList.add('pop-num'); }
 
     function mostrarAnimacion(titulo, subtitulo) {
       document.getElementById('escenaUrna').classList.remove('oculto');
       document.getElementById('escenaExito').classList.add('oculto');
       const t = document.getElementById('tituloAnim');
-      t.textContent = titulo;
-      t.classList.remove('verde');
+      t.textContent = titulo; t.classList.remove('verde');
       document.getElementById('subtituloAnim').textContent = subtitulo;
       document.getElementById('overlayAnimacion').classList.remove('oculto');
     }
@@ -1400,33 +750,19 @@
         document.getElementById('escenaUrna').classList.add('oculto');
         const exito = document.getElementById('escenaExito');
         exito.classList.remove('oculto');
-        const html = exito.innerHTML;
-        exito.innerHTML = "";
-        exito.innerHTML = html;
-
+        const html = exito.innerHTML; exito.innerHTML = ""; exito.innerHTML = html;
         const t = document.getElementById('tituloAnim');
-        t.textContent = titulo;
-        t.classList.add('verde');
+        t.textContent = titulo; t.classList.add('verde');
         document.getElementById('subtituloAnim').textContent = subtitulo;
-
-        setTimeout(() => {
-          document.getElementById('overlayAnimacion').classList.add('oculto');
-          resolve();
-        }, 1600);
+        setTimeout(() => { document.getElementById('overlayAnimacion').classList.add('oculto'); resolve(); }, 1600);
       });
     }
 
-    function ocultarAnimacion() {
-      document.getElementById('overlayAnimacion').classList.add('oculto');
-    }
+    function ocultarAnimacion() { document.getElementById('overlayAnimacion').classList.add('oculto'); }
 
     async function llamarAPI(payload) {
       const t0 = performance.now();
-      const res = await fetch(URL_SCRIPT, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       const json = await res.json();
       ultimaLatenciaMs = Math.round(performance.now() - t0);
       return json;
@@ -1450,12 +786,7 @@
       estado.sondeoNominal = data.sondeoNominal || null;
       estado.resumenSubdir = data.resumenSubdir || null;
       estado.votosNominales = data.votosNominales || null;
-      try {
-        localStorage.setItem('sisei_cache_timer', JSON.stringify({
-          urnaAbierta: estado.urnaAbierta,
-          cierreIso: estado.cierreIso
-        }));
-      } catch (e) {}
+      try { localStorage.setItem('sisei_cache_timer', JSON.stringify({ urnaAbierta: estado.urnaAbierta, cierreIso: estado.cierreIso })); } catch (e) {}
       renderizarTodo();
     }
 
@@ -1464,19 +795,12 @@
         const cached = JSON.parse(localStorage.getItem('sisei_cache_timer') || 'null');
         if (cached && cached.cierreIso) {
           const rest = Math.max(0, Math.floor((new Date(cached.cierreIso).getTime() - Date.now()) / 1000));
-          estado.cierreIso = cached.cierreIso;
-          estado.segundosRestantes = rest;
-          estado.urnaAbierta = cached.urnaAbierta && rest > 0;
+          estado.cierreIso = cached.cierreIso; estado.segundosRestantes = rest; estado.urnaAbierta = cached.urnaAbierta && rest > 0;
           actualizarRelojUI();
         }
       } catch (e) {}
-
-      try {
-        const data = await llamarAPI({ accion: "estadoPublico" });
-        aplicarEstado(data);
-      } catch (e) {
-        document.getElementById('estadoTimerLogin').textContent = "● Sin conexión";
-      }
+      try { aplicarEstado(await llamarAPI({ accion: "estadoPublico" })); }
+      catch (e) { document.getElementById('estadoTimerLogin').textContent = "● Sin conexión"; }
     }
 
     async function sincronizarEstado(silencioso = false) {
@@ -1486,38 +810,23 @@
         if (usuarioActivo) {
           const data = await llamarAPI({ accion: "login", matricula: usuarioActivo.matricula, pin: pinActivo });
           if (data.ok) aplicarEstado(data);
-        } else {
-          await cargarEstadoInicial();
-        }
-      } catch (e) {
-        if (!silencioso) toast("Error al sincronizar", "err");
-      } finally {
-        if (btn && !silencioso) { btn.disabled = false; btn.textContent = "↻"; }
-      }
+        } else await cargarEstadoInicial();
+      } catch (e) { if (!silencioso) toast("Error al sincronizar", "err"); }
+      finally { if (btn && !silencioso) { btn.disabled = false; btn.textContent = "↻"; } }
     }
 
     function setFlap(id, val, alerta) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (el.textContent !== val) {
-        el.textContent = val;
-        el.classList.remove('tick');
-        void el.offsetWidth;
-        el.classList.add('tick');
-      }
-      if (id.endsWith('SS')) {
-        el.classList.toggle('alerta', alerta);
-        el.classList.toggle('azul', !alerta);
-      }
+      if (el.textContent !== val) { el.textContent = val; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+      if (id.endsWith('SS')) { el.classList.toggle('alerta', alerta); el.classList.toggle('azul', !alerta); }
     }
 
     function formatearFechaCierre(iso) {
       if (!iso) return "";
       const f = new Date(iso);
       if (isNaN(f.getTime())) return "";
-      const fechaStr = f.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
-      const horaStr = f.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
-      return `Cierre programado: ${fechaStr} · ${horaStr} h`;
+      return `Cierre programado: ${f.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })} · ${f.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false })} h`;
     }
 
     function actualizarRelojUI() {
@@ -1526,91 +835,53 @@
       const m = String(Math.floor((seg % 3600) / 60)).padStart(2, '0');
       const s = String(seg % 60).padStart(2, '0');
       const enAlerta = !estado.urnaAbierta || seg <= 60;
-
-      setFlap('loginHH', h, enAlerta);
-      setFlap('loginMM', m, enAlerta);
-      setFlap('loginSS', s, enAlerta);
-      setFlap('mainHH', h, enAlerta);
-      setFlap('mainMM', m, enAlerta);
-      setFlap('mainSS', s, enAlerta);
-
+      setFlap('loginHH', h, enAlerta); setFlap('loginMM', m, enAlerta); setFlap('loginSS', s, enAlerta);
+      setFlap('mainHH', h, enAlerta); setFlap('mainMM', m, enAlerta); setFlap('mainSS', s, enAlerta);
       const fechaTxt = formatearFechaCierre(estado.cierreIso);
       document.getElementById('fechaCierreLogin').textContent = fechaTxt;
       document.getElementById('fechaCierreMain').textContent = fechaTxt;
-
       ['estadoTimerLogin', 'estadoTimerMain'].forEach(id => {
         const el = document.getElementById(id);
         el.classList.remove('abierta', 'inminente', 'cerrada');
-        if (!estado.urnaAbierta) {
-          el.classList.add('cerrada');
-          el.textContent = '● Urna cerrada';
-        } else if (seg <= 60) {
-          el.classList.add('inminente');
-          el.textContent = '● Cierre inminente (T-60s)';
-        } else {
-          el.classList.add('abierta');
-          el.textContent = '● Urna abierta';
-        }
+        if (!estado.urnaAbierta) { el.classList.add('cerrada'); el.textContent = '● Urna cerrada'; }
+        else if (seg <= 60) { el.classList.add('inminente'); el.textContent = '● Cierre inminente (T-60s)'; }
+        else { el.classList.add('abierta'); el.textContent = '● Urna abierta'; }
       });
     }
 
-    setInterval(() => {
-      if (estado.urnaAbierta && estado.segundosRestantes > 0) {
-        estado.segundosRestantes--;
-        actualizarRelojUI();
-        if (estado.segundosRestantes === 0) sincronizarEstado(true);
-      }
-    }, 1000);
-
-    setInterval(() => {
-      if (usuarioActivo && document.visibilityState === 'visible') {
-        sincronizarEstado(true);
-      }
-    }, 45000);
+    setInterval(() => { if (estado.urnaAbierta && estado.segundosRestantes > 0) { estado.segundosRestantes--; actualizarRelojUI(); if (estado.segundosRestantes === 0) sincronizarEstado(true); } }, 1000);
+    setInterval(() => { if (usuarioActivo && document.visibilityState === 'visible') sincronizarEstado(true); }, 45000);
 
     async function iniciarSesion() {
       const mat = document.getElementById('loginMatricula').value.trim().toUpperCase();
       const pin = document.getElementById('loginPin').value.trim();
       if (!mat || !pin) { toast("Ingresa tu ID interno y PIN", "err"); return; }
-
       const btn = document.getElementById('btnLogin');
-      btn.disabled = true;
-      btn.textContent = "Verificando acceso...";
-
+      btn.disabled = true; btn.textContent = "Verificando acceso...";
       try {
         const data = await llamarAPI({ accion: "login", matricula: mat, pin: pin });
         if (!data.ok) { toast(data.mensaje, "err"); return; }
-
-        usuarioActivo = data.usuario;
-        pinActivo = pin;
-        reiniciarInactividad();
+        usuarioActivo = data.usuario; pinActivo = pin; reiniciarInactividad();
         const esAdmin = usuarioActivo.rol === "ADMIN";
-
         document.getElementById('nombreUsuarioActivo').textContent = usuarioActivo.nombre;
         document.getElementById('metaUsuarioActivo').textContent = esAdmin ? "COMISIÓN ELECTORAL | ADMIN" : `ID ${usuarioActivo.matricula} · PERIODO 27-1`;
-
         document.getElementById('navTabs').classList.toggle('con-admin', esAdmin);
         document.getElementById('tabAdmin').classList.toggle('oculto', !esAdmin);
-
         document.getElementById('panelLogin').classList.add('oculto');
         document.getElementById('panelPrincipal').classList.remove('oculto');
         aplicarEstado(data);
-        cambiarVista('votar');
-
+        const etapa = obtenerEtapaActual();
+        if (etapa === 1) cambiarVista('votar');
+        else if (etapa === 2) cambiarVista('subdir');
+        else if (etapa === 3) cambiarVista('opinion');
+        else cambiarVista(esAdmin ? 'votar' : 'publico');
         precargarPlantillas();
-      } catch (e) {
-        toast("Error de conexión con el servidor", "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Ingresar a SISEI";
-      }
+      } catch (e) { toast("Error de conexión con el servidor", "err"); }
+      finally { btn.disabled = false; btn.textContent = "Ingresar a SISEI"; }
     }
 
     function forzarCierreSesion() {
-      clearTimeout(timerInactividad);
-      usuarioActivo = null;
-      pinActivo = "";
-      eleccionActiva = null;
+      clearTimeout(timerInactividad); usuarioActivo = null; pinActivo = ""; eleccionActiva = null;
       document.getElementById('loginPin').value = "";
       document.getElementById('panelPrincipal').classList.add('oculto');
       document.getElementById('panelLogin').classList.remove('oculto');
@@ -1618,20 +889,18 @@
     }
 
     function cerrarSesion() {
-      if (faltaVotarObligatorio()) {
-        const faltan = 5 - contarBoletasCompletadas();
-        toast(`Voto obligatorio: completa tus ${faltan} boletas pendientes antes de salir`, "err");
-        return;
-      }
+      const etapa = obtenerEtapaActual();
+      if (etapa === 1) { toast(`Paso 1 obligatorio: te faltan ${5 - contarBoletasCompletadas()} boletas por emitir`, "err"); return; }
+      if (etapa === 2) { toast("Paso 2 obligatorio: envía tus propuestas de Subdirecciones antes de salir", "err"); return; }
+      if (etapa === 3) { toast("Paso 3 obligatorio: envía tu opinión en Visión 27-1 antes de salir", "err"); return; }
       forzarCierreSesion();
     }
 
     function cambiarVista(vista) {
-      if (vista !== 'votar' && faltaVotarObligatorio()) {
-        const faltan = 5 - contarBoletasCompletadas();
-        toast(`Voto obligatorio: te faltan ${faltan} ${faltan === 1 ? 'boleta' : 'boletas'} por emitir`, "err");
-        return;
-      }
+      const etapa = obtenerEtapaActual();
+      if (vista === 'subdir' && etapa < 2) { toast(`Paso 1: completa tus ${5 - contarBoletasCompletadas()} boletas pendientes primero`, "err"); return; }
+      if (vista === 'opinion' && etapa < 3) { toast("Paso 2: completa primero el Sondeo de Subdirecciones", "err"); return; }
+      if (vista === 'publico' && etapa < 4) { toast("Completa los 3 pasos obligatorios para desbloquear Resultados", "err"); return; }
       ['votar', 'subdir', 'opinion', 'publico', 'admin'].forEach(v => {
         const cap = v.charAt(0).toUpperCase() + v.slice(1);
         document.getElementById('vista' + cap).classList.add('oculto');
@@ -1646,93 +915,59 @@
     function renderizarTodo() {
       actualizarRelojUI();
       if (!usuarioActivo) return;
-      renderKPIs();
-      renderListaElecciones();
-      renderSondeoSubdirecciones();
-      renderOpinionUI();
-      renderTransparencia();
+      actualizarStepperYCandados();
+      renderKPIs(); renderListaElecciones(); renderSondeoSubdirecciones(); renderOpinionUI(); renderTransparencia();
       if (usuarioActivo.rol === "ADMIN") renderAdmin();
     }
 
     function renderKPIs() {
       const total = estado.padron.length || 1;
       const votantes = Object.keys(estado.conteoPorVotante).filter(id => estado.conteoPorVotante[id] > 0).length;
-      const pct = Math.round((votantes / total) * 100);
-      const quorumValido = votantes >= Math.floor(total / 2) + 1;
-
-      const elPct = document.getElementById('kpiPorcentaje');
-      const elCon = document.getElementById('kpiConteo');
-      const elQ = document.getElementById('kpiQuorum');
-
-      elPct.textContent = `${pct}%`;
+      const elPct = document.getElementById('kpiPorcentaje'), elCon = document.getElementById('kpiConteo'), elQ = document.getElementById('kpiQuorum');
+      elPct.textContent = `${Math.round((votantes / total) * 100)}%`;
       elCon.textContent = `${votantes}/${estado.padron.length}`;
-      elQ.textContent = quorumValido ? "VÁLIDO" : "PEND.";
-      elQ.className = quorumValido ? "ok" : "pend";
-
-      animarPop(elPct);
-      animarPop(elCon);
-      animarPop(elQ);
+      elQ.textContent = votantes >= Math.floor(total / 2) + 1 ? "VÁLIDO" : "PEND.";
+      elQ.className = votantes >= Math.floor(total / 2) + 1 ? "ok" : "pend";
+      animarPop(elPct); animarPop(elCon); animarPop(elQ);
     }
 
     function renderListaElecciones() {
       const cont = document.getElementById('contenedorListaElecciones');
       cont.innerHTML = "";
       const esAdmin = usuarioActivo.rol === "ADMIN";
-
-      const barraWrap = document.getElementById('barraProgresoVotante');
-      const btnComp = document.getElementById('btnComprobanteVotante');
-      if (esAdmin) {
-        barraWrap.classList.add('oculto');
-        btnComp.classList.add('oculto');
-      } else {
+      const barraWrap = document.getElementById('barraProgresoVotante'), btnComp = document.getElementById('btnComprobanteVotante');
+      if (esAdmin) { barraWrap.classList.add('oculto'); btnComp.classList.add('oculto'); }
+      else {
         barraWrap.classList.remove('oculto');
         const completadas = contarBoletasCompletadas();
         document.getElementById('textoProgresoVotante').textContent = completadas === 5 ? "5 de 5 · Completado" : `${completadas} de 5 boletas`;
         document.getElementById('fillProgresoVotante').style.width = `${(completadas / 5) * 100}%`;
-        btnComp.classList.toggle('oculto', completadas < 5);
+        btnComp.classList.toggle('oculto', !(completadas === 5 && obtenerEtapaActual() === 4));
       }
 
       ELECCIONES_META.forEach(el => {
         const yaVoto = Boolean(estado.misVotos[el.id]);
-        const btnDisabled = esAdmin ? false : (yaVoto || !estado.urnaAbierta);
-        const btnTexto = esAdmin ? 'Vista previa' : (yaVoto ? 'Votado' : 'Votar');
-        const btnClase = esAdmin ? 'btn-cristal' : (yaVoto ? 'btn-verde' : 'btn-azul');
-
         const fila = document.createElement('div');
         fila.className = `fila-eleccion ${yaVoto ? 'votada' : ''}`;
         fila.innerHTML = `
           <div class="eleccion-id">
             <div class="sigla-badge">${el.id}<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
-            <div>
-              <div class="eleccion-nombre">${el.nombre}</div>
-              <div class="eleccion-sub">${esAdmin ? 'Revisar postulantes' : (yaVoto ? '✓ Voto registrado' : (estado.urnaAbierta ? 'Pendiente de votar' : 'Urna cerrada'))}</div>
-            </div>
+            <div><div class="eleccion-nombre">${el.nombre}</div><div class="eleccion-sub">${esAdmin ? 'Revisar postulantes' : (yaVoto ? '✓ Voto registrado' : (estado.urnaAbierta ? 'Pendiente de votar' : 'Urna cerrada'))}</div></div>
           </div>
-          <button type="button" class="${btnClase} btn-votar-mini" ${btnDisabled ? 'disabled' : ''} onclick="abrirBoleta('${el.id}')">
-            ${btnTexto}
-          </button>
+          <button type="button" class="${esAdmin ? 'btn-cristal' : (yaVoto ? 'btn-verde' : 'btn-azul')} btn-votar-mini" ${(esAdmin ? false : (yaVoto || !estado.urnaAbierta)) ? 'disabled' : ''} onclick="abrirBoleta('${el.id}')">${esAdmin ? 'Vista previa' : (yaVoto ? 'Votado' : 'Votar')}</button>
         `;
         cont.appendChild(fila);
       });
 
       const yaVotoFid = Boolean(estado.miVotoFideico);
-      const fidDisabled = esAdmin ? false : (yaVotoFid || !estado.urnaAbierta);
-      const fidTexto = esAdmin ? 'Vista previa' : (yaVotoFid ? 'Votado' : 'Votar');
-      const fidClase = esAdmin ? 'btn-cristal' : (yaVotoFid ? 'btn-verde' : 'btn-azul');
-
       const filaFid = document.createElement('div');
       filaFid.className = `fila-eleccion ${yaVotoFid ? 'votada' : ''}`;
       filaFid.innerHTML = `
         <div class="eleccion-id">
           <div class="sigla-badge fideico-texto">FiDEiCO<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
-          <div>
-            <div class="eleccion-nombre">Unidad Financiera</div>
-            <div class="eleccion-sub">${esAdmin ? 'Revisar boleta de ratificación' : (yaVotoFid ? '✓ Validación registrada' : (estado.urnaAbierta ? 'Mayoría simple (50% + 1)' : 'Urna cerrada'))}</div>
-          </div>
+          <div><div class="eleccion-nombre">Unidad Financiera</div><div class="eleccion-sub">${esAdmin ? 'Revisar boleta de ratificación' : (yaVotoFid ? '✓ Validación registrada' : (estado.urnaAbierta ? 'Mayoría simple (50% + 1)' : 'Urna cerrada'))}</div></div>
         </div>
-        <button type="button" class="${fidClase} btn-votar-mini" ${fidDisabled ? 'disabled' : ''} onclick="abrirBoletaFideico()">
-          ${fidTexto}
-        </button>
+        <button type="button" class="${esAdmin ? 'btn-cristal' : (yaVotoFid ? 'btn-verde' : 'btn-azul')} btn-votar-mini" ${(esAdmin ? false : (yaVotoFid || !estado.urnaAbierta)) ? 'disabled' : ''} onclick="abrirBoletaFideico()">${esAdmin ? 'Vista previa' : (yaVotoFid ? 'Votado' : 'Votar')}</button>
       `;
       cont.appendChild(filaFid);
     }
@@ -1740,7 +975,6 @@
     function abrirBoleta(idEleccion) {
       eleccionActiva = ELECCIONES_META.find(e => e.id === idEleccion);
       if (!eleccionActiva) return;
-
       const esAdmin = usuarioActivo.rol === "ADMIN";
       document.getElementById('barraProgresoVotante').classList.add('oculto');
       document.getElementById('btnComprobanteVotante').classList.add('oculto');
@@ -1754,23 +988,13 @@
       const cands = estado.candidatos.filter(c => c.eleccionId === idEleccion);
       const grid = document.getElementById('gridCandidatos');
       grid.innerHTML = "";
-
-      if (cands.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; font-size:12.5px; text-align:center; color:#444;">Aún no hay candidatos registrados en esta elección.</p>`;
-        return;
-      }
-
+      if (cands.length === 0) { grid.innerHTML = `<p style="grid-column:1/-1; font-size:12.5px; text-align:center; color:#444;">Aún no hay candidatos registrados en esta elección.</p>`; return; }
       cands.forEach(c => {
         const iniciales = c.nombre.split(' ').slice(0, 2).map(p => p[0]).join('');
         const card = document.createElement('div');
         card.className = `card-candidato ${esAdmin ? 'solo-preview' : ''}`;
         if (!esAdmin) card.onclick = () => abrirModalVoto(c.nombre, c.foto || '');
-        card.innerHTML = `
-          <div class="foto-box">
-            ${c.foto ? `<img src="${c.foto}" alt="${c.nombre}" loading="lazy">` : `<span class="foto-iniciales">${iniciales}</span>`}
-          </div>
-          <div class="candidato-nombre">${c.nombre}</div>
-        `;
+        card.innerHTML = `<div class="foto-box">${c.foto ? `<img src="${c.foto}" alt="${c.nombre}" loading="lazy">` : `<span class="foto-iniciales">${iniciales}</span>`}</div><div class="candidato-nombre">${c.nombre}</div>`;
         grid.appendChild(card);
       });
     }
@@ -1778,7 +1002,6 @@
     function abrirBoletaFideico() {
       eleccionActiva = { id: "FiDEiCO", nombre: "Validación FiDEiCO", esFideico: true };
       const esAdmin = usuarioActivo.rol === "ADMIN";
-
       document.getElementById('barraProgresoVotante').classList.add('oculto');
       document.getElementById('btnComprobanteVotante').classList.add('oculto');
       document.getElementById('contenedorListaElecciones').classList.add('oculto');
@@ -1787,42 +1010,22 @@
       document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
       document.getElementById('btnAbstenerse').classList.toggle('oculto', esAdmin);
 
-      const fotoFid = obtenerFotoFideico();
       const ctxEl = document.getElementById('contextoBoleta');
-      ctxEl.innerHTML = `
-        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-          ${renderFotoGlassHtml(fotoFid, 'IAN PABLO REYES RAMÍREZ', 'asp')}
-          <div><strong>Consulta de Ratificación:</strong> ¿Aprueba usted la continuidad de <strong>IAN PABLO REYES RAMÍREZ</strong> al frente de la Dirección de <strong>FiDEiCO</strong>?</div>
-          <em style="font-size:11px; color:#475569;">Se requiere mayoría simple (50% + 1 de los votos emitidos).</em>
-        </div>
-      `;
+      ctxEl.innerHTML = `<div style="display:flex; flex-direction:column; align-items:center; gap:8px;">${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ', 'asp')}<div><strong>Consulta de Ratificación:</strong> ¿Aprueba usted la continuidad de <strong>IAN PABLO REYES RAMÍREZ</strong> al frente de la Dirección de <strong>FiDEiCO</strong>?</div><em style="font-size:11px; color:#475569;">Se requiere mayoría simple (50% + 1 de los votos emitidos).</em></div>`;
       ctxEl.classList.remove('oculto');
 
       const grid = document.getElementById('gridCandidatos');
       grid.innerHTML = "";
-
       const cardSi = document.createElement('div');
       cardSi.className = `card-candidato card-fideico-si ${esAdmin ? 'solo-preview' : ''}`;
       if (!esAdmin) cardSi.onclick = () => abrirModalFideico('MANTENER A IAN PABLO REYES RAMÍREZ');
-      cardSi.innerHTML = `
-        <div class="fideico-icono-box">
-          <span class="fideico-grande">✓</span>
-          <span class="fideico-sub">RATIFICAR CONTINUIDAD</span>
-        </div>
-        <div class="fideico-titulo-card">MANTENER DIRECCIÓN ACTUAL</div>
-      `;
+      cardSi.innerHTML = `<div class="fideico-icono-box"><span class="fideico-grande">✓</span><span class="fideico-sub">RATIFICAR CONTINUIDAD</span></div><div class="fideico-titulo-card">MANTENER DIRECCIÓN ACTUAL</div>`;
       grid.appendChild(cardSi);
 
       const cardNo = document.createElement('div');
       cardNo.className = `card-candidato card-fideico-no ${esAdmin ? 'solo-preview' : ''}`;
       if (!esAdmin) cardNo.onclick = () => abrirModalFideico('SOLICITAR CAMBIO DE DIRECCIÓN');
-      cardNo.innerHTML = `
-        <div class="fideico-icono-box">
-          <span class="fideico-grande">✕</span>
-          <span class="fideico-sub">CAMBIO DE DIRECCIÓN</span>
-        </div>
-        <div class="fideico-titulo-card">SOLICITAR CAMBIO DE TITULAR</div>
-      `;
+      cardNo.innerHTML = `<div class="fideico-icono-box"><span class="fideico-grande">✕</span><span class="fideico-sub">CAMBIO DE DIRECCIÓN</span></div><div class="fideico-titulo-card">SOLICITAR CAMBIO DE TITULAR</div>`;
       grid.appendChild(cardNo);
     }
 
@@ -1830,757 +1033,290 @@
       eleccionActiva = null;
       document.getElementById('contenedorBoleta').classList.add('oculto');
       document.getElementById('contenedorListaElecciones').classList.remove('oculto');
-      if (usuarioActivo && usuarioActivo.rol !== "ADMIN") {
-        renderListaElecciones();
-      }
+      if (usuarioActivo && usuarioActivo.rol !== "ADMIN") renderListaElecciones();
     }
 
     function abrirModalVoto(candNombre, fotoUrl = '') {
-      if (eleccionActiva && eleccionActiva.esFideico) {
-        abrirModalFideico(candNombre);
-        return;
-      }
+      if (eleccionActiva && eleccionActiva.esFideico) { abrirModalFideico(candNombre); return; }
       votoPendiente = { tipo: "eleccion", eleccionId: eleccionActiva.id, candNombre };
-
-      const wrap = document.getElementById('modalFotoWrap');
-      const img = document.getElementById('modalFotoImg');
-      if (fotoUrl) { img.src = fotoUrl; wrap.classList.remove('oculto'); }
-      else { img.src = ""; wrap.classList.add('oculto'); }
-
-      document.getElementById('textoModalConfirmar').innerHTML =
-        `¿Confirmas tu voto en <strong>${eleccionActiva.nombre}</strong> por:<br><strong style="color:#0500ff; font-size:15px;">${candNombre}</strong>?`;
+      const wrap = document.getElementById('modalFotoWrap'), img = document.getElementById('modalFotoImg');
+      if (fotoUrl) { img.src = fotoUrl; wrap.classList.remove('oculto'); } else { img.src = ""; wrap.classList.add('oculto'); }
+      document.getElementById('textoModalConfirmar').innerHTML = `¿Confirmas tu voto en <strong>${eleccionActiva.nombre}</strong> por:<br><strong style="color:#0500ff; font-size:15px;">${candNombre}</strong>?`;
       document.getElementById('modalConfirmar').classList.remove('oculto');
     }
 
     function abrirModalFideico(decision) {
       votoPendiente = { tipo: "fideico", decision };
-      const fotoFid = obtenerFotoFideico();
-      const wrap = document.getElementById('modalFotoWrap');
-      const img = document.getElementById('modalFotoImg');
-      if (fotoFid) { img.src = fotoFid; wrap.classList.remove('oculto'); }
-      else { img.src = ""; wrap.classList.add('oculto'); }
-
-      document.getElementById('textoModalConfirmar').innerHTML =
-        `¿Confirma su determinación en la <strong>Consulta de Ratificación FiDEiCO</strong>?<br><strong style="color:#0500ff; font-size:14.5px;">${decision}</strong>`;
+      const fotoFid = obtenerFotoFideico(), wrap = document.getElementById('modalFotoWrap'), img = document.getElementById('modalFotoImg');
+      if (fotoFid) { img.src = fotoFid; wrap.classList.remove('oculto'); } else { img.src = ""; wrap.classList.add('oculto'); }
+      document.getElementById('textoModalConfirmar').innerHTML = `¿Confirma su determinación en la <strong>Consulta de Ratificación FiDEiCO</strong>?<br><strong style="color:#0500ff; font-size:14.5px;">${decision}</strong>`;
       document.getElementById('modalConfirmar').classList.remove('oculto');
     }
 
-    function cerrarModal() {
-      votoPendiente = null;
-      document.getElementById('modalConfirmar').classList.add('oculto');
-    }
+    function cerrarModal() { votoPendiente = null; document.getElementById('modalConfirmar').classList.add('oculto'); }
 
     async function confirmarVotoDefinitivo() {
       if (!votoPendiente || !usuarioActivo) return;
-      const pendiente = votoPendiente;
-      cerrarModal();
-
+      const pendiente = votoPendiente; cerrarModal();
       if (pendiente.tipo === "fideico") {
         mostrarAnimacion("REGISTRANDO VALIDACIÓN", "Sellando consenso oficial de FiDEiCO...");
         try {
-          const data = await llamarAPI({
-            accion: "votarFideico",
-            matricula: usuarioActivo.matricula,
-            pin: pinActivo,
-            decision: pendiente.decision
-          });
+          const data = await llamarAPI({ accion: "votarFideico", matricula: usuarioActivo.matricula, pin: pinActivo, decision: pendiente.decision });
           if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
           await mostrarExitoVuelo("¡VALIDACIÓN REGISTRADA!", `Folio: ${data.folio || 'SELLADO'}`);
-          aplicarEstado(data);
-          if (contarBoletasCompletadas() < 5) irASiguienteBoleta();
-          else volverALista();
-        } catch (e) {
-          ocultarAnimacion();
-          toast("Error al registrar validación", "err");
-        }
+          aplicarEstado(data); avanzarTrasVoto();
+        } catch (e) { ocultarAnimacion(); toast("Error al registrar validación", "err"); }
         return;
       }
-
       mostrarAnimacion("DEPOSITANDO VOTO", `Insertando tu boleta de ${pendiente.eleccionId} en la urna...`);
       try {
-        const data = await llamarAPI({
-          accion: "votar",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          eleccionId: pendiente.eleccionId,
-          candidatoNombre: pendiente.candNombre
-        });
+        const data = await llamarAPI({ accion: "votar", matricula: usuarioActivo.matricula, pin: pinActivo, eleccionId: pendiente.eleccionId, candidatoNombre: pendiente.candNombre });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         await mostrarExitoVuelo("¡VOTO REGISTRADO!", `Folio: ${data.folio || 'SELLADO'}`);
-        aplicarEstado(data);
-        if (contarBoletasCompletadas() < 5) irASiguienteBoleta();
-        else volverALista();
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al registrar el voto", "err");
-      }
+        aplicarEstado(data); avanzarTrasVoto();
+      } catch (e) { ocultarAnimacion(); toast("Error al registrar el voto", "err"); }
     }
 
-    // COMPROBANTE DE PARTICIPACIÓN CON SELLO DORADO DE VERIFICACIÓN
+    function avanzarTrasVoto() {
+      if (contarBoletasCompletadas() < 5) irASiguienteBoleta();
+      else if (!estado.miSondeo) { toast("Paso 1 completado. Ahora continúa con Subdirecciones.", "ok"); cambiarVista('subdir'); }
+      else volverALista();
+    }
+
     async function descargarComprobanteParticipacion() {
-      if (document.fonts && document.fonts.load) {
-        await Promise.all([
-          document.fonts.load('700 48px "Blinker"'),
-          document.fonts.load('700 24px "Inter"')
-        ]);
-      }
+      if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('700 48px "Blinker"'), document.fonts.load('700 24px "Inter"')]);
       await document.fonts.ready;
-
-      const plantilla = await cargarImagenSeguro([
-        'comprobante-de-participacio.png',
-        'comprobante-de-participacio.jpg',
-        'comprobante-de-participacio.PNG',
-        'comprobante-de-participacio.JPG'
-      ]);
-
+      const plantilla = await cargarImagenSeguro(['comprobante-de-participacio.png', 'comprobante-de-participacio.jpg', 'comprobante-de-participacio.PNG', 'comprobante-de-participacio.JPG']);
       const canvas = document.createElement('canvas');
-      canvas.width = plantilla ? plantilla.naturalWidth : 1080;
-      canvas.height = plantilla ? plantilla.naturalHeight : 1400;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
+      canvas.width = plantilla ? plantilla.naturalWidth : 1080; canvas.height = plantilla ? plantilla.naturalHeight : 1400;
+      const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h); else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
 
-      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h);
-      else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#111111'; ctx.font = `500 ${Math.round(h * 0.0125)}px "Inter", sans-serif`;
+      ctx.fillText(`Generado el ${new Date().toLocaleString('es-MX')} | Este comprobante no revela el sentido del voto.`, w * 0.50, h * 0.164);
 
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const fechaStr = new Date().toLocaleString('es-MX');
-      ctx.fillStyle = '#111111';
-      ctx.font = `500 ${Math.round(h * 0.0125)}px "Inter", sans-serif`;
-      ctx.fillText(`Generado el ${fechaStr} | Este comprobante no revela el sentido del voto.`, w * 0.50, h * 0.164);
-
-      const maxAnchoNombre = w * 0.54;
-      const palabras = String(usuarioActivo.nombre).trim().toUpperCase().split(/\s+/);
-      let lineas = [palabras.join(' ')];
-      if (palabras.length >= 3) {
-        const mitad = Math.ceil(palabras.length / 2);
-        lineas = [palabras.slice(0, mitad).join(' '), palabras.slice(mitad).join(' ')];
-      }
-
+      const maxAnchoNombre = w * 0.54, palabras = String(usuarioActivo.nombre).trim().toUpperCase().split(/\s+/);
+      let lineas = palabras.length >= 3 ? [palabras.slice(0, Math.ceil(palabras.length / 2)).join(' '), palabras.slice(Math.ceil(palabras.length / 2)).join(' ')] : [palabras.join(' ')];
       let fontSize = Math.round(h * (lineas.length === 1 ? 0.056 : 0.046));
-      const minFontSize = Math.round(h * 0.022);
-      while (fontSize > minFontSize) {
-        ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
-        if (lineas.every(l => ctx.measureText(l).width <= maxAnchoNombre)) break;
-        fontSize -= 2;
-      }
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
-      const centroYNombre = h * 0.415;
-      if (lineas.length === 1) {
-        ctx.fillText(lineas[0], w * 0.50, centroYNombre);
-      } else {
-        const salto = fontSize * 0.96;
-        ctx.fillText(lineas[0], w * 0.50, centroYNombre - salto * 0.5);
-        ctx.fillText(lineas[1], w * 0.50, centroYNombre + salto * 0.5);
-      }
+      while (fontSize > Math.round(h * 0.022)) { ctx.font = `700 ${fontSize}px "Blinker", sans-serif`; if (lineas.every(l => ctx.measureText(l).width <= maxAnchoNombre)) break; fontSize -= 2; }
+      ctx.fillStyle = '#ffffff'; ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
+      if (lineas.length === 1) ctx.fillText(lineas[0], w * 0.50, h * 0.415);
+      else { const salto = fontSize * 0.96; ctx.fillText(lineas[0], w * 0.50, h * 0.415 - salto * 0.5); ctx.fillText(lineas[1], w * 0.50, h * 0.415 + salto * 0.5); }
 
       const completadas = contarBoletasCompletadas();
-      ctx.fillStyle = '#111111';
-      ctx.font = `italic 500 ${Math.round(h * 0.0155)}px "Inter", sans-serif`;
+      ctx.fillStyle = '#111111'; ctx.font = `italic 500 ${Math.round(h * 0.0155)}px "Inter", sans-serif`;
       ctx.fillText(`ID ${usuarioActivo.matricula} | ${completadas} de 5 Boletas Emitidas`, w * 0.50, h * 0.517);
 
       const folios = estado.misFolios || {};
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `700 ${Math.round(h * 0.0225)}px "Inter", sans-serif`;
-
-      ctx.fillText(folios.OP || 'SELLADO',      w * 0.350, h * 0.594);
-      ctx.fillText(folios.Di || 'SELLADO',      w * 0.736, h * 0.594);
-      ctx.fillText(folios.OV || 'SELLADO',      w * 0.350, h * 0.660);
-      ctx.fillText(folios.DA || 'SELLADO',      w * 0.736, h * 0.660);
+      ctx.fillStyle = '#ffffff'; ctx.font = `700 ${Math.round(h * 0.0225)}px "Inter", sans-serif`;
+      ctx.fillText(folios.OP || 'SELLADO', w * 0.350, h * 0.594);
+      ctx.fillText(folios.Di || 'SELLADO', w * 0.736, h * 0.594);
+      ctx.fillText(folios.OV || 'SELLADO', w * 0.350, h * 0.660);
+      ctx.fillText(folios.DA || 'SELLADO', w * 0.736, h * 0.660);
       ctx.fillText(folios.FiDEiCO || 'SELLADO', w * 0.600, h * 0.734);
 
       ctx.save();
-      const sw = w * 0.155, sh = h * 0.145;
-      ctx.translate(w * 0.855, h * 0.845);
-
+      const sw = w * 0.155, sh = h * 0.145; ctx.translate(w * 0.855, h * 0.845);
       const oroGrad = ctx.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2);
-      oroGrad.addColorStop(0, '#8a6200');
-      oroGrad.addColorStop(0.25, '#e8c45e');
-      oroGrad.addColorStop(0.5, '#fff4bd');
-      oroGrad.addColorStop(0.75, '#c89b2b');
-      oroGrad.addColorStop(1, '#785200');
-
+      oroGrad.addColorStop(0, '#8a6200'); oroGrad.addColorStop(0.25, '#e8c45e'); oroGrad.addColorStop(0.5, '#fff4bd'); oroGrad.addColorStop(0.75, '#c89b2b'); oroGrad.addColorStop(1, '#785200');
       const x0 = -sw / 2, y0 = -sh / 2, rC = sw * 0.1;
-      ctx.beginPath();
-      ctx.moveTo(x0 + rC, y0);
-      ctx.lineTo(x0 + sw - rC, y0);
-      ctx.quadraticCurveTo(x0 + sw, y0, x0 + sw, y0 + rC);
-      ctx.lineTo(x0 + sw, y0 + sh * 0.78);
-      ctx.lineTo(0, y0 + sh);
-      ctx.lineTo(x0, y0 + sh * 0.78);
-      ctx.lineTo(x0, y0 + rC);
-      ctx.quadraticCurveTo(x0, y0, x0 + rC, y0);
-      ctx.closePath();
-
-      ctx.shadowColor = 'rgba(138, 98, 0, 0.30)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 5;
-      ctx.fillStyle = oroGrad;
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.lineWidth = Math.max(2, w * 0.0028);
-      ctx.strokeStyle = '#fff8d6';
-      ctx.stroke();
-
-      ctx.fillStyle = '#4a3300';
-      ctx.font = `900 ${Math.round(sw * 0.10)}px "Inter", sans-serif`;
-      ctx.fillText('★★★★★', 0, -sh * 0.33);
-      ctx.fillText('VERIFICADO', 0, -sh * 0.19);
-
-      ctx.fillStyle = '#1f1500';
-      ctx.font = `700 ${Math.round(sw * 0.24)}px "Blinker", sans-serif`;
-      ctx.fillText(`${completadas} DE 5`, 0, sh * 0.01);
-
-      ctx.fillStyle = '#4a3300';
-      ctx.font = `700 ${Math.round(sw * 0.09)}px "Inter", sans-serif`;
-      ctx.fillText('BOLETAS SISEI', 0, sh * 0.15);
-      ctx.fillText('PERIODO 27-1', 0, sh * 0.24);
+      ctx.beginPath(); ctx.moveTo(x0 + rC, y0); ctx.lineTo(x0 + sw - rC, y0); ctx.quadraticCurveTo(x0 + sw, y0, x0 + sw, y0 + rC); ctx.lineTo(x0 + sw, y0 + sh * 0.78); ctx.lineTo(0, y0 + sh); ctx.lineTo(x0, y0 + sh * 0.78); ctx.lineTo(x0, y0 + rC); ctx.quadraticCurveTo(x0, y0, x0 + rC, y0); ctx.closePath();
+      ctx.shadowColor = 'rgba(138, 98, 0, 0.30)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.fillStyle = oroGrad; ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.lineWidth = Math.max(2, w * 0.0028); ctx.strokeStyle = '#fff8d6'; ctx.stroke();
+      ctx.fillStyle = '#4a3300'; ctx.font = `900 ${Math.round(sw * 0.10)}px "Inter", sans-serif`; ctx.fillText('★★★★★', 0, -sh * 0.33); ctx.fillText('VERIFICADO', 0, -sh * 0.19);
+      ctx.fillStyle = '#1f1500'; ctx.font = `700 ${Math.round(sw * 0.24)}px "Blinker", sans-serif`; ctx.fillText(`${completadas} DE 5`, 0, sh * 0.01);
+      ctx.fillStyle = '#4a3300'; ctx.font = `700 ${Math.round(sw * 0.09)}px "Inter", sans-serif`; ctx.fillText('BOLETAS SISEI', 0, sh * 0.15); ctx.fillText('PERIODO 27-1', 0, sh * 0.24);
       ctx.restore();
 
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = `Comprobante_SISEI_${usuarioActivo.matricula}.png`;
-      a.click();
+      const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `Comprobante_SISEI_${usuarioActivo.matricula}.png`; a.click();
       toast("Comprobante descargado", "ok");
     }
 
-    // SUBDIRECCIONES REDISEÑADAS
     function seleccionarAspiranteSubdir(idx, nombre) {
       const sel = document.getElementById(`subSel${idx}`);
       if (!sel || sel.disabled) return;
       sel.value = nombre;
-      document.querySelectorAll(`.asp-grupo-${idx}`).forEach(el => {
-        el.classList.toggle('seleccionado', el.dataset.nombre === nombre);
-      });
+      document.querySelectorAll(`.asp-grupo-${idx}`).forEach(el => el.classList.toggle('seleccionado', el.dataset.nombre === nombre));
     }
 
     function renderSondeoSubdirecciones() {
-      const cont = document.getElementById('formSubdirecciones');
-      cont.innerHTML = "";
-      const yaEnvio = Boolean(estado.miSondeo);
-      const esAdmin = usuarioActivo.rol === "ADMIN";
-      const deshabilitado = yaEnvio || !estado.urnaAbierta || esAdmin;
-
+      const cont = document.getElementById('formSubdirecciones'); cont.innerHTML = "";
+      const yaEnvio = Boolean(estado.miSondeo), esAdmin = usuarioActivo.rol === "ADMIN", deshabilitado = yaEnvio || !estado.urnaAbierta || esAdmin;
       SUBDIRECCIONES.forEach((sub, idx) => {
         const aspirantes = estado.candidatos.filter(c => c.eleccionId === sub.sigla);
-        const card = document.createElement('div');
-        card.className = 'card-subdir';
-
-        const nombresPadron = new Set(estado.padron.map(p => p.nombre));
-        aspirantes.forEach(a => nombresPadron.add(a.nombre));
-
-        const opciones = [
-          `<option value="NO PROPONER A NADIE">— No postular a nadie —</option>`,
-          ...Array.from(nombresPadron).sort().map(nom => `<option value="${nom}">${nom}</option>`)
-        ].join('');
-
-        let htmlAspirantes = "";
-        if (aspirantes.length > 0) {
-          htmlAspirantes = `
-            <div style="font-size:11px; font-weight:900; color:#0500ff; text-transform:uppercase; letter-spacing:0.04em;">
-              Aspirantes registrados:
-            </div>
-            <div class="aspirantes-grid">
-              ${aspirantes.map(a => `
-                <div class="card-aspirante asp-grupo-${idx}" data-nombre="${a.nombre}" onclick="seleccionarAspiranteSubdir(${idx}, '${a.nombre.replace(/'/g, "\\'")}')">
-                  ${renderFotoGlassHtml(a.foto, a.nombre, 'asp')}
-                  <strong>${a.nombre}</strong>
-                  <span class="pill-apoyo">Apoyar</span>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        }
-
-        card.innerHTML = `
-          <div class="subdir-header">
-            <span class="subdir-tag">${sub.sigla}</span>
-            <span class="subdir-titulo">${sub.nombre.replace(` (${sub.sigla})`, '')}</span>
-          </div>
-          ${htmlAspirantes}
-          <div class="subdir-divider">o proponer a otro integrante</div>
-          <select id="subSel${idx}" ${deshabilitado ? 'disabled' : ''} onchange="seleccionarAspiranteSubdir(${idx}, this.value)">
-            ${opciones}
-          </select>
-        `;
+        const card = document.createElement('div'); card.className = 'card-subdir';
+        const nombresPadron = new Set(estado.padron.map(p => p.nombre)); aspirantes.forEach(a => nombresPadron.add(a.nombre));
+        const opciones = [`<option value="NO PROPONER A NADIE">— No postular a nadie —</option>`, ...Array.from(nombresPadron).sort().map(nom => `<option value="${nom}">${nom}</option>`)].join('');
+        let htmlAspirantes = aspirantes.length ? `<div style="font-size:11px; font-weight:900; color:#0500ff; text-transform:uppercase;">Aspirantes registrados:</div><div class="aspirantes-grid">${aspirantes.map(a => `<div class="card-aspirante asp-grupo-${idx}" data-nombre="${a.nombre}" onclick="seleccionarAspiranteSubdir(${idx}, '${a.nombre.replace(/'/g, "\\'")}')">${renderFotoGlassHtml(a.foto, a.nombre, 'asp')}<strong>${a.nombre}</strong><span class="pill-apoyo">Apoyar</span></div>`).join('')}</div>` : "";
+        card.innerHTML = `<div class="subdir-header"><span class="subdir-tag">${sub.sigla}</span><span class="subdir-titulo">${sub.nombre.replace(` (${sub.sigla})`, '')}</span></div>${htmlAspirantes}<div class="subdir-divider">o proponer a otro integrante</div><select id="subSel${idx}" ${deshabilitado ? 'disabled' : ''} onchange="seleccionarAspiranteSubdir(${idx}, this.value)">${opciones}</select>`;
         cont.appendChild(card);
-
-        if (yaEnvio) {
-          const val = estado.miSondeo[sub.nombre] || "NO PROPONER A NADIE";
-          document.getElementById(`subSel${idx}`).value = val;
-          document.querySelectorAll(`.asp-grupo-${idx}`).forEach(el => {
-            el.classList.toggle('seleccionado', el.dataset.nombre === val);
-          });
-        }
+        if (yaEnvio) { const val = estado.miSondeo[sub.nombre] || "NO PROPONER A NADIE"; document.getElementById(`subSel${idx}`).value = val; document.querySelectorAll(`.asp-grupo-${idx}`).forEach(el => el.classList.toggle('seleccionado', el.dataset.nombre === val)); }
       });
-
       const btn = document.getElementById('btnGuardarSubdir');
       btn.disabled = deshabilitado;
-      btn.textContent = esAdmin ? "Vista previa (Comisión Electoral)" : (yaEnvio ? "✓ Propuestas enviadas" : "Enviar propuestas de subdirección");
+      btn.textContent = esAdmin ? "Vista previa (Comisión Electoral)" : (yaEnvio ? "✓ Propuestas enviadas" : "Enviar propuestas y continuar al Paso 3");
       btn.className = esAdmin ? "btn-cristal" : (yaEnvio ? "btn-verde" : "btn-azul");
     }
 
     async function guardarSondeoSubdirecciones() {
-      const respuestas = {};
-      SUBDIRECCIONES.forEach((sub, idx) => {
-        respuestas[sub.nombre] = document.getElementById(`subSel${idx}`).value;
-      });
-
+      const respuestas = {}; SUBDIRECCIONES.forEach((sub, idx) => { respuestas[sub.nombre] = document.getElementById(`subSel${idx}`).value; });
       mostrarAnimacion("GUARDANDO SONDEO", "Enviando tus propuestas de subdirección...");
       try {
-        const data = await llamarAPI({
-          accion: "sondeoSubdir",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          respuestas: respuestas
-        });
+        const data = await llamarAPI({ accion: "sondeoSubdir", matricula: usuarioActivo.matricula, pin: pinActivo, respuestas });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
-        await mostrarExitoVuelo("¡PROPUESTAS ENVIADAS!", "Gracias por participar en el sondeo");
-        aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al enviar sondeo", "err");
-      }
+        await mostrarExitoVuelo("¡PASO 2 COMPLETADO!", "Ahora pasa al Paso 3: Visión 27-1");
+        aplicarEstado(data); cambiarVista('opinion');
+      } catch (e) { ocultarAnimacion(); toast("Error al enviar sondeo", "err"); }
     }
 
-    // OPINIONES 27-1 + MURO PÚBLICO PARA TODOS LOS VOTANTES
     function renderOpinionUI() {
-      const btn = document.getElementById('btnEnviarOpinion');
-      const t1 = document.getElementById('opExpectativas');
-      const t2 = document.getElementById('opPropuestas');
-      const chk = document.getElementById('opAnonimo');
-      const esAdmin = usuarioActivo.rol === "ADMIN";
-      const ya = estado.miOpinionEnviada;
-
-      t1.disabled = ya || esAdmin;
-      t2.disabled = ya || esAdmin;
-      chk.disabled = ya || esAdmin;
-      btn.disabled = ya || esAdmin;
-
-      if (esAdmin) {
-        btn.textContent = "Vista previa (Comisión Electoral no envía opiniones)";
-        btn.className = "btn-cristal";
-      } else {
-        btn.textContent = ya ? "✓ Opinión enviada para el Periodo 27-1" : "Enviar opinión al Consejo Directivo";
-        btn.className = ya ? "btn-verde" : "btn-azul";
-      }
+      const btn = document.getElementById('btnEnviarOpinion'), t1 = document.getElementById('opExpectativas'), t2 = document.getElementById('opPropuestas'), chk = document.getElementById('opAnonimo');
+      const esAdmin = usuarioActivo.rol === "ADMIN", ya = estado.miOpinionEnviada;
+      t1.disabled = ya || esAdmin; t2.disabled = ya || esAdmin; chk.disabled = ya || esAdmin; btn.disabled = ya || esAdmin;
+      btn.textContent = esAdmin ? "Vista previa (Comisión Electoral no envía opiniones)" : (ya ? "✓ Opinión enviada · Acceso completo desbloqueado" : "Finalizar y desbloquear resultados");
+      btn.className = esAdmin ? "btn-cristal" : (ya ? "btn-verde" : "btn-azul");
 
       const muro = document.getElementById('muroOpinionesPublico');
-      if (muro) {
-        muro.innerHTML = estado.opinionesAdmin.length === 0
-          ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Aún no hay opiniones registradas.</p>`
-          : estado.opinionesAdmin.map(o => `
-            <div class="card-nominal">
-              <div class="nominal-header">${o.autor}</div>
-              ${o.expectativas ? `<div><b>Expectativas:</b> ${o.expectativas}</div>` : ''}
-              ${o.propuestas ? `<div><b>Propuestas:</b> ${o.propuestas}</div>` : ''}
-            </div>
-          `).join('');
-      }
+      if (muro) muro.innerHTML = estado.opinionesAdmin.length === 0 ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Aún no hay opiniones registradas.</p>` : estado.opinionesAdmin.map(o => `<div class="card-nominal"><div class="nominal-header">${o.autor}</div>${o.expectativas ? `<div><b>Expectativas:</b> ${o.expectativas}</div>` : ''}${o.propuestas ? `<div><b>Propuestas:</b> ${o.propuestas}</div>` : ''}</div>`).join('');
     }
 
     async function enviarOpinion27() {
-      const expectativas = document.getElementById('opExpectativas').value.trim();
-      const propuestas = document.getElementById('opPropuestas').value.trim();
-      const anonimo = document.getElementById('opAnonimo').checked;
-
-      if (!expectativas && !propuestas) {
-        toast("Escribe al menos una expectativa o propuesta", "err");
-        return;
-      }
-
+      const expectativas = document.getElementById('opExpectativas').value.trim(), propuestas = document.getElementById('opPropuestas').value.trim(), anonimo = document.getElementById('opAnonimo').checked;
+      if (!expectativas && !propuestas) { toast("Escribe al menos una expectativa o propuesta", "err"); return; }
       mostrarAnimacion("ENVIANDO OPINIÓN", "Guardando tu aporte para el Periodo 27-1...");
       try {
-        const data = await llamarAPI({
-          accion: "enviarOpinion",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          expectativas, propuestas, anonimo
-        });
+        const data = await llamarAPI({ accion: "enviarOpinion", matricula: usuarioActivo.matricula, pin: pinActivo, expectativas, propuestas, anonimo });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
-        await mostrarExitoVuelo("¡OPINIÓN REGISTRADA!", "Gracias por contribuir a CEFIX 27-1");
-        aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al enviar opinión", "err");
-      }
+        await mostrarExitoVuelo("¡PROCESO COMPLETADO!", "Ya puedes consultar la pestaña Público");
+        aplicarEstado(data); cambiarVista('publico');
+      } catch (e) { ocultarAnimacion(); toast("Error al enviar opinión", "err"); }
     }
 
-    // TRANSPARENCIA PÚBLICA
-    function toggleSoloPendientes() {
-      soloPendientes = !soloPendientes;
-      document.getElementById('btnFiltroPendientes').classList.toggle('activo', soloPendientes);
-      renderPadronVivo();
-    }
+    function toggleSoloPendientes() { soloPendientes = !soloPendientes; document.getElementById('btnFiltroPendientes').classList.toggle('activo', soloPendientes); renderPadronVivo(); }
 
     function renderPadronVivo() {
       const lista = document.getElementById('listaPadronVivo');
-      const filtrados = soloPendientes
-        ? estado.padron.filter(p => !(estado.conteoPorVotante[p.id] > 0))
-        : estado.padron;
-
-      lista.innerHTML = filtrados.length === 0
-        ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Todos los integrantes ya participaron.</p>`
-        : filtrados.map(p => {
-            const n = estado.conteoPorVotante[p.id] || 0;
-            return `
-              <div class="fila-padron">
-                <span><strong>${p.id}</strong> · ${p.nombre}</span>
-                <span class="badge-voto ${n > 0 ? 'si' : 'no'}">${n > 0 ? `✓ ${n}/4` : 'Pendiente'}</span>
-              </div>
-            `;
-          }).join('');
+      const filtrados = soloPendientes ? estado.padron.filter(p => !(estado.conteoPorVotante[p.id] > 0)) : estado.padron;
+      lista.innerHTML = filtrados.length === 0 ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Todos los integrantes ya participaron.</p>` : filtrados.map(p => { const n = estado.conteoPorVotante[p.id] || 0; return `<div class="fila-padron"><span><strong>${p.id}</strong> · ${p.nombre}</span><span class="badge-voto ${n > 0 ? 'si' : 'no'}">${n > 0 ? `✓ ${n}/4` : 'Pendiente'}</span></div>`; }).join('');
     }
 
-    function setFiltroNominal(f, btn) {
-      filtroNominalActivo = f;
-      document.querySelectorAll('#filtrosNominal .filtro-pill').forEach(b => b.classList.remove('activo'));
-      if (btn) btn.classList.add('activo');
-      renderRegistroNominal();
-    }
+    function setFiltroNominal(f, btn) { filtroNominalActivo = f; document.querySelectorAll('#filtrosNominal .filtro-pill').forEach(b => b.classList.remove('activo')); if (btn) btn.classList.add('activo'); renderRegistroNominal(); }
 
     function renderRegistroNominal() {
-      const contNominal = document.getElementById('contenidoNominal');
-      const nominales = estado.votosNominales || {};
-      const fidNom = estado.fideicoNominal || {};
-      const subNom = estado.sondeoNominal || {};
+      const contNominal = document.getElementById('contenidoNominal'), nominales = estado.votosNominales || {}, fidNom = estado.fideicoNominal || {}, subNom = estado.sondeoNominal || {};
       const q = (document.getElementById('buscadorNominal')?.value || "").trim().toUpperCase();
-
       const todosIds = Array.from(new Set([...Object.keys(nominales), ...Object.keys(fidNom), ...Object.keys(subNom)]));
-      const filtrados = todosIds.filter(mat => {
-        const p = estado.padron.find(x => x.id === mat);
-        const nom = p ? p.nombre : mat;
-        return !q || mat.includes(q) || nom.includes(q);
-      });
-
-      contNominal.innerHTML = filtrados.length === 0
-        ? `<p style="margin:0; font-size:12px; color:#666;">Sin coincidencias.</p>`
-        : filtrados.map(mat => {
-            const p = estado.padron.find(x => x.id === mat);
-            const nombreVotante = p ? p.nombre : mat;
-            const v = nominales[mat] || {};
-            const s = subNom[mat] || {};
-            let lineas = "";
-
-            if (filtroNominalActivo === "TODOS" || ['OP','OV','Di','DA'].includes(filtroNominalActivo)) {
-              const keys = filtroNominalActivo === "TODOS" ? ['OP','OV','Di','DA'] : [filtroNominalActivo];
-              lineas += keys.map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${v[k] || '—'}</span></div>`).join('');
-            }
-            if (filtroNominalActivo === "TODOS" || filtroNominalActivo === "FiDEiCO") {
-              lineas += `<div class="nominal-linea"><b>FiDEiCO:</b> <span>${fidNom[mat] || '—'}</span></div>`;
-            }
-            if (filtroNominalActivo === "TODOS" || filtroNominalActivo === "SUBDIR") {
-              lineas += ['SDVS','SRPM','SAS','SER','SSOC'].map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${s[k] || '—'}</span></div>`).join('');
-            }
-
-            return `<div class="card-nominal"><div class="nominal-header">${mat} · ${nombreVotante}</div>${lineas}</div>`;
-          }).join('');
+      const filtrados = todosIds.filter(mat => { const p = estado.padron.find(x => x.id === mat); return !q || mat.includes(q) || (p ? p.nombre : mat).includes(q); });
+      contNominal.innerHTML = filtrados.length === 0 ? `<p style="margin:0; font-size:12px; color:#666;">Sin coincidencias.</p>` : filtrados.map(mat => {
+        const p = estado.padron.find(x => x.id === mat), v = nominales[mat] || {}, s = subNom[mat] || {};
+        let lineas = "";
+        if (filtroNominalActivo === "TODOS" || ['OP','OV','Di','DA'].includes(filtroNominalActivo)) {
+          const keys = filtroNominalActivo === "TODOS" ? ['OP','OV','Di','DA'] : [filtroNominalActivo];
+          lineas += keys.map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${v[k] || '—'}</span></div>`).join('');
+        }
+        if (filtroNominalActivo === "TODOS" || filtroNominalActivo === "FiDEiCO") lineas += `<div class="nominal-linea"><b>FiDEiCO:</b> <span>${fidNom[mat] || '—'}</span></div>`;
+        if (filtroNominalActivo === "TODOS" || filtroNominalActivo === "SUBDIR") lineas += ['SDVS','SRPM','SAS','SER','SSOC'].map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${s[k] || '—'}</span></div>`).join('');
+        return `<div class="card-nominal"><div class="nominal-header">${mat} · ${p ? p.nombre : mat}</div>${lineas}</div>`;
+      }).join('');
     }
 
     function renderTransparencia() {
       renderPadronVivo();
-
-      const boveda = document.getElementById('bovedaSellada');
-      const abiertos = document.getElementById('bloqueResultadosAbiertos');
-
-      if (estado.urnaAbierta || !estado.votosNominales) {
-        boveda.classList.remove('oculto');
-        abiertos.classList.add('oculto');
-        return;
-      }
-
-      boveda.classList.add('oculto');
-      abiertos.classList.remove('oculto');
+      const boveda = document.getElementById('bovedaSellada'), abiertos = document.getElementById('bloqueResultadosAbiertos');
+      if (estado.urnaAbierta || !estado.votosNominales) { boveda.classList.remove('oculto'); abiertos.classList.add('oculto'); return; }
+      boveda.classList.add('oculto'); abiertos.classList.remove('oculto');
 
       const nominales = estado.votosNominales;
-      const contConteo = document.getElementById('contenidoConteo');
-
-      contConteo.innerHTML = ELECCIONES_META.map(el => {
-        const conteo = {};
-        let totalEl = 0;
-        Object.values(nominales).forEach(v => {
-          if (v[el.id]) {
-            conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
-            totalEl++;
-          }
-        });
-
+      document.getElementById('contenidoConteo').innerHTML = ELECCIONES_META.map(el => {
+        const conteo = {}; let totalEl = 0;
+        Object.values(nominales).forEach(v => { if (v[el.id]) { conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1; totalEl++; } });
         const mayoriaNecesaria = Math.floor(totalEl / 2) + 1;
-        const validos = Object.entries(conteo)
-          .filter(([nom]) => !nom.startsWith('ABSTENCIÓN'))
-          .sort((a, b) => b[1] - a[1]);
-
+        const validos = Object.entries(conteo).filter(([nom]) => !nom.startsWith('ABSTENCIÓN')).sort((a, b) => b[1] - a[1]);
         const esEmpate = validos.length > 1 && validos[0][1] === validos[1][1];
-        const liderNom = validos.length ? validos[0][0] : "";
-        const liderVotos = validos.length ? validos[0][1] : 0;
-        const alcanzoMayoria = liderVotos >= mayoriaNecesaria;
+        const liderNom = validos.length ? validos[0][0] : "", liderVotos = validos.length ? validos[0][1] : 0, alcanzoMayoria = liderVotos >= mayoriaNecesaria;
 
         let heroHtml = "";
         if (totalEl > 0 && validos.length > 0) {
           const pctLider = Math.round((liderVotos / totalEl) * 100);
           const candObj = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === liderNom);
-
           if (esEmpate) {
-            const c1 = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === validos[0][0]);
-            const c2 = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === validos[1][0]);
-            heroHtml = `
-              <div class="res-hero-ganador empate">
-                <div style="display:flex; gap:6px;">
-                  ${renderFotoGlassHtml(c1?.foto, validos[0][0], 'mini')}
-                  ${renderFotoGlassHtml(c2?.foto, validos[1][0], 'mini')}
-                </div>
-                <div style="min-width:0;">
-                  <span class="cartel-estado empate">EMPATE — SEGUNDA VUELTA</span>
-                  <div style="font-size:12.5px; font-weight:800; color:#1f1500;">${validos[0][0]} y ${validos[1][0]}</div>
-                  <div style="font-size:11px; font-weight:600; color:#713f12;">${liderVotos} de ${totalEl} votos (${pctLider}%)</div>
-                </div>
-              </div>
-            `;
+            const c1 = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === validos[0][0]), c2 = estado.candidatos.find(x => x.eleccionId === el.id && x.nombre === validos[1][0]);
+            heroHtml = `<div class="res-hero-ganador empate"><div style="display:flex; gap:6px;">${renderFotoGlassHtml(c1?.foto, validos[0][0], 'mini')}${renderFotoGlassHtml(c2?.foto, validos[1][0], 'mini')}</div><div style="min-width:0;"><span class="cartel-estado empate">EMPATE — SEGUNDA VUELTA</span><div style="font-size:12.5px; font-weight:800; color:#1f1500;">${validos[0][0]} y ${validos[1][0]}</div><div style="font-size:11px; font-weight:600; color:#713f12;">${liderVotos} de ${totalEl} votos (${pctLider}%)</div></div></div>`;
           } else if (alcanzoMayoria) {
-            heroHtml = `
-              <div class="res-hero-ganador">
-                ${renderFotoGlassHtml(candObj?.foto, liderNom, 'mini')}
-                <div style="min-width:0;">
-                  <span class="cartel-estado electo">ELECTO</span>
-                  <div style="font-size:14px; font-weight:900; color:#0f172a; line-height:1.2;">${liderNom}</div>
-                  <div style="font-size:11.5px; font-weight:700; color:#15803d;">${liderVotos} de ${totalEl} votos emitidos (${pctLider}%)</div>
-                </div>
-              </div>
-            `;
+            heroHtml = `<div class="res-hero-ganador">${renderFotoGlassHtml(candObj?.foto, liderNom, 'mini')}<div style="min-width:0;"><span class="cartel-estado electo">ELECTO</span><div style="font-size:14px; font-weight:900; color:#0f172a; line-height:1.2;">${liderNom}</div><div style="font-size:11.5px; font-weight:700; color:#15803d;">${liderVotos} de ${totalEl} votos emitidos (${pctLider}%)</div></div></div>`;
           } else {
-            heroHtml = `
-              <div class="res-hero-ganador sin-mayoria">
-                ${renderFotoGlassHtml(candObj?.foto, liderNom, 'mini')}
-                <div style="min-width:0;">
-                  <span class="cartel-estado invalido">NO ELECTX · SIN MAYORÍA SIMPLE</span>
-                  <div style="font-size:13px; font-weight:800; color:#0f172a;">${liderNom}</div>
-                  <div style="font-size:11px; font-weight:700; color:#b91c1c;">Obtuvo ${liderVotos} de ${totalEl} votos (requiere ${mayoriaNecesaria})</div>
-                </div>
-              </div>
-            `;
+            heroHtml = `<div class="res-hero-ganador sin-mayoria">${renderFotoGlassHtml(candObj?.foto, liderNom, 'mini')}<div style="min-width:0;"><span class="cartel-estado invalido">NO ELECTX · SIN MAYORÍA SIMPLE</span><div style="font-size:13px; font-weight:800; color:#0f172a;">${liderNom}</div><div style="font-size:11px; font-weight:700; color:#b91c1c;">Obtuvo ${liderVotos} de ${totalEl} votos (requiere ${mayoriaNecesaria})</div></div></div>`;
           }
         }
 
-        // Barras con concordancia de colores: verde electo, amarillo empate, gris abstención, rojo no electo
-        const ordTodos = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
-        const filas = ordTodos.map(([nom, c]) => {
+        const filas = Object.entries(conteo).sort((a, b) => b[1] - a[1]).map(([nom, c]) => {
           const pct = totalEl ? Math.round((c / totalEl) * 100) : 0;
-          let claseBar = 'rojo';
-          if (nom.startsWith('ABSTENCIÓN')) claseBar = 'gris';
-          else if (esEmpate && c === liderVotos) claseBar = 'amarillo';
-          else if (!esEmpate && nom === liderNom && alcanzoMayoria) claseBar = 'ganador';
-
-          return `
-            <div class="res-bar-item">
-              <div class="res-bar-top">
-                <span>${nom}</span>
-                <span class="res-votos-pill">${c}/${totalEl} (${pct}%)</span>
-              </div>
-              <div class="res-bar-track"><div class="res-bar-fill ${claseBar}" style="width:${pct}%"></div></div>
-            </div>
-          `;
+          let claseBar = nom.startsWith('ABSTENCIÓN') ? 'gris' : (esEmpate && c === liderVotos ? 'amarillo' : (!esEmpate && nom === liderNom && alcanzoMayoria ? 'ganador' : 'rojo'));
+          return `<div class="res-bar-item"><div class="res-bar-top"><span>${nom}</span><span class="res-votos-pill">${c}/${totalEl} (${pct}%)</span></div><div class="res-bar-track"><div class="res-bar-fill ${claseBar}" style="width:${pct}%"></div></div></div>`;
         }).join('') || `<div style="font-size:12px; color:#666;">Sin votos registrados</div>`;
-
         return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${el.id} — ${el.nombre}</div>${heroHtml}${filas}</div>`;
       }).join('');
 
-      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
-      const totalFid = fid.MANTENER + fid.CAMBIO;
-      const pctM = totalFid ? Math.round((fid.MANTENER / totalFid) * 100) : 0;
-      const pctC = totalFid ? Math.round((fid.CAMBIO / totalFid) * 100) : 0;
-      let veredictoFid = "Sin votos registrados";
-      if (totalFid > 0) {
-        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Ratificada continuidad de dirección actual";
-        else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Cambio de dirección aprobado";
-        else veredictoFid = "Empate — Requiere segunda vuelta";
-      }
+      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 }, totalFid = fid.MANTENER + fid.CAMBIO;
+      const pctM = totalFid ? Math.round((fid.MANTENER / totalFid) * 100) : 0, pctC = totalFid ? Math.round((fid.CAMBIO / totalFid) * 100) : 0;
+      const veredictoFid = totalFid === 0 ? "Sin votos registrados" : (fid.MANTENER > fid.CAMBIO ? "Ratificada continuidad de dirección actual" : (fid.CAMBIO > fid.MANTENER ? "Cambio de dirección aprobado" : "Empate — Requiere segunda vuelta"));
       const colorVeredicto = fid.MANTENER > fid.CAMBIO ? '#15803d' : (fid.CAMBIO > fid.MANTENER ? '#dc2626' : '#a16207');
-
-      document.getElementById('contenidoFideicoRes').innerHTML = `
-        <div class="card-resultado-puesto">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
-            ${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ', 'mini')}
-            <div>
-              <div style="font-size:13px; font-weight:900; color:#0f172a;">IAN PABLO REYES RAMÍREZ</div>
-              <div style="font-size:11.5px; font-weight:800; color:${colorVeredicto};">${veredictoFid}</div>
-            </div>
-          </div>
-          <div class="res-bar-item">
-            <div class="res-bar-top"><span>Ratificar continuidad</span><span class="res-votos-pill">${fid.MANTENER} (${pctM}%)</span></div>
-            <div class="res-bar-track"><div class="res-bar-fill ganador" style="width:${pctM}%"></div></div>
-          </div>
-          <div class="res-bar-item">
-            <div class="res-bar-top"><span>Cambio de dirección</span><span class="res-votos-pill">${fid.CAMBIO} (${pctC}%)</span></div>
-            <div class="res-bar-track"><div class="res-bar-fill rojo" style="width:${pctC}%"></div></div>
-          </div>
-        </div>
-      `;
-
+      document.getElementById('contenidoFideicoRes').innerHTML = `<div class="card-resultado-puesto"><div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ', 'mini')}<div><div style="font-size:13px; font-weight:900; color:#0f172a;">IAN PABLO REYES RAMÍREZ</div><div style="font-size:11.5px; font-weight:800; color:${colorVeredicto};">${veredictoFid}</div></div></div><div class="res-bar-item"><div class="res-bar-top"><span>Ratificar continuidad</span><span class="res-votos-pill">${fid.MANTENER} (${pctM}%)</span></div><div class="res-bar-track"><div class="res-bar-fill ganador" style="width:${pctM}%"></div></div></div><div class="res-bar-item"><div class="res-bar-top"><span>Cambio de dirección</span><span class="res-votos-pill">${fid.CAMBIO} (${pctC}%)</span></div><div class="res-bar-track"><div class="res-bar-fill rojo" style="width:${pctC}%"></div></div></div></div>`;
       renderRegistroNominal();
     }
 
-    // MODO PROYECCIÓN / ASAMBLEA (DISPONIBLE PARA TODOS + SECCIÓN DE SUBDIRECCIONES)
     function abrirModoProyeccion() {
-      if (estado.urnaAbierta || !estado.votosNominales) {
-        toast("Cierra primero la votación para proyectar resultados", "err");
-        return;
-      }
-      const grid = document.getElementById('proyeccionGrid');
-      const gridSub = document.getElementById('proyeccionSubdirGrid');
-      const nominales = estado.votosNominales;
+      if (estado.urnaAbierta || !estado.votosNominales) { toast("Cierra primero la votación para proyectar resultados", "err"); return; }
+      const grid = document.getElementById('proyeccionGrid'), gridSub = document.getElementById('proyeccionSubdirGrid'), nominales = estado.votosNominales;
 
       let cards = ELECCIONES_META.map(el => {
-        const conteo = {};
-        let tot = 0;
-        Object.values(nominales).forEach(v => {
-          if (v[el.id]) {
-            tot++;
-            if (!v[el.id].startsWith('ABSTENCIÓN')) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
-          }
-        });
+        const conteo = {}; let tot = 0;
+        Object.values(nominales).forEach(v => { if (v[el.id]) { tot++; if (!v[el.id].startsWith('ABSTENCIÓN')) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1; } });
         const ord = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
         if (ord.length === 0) return `<div class="proy-card"><strong style="color:#0500ff;">${el.nombre}</strong><span>Sin votos válidos</span></div>`;
-
         const mayoria = Math.floor(tot / 2) + 1;
         if (ord.length > 1 && ord[0][1] === ord[1][1]) {
-          const c1 = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ord[0][0]);
-          const c2 = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ord[1][0]);
-          return `
-            <div class="proy-card" style="border-color:#eab308; background:#fefce8;">
-              <span class="cartel-estado empate">EMPATE · 2DA VUELTA</span>
-              <span style="font-size:11px; font-weight:800; color:#854d0e;">${el.id} · ${el.nombre}</span>
-              <div style="display:flex; gap:8px; justify-content:center;">
-                ${renderFotoGlassHtml(c1?.foto, ord[0][0], 'mini')}
-                ${renderFotoGlassHtml(c2?.foto, ord[1][0], 'mini')}
-              </div>
-              <strong style="font-size:12.5px; color:#1f1500;">${ord[0][0]} y ${ord[1][0]}</strong>
-              <span class="badge-voto no">${ord[0][1]} de ${tot} votos c/u</span>
-            </div>
-          `;
+          const c1 = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ord[0][0]), c2 = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ord[1][0]);
+          return `<div class="proy-card" style="border-color:#eab308; background:#fefce8;"><span class="cartel-estado empate">EMPATE · 2DA VUELTA</span><span style="font-size:11px; font-weight:800; color:#854d0e;">${el.id} · ${el.nombre}</span><div style="display:flex; gap:8px; justify-content:center;">${renderFotoGlassHtml(c1?.foto, ord[0][0], 'mini')}${renderFotoGlassHtml(c2?.foto, ord[1][0], 'mini')}</div><strong style="font-size:12.5px; color:#1f1500;">${ord[0][0]} y ${ord[1][0]}</strong><span class="badge-voto no">${ord[0][1]} de ${tot} votos c/u</span></div>`;
         }
-
-        const ganador = ord[0][0];
-        const votos = ord[0][1];
-        const pct = tot ? Math.round((votos / tot) * 100) : 0;
-        const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
-
-        if (votos < mayoria) {
-          return `
-            <div class="proy-card" style="border-color:#e72125; background:#fef2f2;">
-              <span class="cartel-estado invalido">NO ELECTX · SIN MAYORÍA SIMPLE</span>
-              <span style="font-size:11px; font-weight:800; color:#b91c1c; text-transform:uppercase;">${el.id} · ${el.nombre}</span>
-              ${renderFotoGlassHtml(cand?.foto, ganador)}
-              <strong style="font-size:14px; color:#0f172a;">${ganador}</strong>
-              <span class="badge-voto no">${votos} de ${tot} votos (requiere ${mayoria})</span>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="proy-card">
-            <span class="cartel-estado electo">ELECTO</span>
-            <span style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase;">${el.id} · ${el.nombre}</span>
-            ${renderFotoGlassHtml(cand?.foto, ganador)}
-            <strong style="font-size:15px; color:#0f172a;">${ganador}</strong>
-            <span class="badge-voto si">${votos} de ${tot} votos (${pct}%)</span>
-          </div>
-        `;
+        const ganador = ord[0][0], votos = ord[0][1], pct = tot ? Math.round((votos / tot) * 100) : 0, cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
+        if (votos < mayoria) return `<div class="proy-card" style="border-color:#e72125; background:#fef2f2;"><span class="cartel-estado invalido">NO ELECTX · SIN MAYORÍA SIMPLE</span><span style="font-size:11px; font-weight:800; color:#b91c1c; text-transform:uppercase;">${el.id} · ${el.nombre}</span>${renderFotoGlassHtml(cand?.foto, ganador)}<strong style="font-size:14px; color:#0f172a;">${ganador}</strong><span class="badge-voto no">${votos} de ${tot} votos (requiere ${mayoria})</span></div>`;
+        return `<div class="proy-card" style="border-color:#16a34a; background:#f0fdf4;"><span class="cartel-estado electo">ELECTO</span><span style="font-size:11px; font-weight:800; color:#15803d; text-transform:uppercase;">${el.id} · ${el.nombre}</span>${renderFotoGlassHtml(cand?.foto, ganador)}<strong style="font-size:15px; color:#0f172a;">${ganador}</strong><span class="badge-voto si">${votos} de ${tot} votos (${pct}%)</span></div>`;
       }).join('');
 
-      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
-      const esRatificado = fid.MANTENER > fid.CAMBIO;
-      const esCambio = fid.CAMBIO > fid.MANTENER;
-
-      const estiloFid = esRatificado
-        ? 'border-color:#16a34a; background:#f0fdf4;'
-        : (esCambio ? 'border-color:#e72125; background:#fef2f2;' : 'border-color:#eab308; background:#fefce8;');
-      const colorSubFid = esRatificado ? '#15803d' : (esCambio ? '#b91c1c' : '#854d0e');
-      const veredicto = esRatificado
-        ? 'RATIFICADO: IAN PABLO REYES RAMÍREZ'
-        : (esCambio ? 'CAMBIO DE DIRECCIÓN APROBADO' : 'EMPATE — 2DA VUELTA');
-
-      cards += `
-        <div class="proy-card" style="${estiloFid}">
-          <span class="cartel-estado ${esRatificado ? 'electo' : (esCambio ? 'invalido' : 'empate')}">
-            ${esRatificado ? 'RATIFICADO' : (esCambio ? 'CAMBIO DE DIRECCIÓN' : 'EMPATE')}
-          </span>
-          <span style="font-size:11px; font-weight:800; color:${colorSubFid}; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>
-          ${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ')}
-          <strong style="font-size:14px; color:#0f172a;">${veredicto}</strong>
-          <span class="badge-voto ${esRatificado ? 'si' : 'no'}">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span>
-        </div>
-      `;
+      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 }, esRat = fid.MANTENER > fid.CAMBIO, esCam = fid.CAMBIO > fid.MANTENER;
+      const estiloFid = esRat ? 'border-color:#16a34a; background:#f0fdf4;' : (esCam ? 'border-color:#e72125; background:#fef2f2;' : 'border-color:#eab308; background:#fefce8;');
+      const colorSubFid = esRat ? '#15803d' : (esCam ? '#b91c1c' : '#854d0e');
+      cards += `<div class="proy-card" style="${estiloFid}"><span class="cartel-estado ${esRat ? 'electo' : (esCam ? 'invalido' : 'empate')}">${esRat ? 'RATIFICADO' : (esCam ? 'CAMBIO DE DIRECCIÓN' : 'EMPATE')}</span><span style="font-size:11px; font-weight:800; color:${colorSubFid}; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ')}<strong style="font-size:14px; color:#0f172a;">${esRat ? 'RATIFICADO: IAN PABLO REYES RAMÍREZ' : (esCam ? 'CAMBIO DE DIRECCIÓN APROBADO' : 'EMPATE — 2DA VUELTA')}</strong><span class="badge-voto ${esRat ? 'si' : 'no'}">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span></div>`;
       grid.innerHTML = cards;
 
-      // Sección 2: Subdirecciones (Nominados)
       const resSub = estado.resumenSubdir || {};
       gridSub.innerHTML = SUBDIRECCIONES.map(sub => {
-        const mapa = resSub[sub.nombre] || {};
-        const ord = Object.entries(mapa).sort((a, b) => b[1] - a[1]);
-        if (ord.length === 0) {
-          return `
-            <div class="proy-card">
-              <span style="font-size:11px; font-weight:800; color:#0500ff;">${sub.sigla}</span>
-              <span style="font-size:11.5px; color:#64748b;">Sin nominaciones</span>
-            </div>
-          `;
-        }
-        const [topNom, topVotos] = ord[0];
-        const candObj = estado.candidatos.find(c => c.nombre === topNom);
+        const ord = Object.entries(resSub[sub.nombre] || {}).sort((a, b) => b[1] - a[1]);
+        if (!ord.length) return `<div class="proy-card"><span style="font-size:11px; font-weight:800; color:#0500ff;">${sub.sigla}</span><span style="font-size:11.5px; color:#64748b;">Sin nominaciones</span></div>`;
+        const [topNom, topVotos] = ord[0], candObj = estado.candidatos.find(c => c.nombre === topNom);
         const listaResto = ord.slice(1, 3).map(([n, v]) => `<div style="font-size:10.5px; color:#475569;">${n} (${v})</div>`).join('');
-        return `
-          <div class="proy-card">
-            <span class="cartel-estado" style="background:#0500ff; color:#fff;">NOMINADX · ${sub.sigla}</span>
-            ${renderFotoGlassHtml(candObj?.foto, topNom, 'mini')}
-            <strong style="font-size:13.5px; color:#0f172a;">${topNom}</strong>
-            <span class="badge-voto si">${topVotos} ${topVotos === 1 ? 'propuesta' : 'propuestas'}</span>
-            ${listaResto}
-          </div>
-        `;
+        return `<div class="proy-card"><span class="cartel-estado" style="background:#0500ff; color:#fff;">NOMINADX · ${sub.sigla}</span>${renderFotoGlassHtml(candObj?.foto, topNom, 'mini')}<strong style="font-size:13.5px; color:#0f172a;">${topNom}</strong><span class="badge-voto si">${topVotos} ${topVotos === 1 ? 'propuesta' : 'propuestas'}</span>${listaResto}</div>`;
       }).join('');
-
       document.getElementById('modalProyeccion').classList.remove('oculto');
     }
 
     function copiarPendientesWhatsApp() {
       const pend = estado.padron.filter(p => !(estado.conteoPorVotante[p.id] > 0));
-      if (pend.length === 0) { toast("Todos los integrantes ya votaron", "ok"); return; }
-      const txt = `Recordatorio SISEI (Periodo 27-1) — Faltan por emitir su voto:\n` + pend.map(p => `- ${p.nombre}`).join('\n');
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(txt).then(() => toast(`Copiados ${pend.length} pendientes al portapapeles`, "ok"));
-      }
+      if (!pend.length) { toast("Todos los integrantes ya votaron", "ok"); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(`Recordatorio SISEI (Periodo 27-1) — Faltan por emitir su voto:\n` + pend.map(p => `- ${p.nombre}`).join('\n')).then(() => toast(`Copiados ${pend.length} pendientes al portapapeles`, "ok"));
     }
 
     function notificarNoElecto(eleccionId, eleccionNombre, candidatoNombre, votos, totalVotos, motivo, telLimpio) {
       const articulo = (eleccionId === 'OP' || eleccionId === 'OV') ? 'del' : 'de la';
-      const msg =
-        `*COMISIÓN ELECTORAL CEFIX — NOTIFICACIÓN OFICIAL DE RESULTADOS*\n\n` +
-        `Estimadx *${candidatoNombre}*:\n\n` +
-        `Con base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se le informa que, al haber obtenido *${votos} ${votos === 1 ? 'voto' : 'votos'}* de un total de *${totalVotos} emitidos* para la titularidad ${articulo} *${eleccionNombre}*, ${motivo}.\n\n` +
-        `La Comisión Electoral agradece sinceramente su postulación, compromiso e interés por contribuir al desarrollo del *Club de Cohetería Experimental CEFIX*.\n\n` +
-        `Atentamente,\n*Comisión Electoral · Club de Cohetería Experimental CEFIX*`;
-
+      const msg = `*COMISIÓN ELECTORAL CEFIX — NOTIFICACIÓN OFICIAL DE RESULTADOS*\n\nEstimadx *${candidatoNombre}*:\n\nCon base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se le informa que, al haber obtenido *${votos} ${votos === 1 ? 'voto' : 'votos'}* de un total de *${totalVotos} emitidos* para la titularidad ${articulo} *${eleccionNombre}*, ${motivo}.\n\nLa Comisión Electoral agradece sinceramente su postulación, compromiso e interés por contribuir al desarrollo del *Club de Cohetería Experimental CEFIX*.\n\nAtentamente,\n*Comisión Electoral · Club de Cohetería Experimental CEFIX*`;
       window.open(`https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function renderAdmin() {
-      const listaCands = document.getElementById('listaCandidatosAdmin');
-      listaCands.innerHTML = estado.candidatos.length === 0
-        ? `<p style="margin:0; font-size:12px; color:#555;">No hay registros.</p>`
-        : estado.candidatos.map(c => `
-          <div class="fila-padron">
-            <span><strong>${c.eleccionId}</strong> · ${c.nombre} ${c.foto ? '[Foto]' : ''}</span>
-            <button type="button" class="btn-critico btn-mini" style="padding:4px 10px; font-size:11px;" onclick="eliminarCandidato('${c.id}')">Eliminar</button>
-          </div>
-        `).join('');
-
-      const waCont = document.getElementById('adminWhatsappGanadores');
-      const subCont = document.getElementById('adminResumenSubdir');
-
+      document.getElementById('listaCandidatosAdmin').innerHTML = estado.candidatos.length === 0 ? `<p style="margin:0; font-size:12px; color:#555;">No hay registros.</p>` : estado.candidatos.map(c => `<div class="fila-padron"><span><strong>${c.eleccionId}</strong> · ${c.nombre} ${c.foto ? '[Foto]' : ''}</span><button type="button" class="btn-critico btn-mini" style="padding:4px 10px; font-size:11px;" onclick="eliminarCandidato('${c.id}')">Eliminar</button></div>`).join('');
+      const waCont = document.getElementById('adminWhatsappGanadores'), subCont = document.getElementById('adminResumenSubdir');
       if (estado.urnaAbierta || !estado.votosNominales) {
         waCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Cierra la votación para generar constancias, notificaciones y proyección.</p>`;
         subCont.innerHTML = `<p style="margin:0; font-size:12px; color:#444;">Se mostrará el resumen de propuestas al cerrar la urna.</p>`;
@@ -2588,78 +1324,45 @@
       }
 
       let htmlBotones = ELECCIONES_META.map(el => {
-        const conteo = {};
-        let totalEl = 0;
-        Object.values(estado.votosNominales).forEach(v => {
-          if (v[el.id]) {
-            totalEl++;
-            if (!v[el.id].startsWith('ABSTENCIÓN')) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1;
-          }
-        });
+        const conteo = {}; let totalEl = 0;
+        Object.values(estado.votosNominales).forEach(v => { if (v[el.id]) { totalEl++; if (!v[el.id].startsWith('ABSTENCIÓN')) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1; } });
         const ord = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
-        if (ord.length === 0) return `<div style="font-size:12px;">${el.id}: Sin votos válidos</div>`;
-        if (ord.length > 1 && ord[0][1] === ord[1][1]) {
-          return `<button type="button" class="btn-amarillo btn-mini" onclick="toast('Empate técnico: convocar a segunda vuelta', '')">${el.id}: EMPATE (${ord[0][0]} y ${ord[1][0]}) — Segunda vuelta</button>`;
-        }
+        if (!ord.length) return `<div style="font-size:12px;">${el.id}: Sin votos válidos</div>`;
+        if (ord.length > 1 && ord[0][1] === ord[1][1]) return `<button type="button" class="btn-amarillo btn-mini" onclick="toast('Empate técnico: convocar a segunda vuelta', '')">${el.id}: EMPATE (${ord[0][0]} y ${ord[1][0]}) — Segunda vuelta</button>`;
 
-        const ganador = ord[0][0];
-        const votosGanador = ord[0][1];
-        const mayoria = Math.floor(totalEl / 2) + 1;
-
-        const noElectos = estado.candidatos.filter(c => c.eleccionId === el.id && (votosGanador < mayoria || c.nombre !== ganador));
-        const botonesNoElectos = noElectos.map(c => {
-          const vCand = conteo[c.nombre] || 0;
-          const telC = String(c.tel || '').replace(/\D/g, '');
-          const sinMayoria = (votosGanador < mayoria && c.nombre === ganador);
-          const motivo = sinMayoria
-            ? "no se alcanzó la mayoría simple requerida (50% + 1 de los votos emitidos) para concretar la elección"
-            : "no resultó electx en el presente proceso electoral";
-          const etiqueta = sinMayoria
-            ? `${el.id}: ${c.nombre} — No electx (${vCand}/${totalEl}, req. ${mayoria}) · Notificar`
-            : `Notificar resultado ${el.id}: ${c.nombre} (${vCand}/${totalEl})`;
+        const ganador = ord[0][0], votosGanador = ord[0][1], mayoria = Math.floor(totalEl / 2) + 1;
+        const botonesNoElectos = estado.candidatos.filter(c => c.eleccionId === el.id && (votosGanador < mayoria || c.nombre !== ganador)).map(c => {
+          const vCand = conteo[c.nombre] || 0, telC = String(c.tel || '').replace(/\D/g, ''), sinM = (votosGanador < mayoria && c.nombre === ganador);
+          const motivo = sinM ? "no se alcanzó la mayoría simple requerida (50% + 1 de los votos emitidos) para concretar la elección" : "no resultó electx en el presente proceso electoral";
+          const etiqueta = sinM ? `${el.id}: ${c.nombre} — No electx (${vCand}/${totalEl}, req. ${mayoria}) · Notificar` : `Notificar resultado ${el.id}: ${c.nombre} (${vCand}/${totalEl})`;
           return `<button type="button" class="btn-critico btn-mini" onclick="notificarNoElecto('${el.id}','${el.nombre}','${c.nombre}',${vCand},${totalEl},'${motivo}','${telC}')">${etiqueta}</button>`;
         }).join('');
-
-        if (votosGanador < mayoria) {
-          return botonesNoElectos;
-        }
-
+        if (votosGanador < mayoria) return botonesNoElectos;
         const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
-        const telLimpio = cand ? String(cand.tel).replace(/\D/g, '') : '';
-        return `<button type="button" class="btn-verde btn-mini" onclick="notificarGanadorConConstancia('${el.id}','${el.nombre}','${ganador}',${votosGanador},'${telLimpio}')">Constancia y WhatsApp ${el.id}: ${ganador}</button>${botonesNoElectos}`;
+        return `<button type="button" class="btn-verde btn-mini" onclick="notificarGanadorConConstancia('${el.id}','${el.nombre}','${ganador}',${votosGanador},'${cand ? String(cand.tel).replace(/\D/g, '') : ''}')">Constancia y WhatsApp ${el.id}: ${ganador}</button>${botonesNoElectos}`;
       }).join('');
 
-      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
-      const totalFid = fid.MANTENER + fid.CAMBIO;
-      if (fid.MANTENER > fid.CAMBIO) {
-        htmlBotones += `<button type="button" class="btn-azul btn-mini" onclick="generarConstanciaFideicoAdmin(${fid.MANTENER}, ${totalFid})">Generar Constancia FiDEiCO: IAN PABLO REYES RAMÍREZ</button>`;
-      } else if (fid.CAMBIO > fid.MANTENER) {
-        htmlBotones += `<button type="button" class="btn-critico btn-mini" onclick="notificarNoElecto('FiDEiCO','Unidad Financiera FiDEiCO','IAN PABLO REYES RAMÍREZ',${fid.MANTENER},${totalFid},'la mayoría aprobó el cambio de dirección','6562784337')">FiDEiCO: Cambio de dirección (${fid.MANTENER}/${totalFid}) · Notificar</button>`;
-      } else {
-        htmlBotones += `<button type="button" class="btn-amarillo btn-mini" onclick="toast('FiDEiCO: Empate técnico — Segunda vuelta', '')">FiDEiCO: EMPATE — Segunda vuelta</button>`;
-      }
+      const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 }, totalFid = fid.MANTENER + fid.CAMBIO;
+      if (fid.MANTENER > fid.CAMBIO) htmlBotones += `<button type="button" class="btn-azul btn-mini" onclick="generarConstanciaFideicoAdmin(${fid.MANTENER}, ${totalFid})">Generar Constancia FiDEiCO: IAN PABLO REYES RAMÍREZ</button>`;
+      else if (fid.CAMBIO > fid.MANTENER) htmlBotones += `<button type="button" class="btn-critico btn-mini" onclick="notificarNoElecto('FiDEiCO','Unidad Financiera FiDEiCO','IAN PABLO REYES RAMÍREZ',${fid.MANTENER},${totalFid},'la mayoría aprobó el cambio de dirección','6562784337')">FiDEiCO: Cambio de dirección (${fid.MANTENER}/${totalFid}) · Notificar</button>`;
+      else htmlBotones += `<button type="button" class="btn-amarillo btn-mini" onclick="toast('FiDEiCO: Empate técnico — Segunda vuelta', '')">FiDEiCO: EMPATE — Segunda vuelta</button>`;
       waCont.innerHTML = htmlBotones;
 
       const resSub = estado.resumenSubdir || {};
       subCont.innerHTML = SUBDIRECCIONES.map(sub => {
-        const mapa = resSub[sub.nombre] || {};
-        const top = Object.entries(mapa).sort((a, b) => b[1] - a[1]).slice(0, 3);
-        const filas = top.length === 0
-          ? `<div style="font-size:11.5px; color:#666;">Sin propuestas</div>`
-          : top.map(([nom, c]) => `<div class="res-fila"><span>${nom}</span><span class="res-votos-pill">${c}</span></div>`).join('');
-        return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${sub.sigla}</div>${filas}</div>`;
+        const top = Object.entries(resSub[sub.nombre] || {}).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        return `<div class="card-resultado-puesto"><div class="res-puesto-titulo">${sub.sigla}</div>${top.length ? top.map(([nom, c]) => `<div class="res-fila"><span>${nom}</span><span class="res-votos-pill">${c}</span></div>`).join('') : `<div style="font-size:11.5px; color:#666;">Sin propuestas</div>`}</div>`;
       }).join('');
     }
 
     function cargarImagenSeguro(rutas) {
       const clave = rutas[0];
       if (cacheImagenes[clave]) return Promise.resolve(cacheImagenes[clave]);
-      return new Promise((resolve) => {
+      return new Promise(resolve => {
         let idx = 0;
         const intentar = () => {
           if (idx >= rutas.length) { resolve(null); return; }
-          const img = new Image();
-          img.crossOrigin = "anonymous";
+          const img = new Image(); img.crossOrigin = "anonymous";
           img.onload = () => { cacheImagenes[clave] = img; resolve(img); };
           img.onerror = () => { idx++; intentar(); };
           img.src = rutas[idx];
@@ -2672,276 +1375,96 @@
       cargarImagenSeguro(['constancia-de-resultados-plantilla.png', 'constancia-de-resultados-plantilla.jpg']);
       cargarImagenSeguro(['comprobante-de-participacio.png', 'comprobante-de-participacio.jpg']);
       ['OP', 'OV', 'Di', 'DA', 'Fi'].forEach(id => cargarImagenSeguro([`logo-${id}.png`, `logo-${id}.jpg`]));
-      if (document.fonts && document.fonts.load) {
-        document.fonts.load('700 48px "Blinker"');
-        document.fonts.load('700 24px "Inter"');
-      }
+      if (document.fonts && document.fonts.load) { document.fonts.load('700 48px "Blinker"'); document.fonts.load('700 24px "Inter"'); }
     }
 
     function dibujarFechaNombreYSello(ctx, w, h, nombre, votos, totalVotos) {
-      const ahora = new Date();
-      const mes = ahora.toLocaleDateString('es-MX', { month: 'long' });
-      const mesCap = mes.charAt(0).toUpperCase() + mes.slice(1);
-      const fechaTexto = `${ahora.getDate()} de ${mesCap} de ${ahora.getFullYear()}`;
-
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#111111';
+      const ahora = new Date(), mes = ahora.toLocaleDateString('es-MX', { month: 'long' });
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#111111';
       ctx.font = `500 ${Math.round(h * 0.0145)}px "Inter", sans-serif`;
-      ctx.fillText(fechaTexto, w * 0.50, h * 0.166);
+      ctx.fillText(`${ahora.getDate()} de ${mes.charAt(0).toUpperCase() + mes.slice(1)} de ${ahora.getFullYear()}`, w * 0.50, h * 0.166);
 
-      const maxAnchoNombre = w * 0.54;
-      const palabras = String(nombre).trim().toUpperCase().split(/\s+/);
-      let lineas = [palabras.join(' ')];
-      if (palabras.length >= 3) {
-        const mitad = Math.ceil(palabras.length / 2);
-        lineas = [palabras.slice(0, mitad).join(' '), palabras.slice(mitad).join(' ')];
-      }
-
+      const maxAnchoNombre = w * 0.54, palabras = String(nombre).trim().toUpperCase().split(/\s+/);
+      let lineas = palabras.length >= 3 ? [palabras.slice(0, Math.ceil(palabras.length / 2)).join(' '), palabras.slice(Math.ceil(palabras.length / 2)).join(' ')] : [palabras.join(' ')];
       let fontSize = Math.round(h * (lineas.length === 1 ? 0.056 : 0.046));
-      const minFontSize = Math.round(h * 0.022);
-      while (fontSize > minFontSize) {
-        ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
-        if (lineas.every(l => ctx.measureText(l).width <= maxAnchoNombre)) break;
-        fontSize -= 2;
-      }
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
-      const centroYNombre = h * 0.415;
-      if (lineas.length === 1) {
-        ctx.fillText(lineas[0], w * 0.50, centroYNombre);
-      } else {
-        const salto = fontSize * 0.96;
-        ctx.fillText(lineas[0], w * 0.50, centroYNombre - salto * 0.5);
-        ctx.fillText(lineas[1], w * 0.50, centroYNombre + salto * 0.5);
-      }
+      while (fontSize > Math.round(h * 0.022)) { ctx.font = `700 ${fontSize}px "Blinker", sans-serif`; if (lineas.every(l => ctx.measureText(l).width <= maxAnchoNombre)) break; fontSize -= 2; }
+      ctx.fillStyle = '#ffffff'; ctx.font = `700 ${fontSize}px "Blinker", sans-serif`;
+      if (lineas.length === 1) ctx.fillText(lineas[0], w * 0.50, h * 0.415);
+      else { const salto = fontSize * 0.96; ctx.fillText(lineas[0], w * 0.50, h * 0.415 - salto * 0.5); ctx.fillText(lineas[1], w * 0.50, h * 0.415 + salto * 0.5); }
 
       ctx.save();
-      const sw = w * 0.168;
-      const sh = h * 0.162;
-      const sx = w * 0.855;
-      const sy = h * 0.705;
-      ctx.translate(sx, sy);
-
+      const sw = w * 0.168, sh = h * 0.162; ctx.translate(w * 0.855, h * 0.705);
       const oroGrad = ctx.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2);
-      oroGrad.addColorStop(0, '#8a6200');
-      oroGrad.addColorStop(0.25, '#e8c45e');
-      oroGrad.addColorStop(0.5, '#fff4bd');
-      oroGrad.addColorStop(0.75, '#c89b2b');
-      oroGrad.addColorStop(1, '#785200');
-
-      const oroOscuro = ctx.createLinearGradient(0, -sh / 2, 0, sh / 2);
-      oroOscuro.addColorStop(0, '#5c3f00');
-      oroOscuro.addColorStop(1, '#2b1d00');
-
+      oroGrad.addColorStop(0, '#8a6200'); oroGrad.addColorStop(0.25, '#e8c45e'); oroGrad.addColorStop(0.5, '#fff4bd'); oroGrad.addColorStop(0.75, '#c89b2b'); oroGrad.addColorStop(1, '#785200');
+      const oroOscuro = ctx.createLinearGradient(0, -sh / 2, 0, sh / 2); oroOscuro.addColorStop(0, '#5c3f00'); oroOscuro.addColorStop(1, '#2b1d00');
       const x0 = -sw / 2, y0 = -sh / 2, rC = sw * 0.1;
-      ctx.beginPath();
-      ctx.moveTo(x0 + rC, y0);
-      ctx.lineTo(x0 + sw - rC, y0);
-      ctx.quadraticCurveTo(x0 + sw, y0, x0 + sw, y0 + rC);
-      ctx.lineTo(x0 + sw, y0 + sh * 0.78);
-      ctx.lineTo(0, y0 + sh);
-      ctx.lineTo(x0, y0 + sh * 0.78);
-      ctx.lineTo(x0, y0 + rC);
-      ctx.quadraticCurveTo(x0, y0, x0 + rC, y0);
-      ctx.closePath();
-
-      ctx.shadowColor = 'rgba(138, 98, 0, 0.32)';
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetY = 6;
-      ctx.fillStyle = oroGrad;
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-
-      ctx.lineWidth = Math.max(2, w * 0.003);
-      ctx.strokeStyle = '#fff8d6';
-      ctx.stroke();
-
-      ctx.save();
-      ctx.scale(0.89, 0.90);
-      ctx.lineWidth = Math.max(1.2, w * 0.0018);
-      ctx.strokeStyle = 'rgba(92, 63, 0, 0.55)';
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.fillStyle = oroOscuro;
-      ctx.font = `900 ${Math.round(sw * 0.105)}px "Inter", sans-serif`;
-      ctx.fillText('★★★★★', 0, -sh * 0.34);
-
-      ctx.font = `900 ${Math.round(sw * 0.10)}px "Inter", sans-serif`;
-      ctx.fillText('VALIDADO SISEI', 0, -sh * 0.21);
-
-      ctx.strokeStyle = 'rgba(92, 63, 0, 0.45)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(-sw * 0.32, -sh * 0.12);
-      ctx.lineTo(sw * 0.32, -sh * 0.12);
-      ctx.stroke();
-
-      ctx.fillStyle = '#1f1500';
-      ctx.font = `700 ${Math.round(sw * 0.245)}px "Blinker", sans-serif`;
-      ctx.fillText(`${votos} ${votos === 1 ? 'VOTO' : 'VOTOS'}`, 0, sh * 0.00);
-
-      ctx.fillStyle = '#4a3300';
-      ctx.font = `700 ${Math.round(sw * 0.092)}px "Inter", sans-serif`;
-      ctx.fillText(`DE ${totalVotos} EMITIDOS`, 0, sh * 0.145);
-
-      ctx.font = `800 ${Math.round(sw * 0.088)}px "Inter", sans-serif`;
-      ctx.fillText('PERIODO 27-1', 0, sh * 0.235);
-
+      ctx.beginPath(); ctx.moveTo(x0 + rC, y0); ctx.lineTo(x0 + sw - rC, y0); ctx.quadraticCurveTo(x0 + sw, y0, x0 + sw, y0 + rC); ctx.lineTo(x0 + sw, y0 + sh * 0.78); ctx.lineTo(0, y0 + sh); ctx.lineTo(x0, y0 + sh * 0.78); ctx.lineTo(x0, y0 + rC); ctx.quadraticCurveTo(x0, y0, x0 + rC, y0); ctx.closePath();
+      ctx.shadowColor = 'rgba(138, 98, 0, 0.32)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6; ctx.fillStyle = oroGrad; ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.lineWidth = Math.max(2, w * 0.003); ctx.strokeStyle = '#fff8d6'; ctx.stroke();
+      ctx.save(); ctx.scale(0.89, 0.90); ctx.lineWidth = Math.max(1.2, w * 0.0018); ctx.strokeStyle = 'rgba(92, 63, 0, 0.55)'; ctx.stroke(); ctx.restore();
+      ctx.fillStyle = oroOscuro; ctx.font = `900 ${Math.round(sw * 0.105)}px "Inter", sans-serif`; ctx.fillText('★★★★★', 0, -sh * 0.34);
+      ctx.font = `900 ${Math.round(sw * 0.10)}px "Inter", sans-serif`; ctx.fillText('VALIDADO SISEI', 0, -sh * 0.21);
+      ctx.strokeStyle = 'rgba(92, 63, 0, 0.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-sw * 0.32, -sh * 0.12); ctx.lineTo(sw * 0.32, -sh * 0.12); ctx.stroke();
+      ctx.fillStyle = '#1f1500'; ctx.font = `700 ${Math.round(sw * 0.245)}px "Blinker", sans-serif`; ctx.fillText(`${votos} ${votos === 1 ? 'VOTO' : 'VOTOS'}`, 0, sh * 0.00);
+      ctx.fillStyle = '#4a3300'; ctx.font = `700 ${Math.round(sw * 0.092)}px "Inter", sans-serif`; ctx.fillText(`DE ${totalVotos} EMITIDOS`, 0, sh * 0.145);
+      ctx.font = `800 ${Math.round(sw * 0.088)}px "Inter", sans-serif`; ctx.fillText('PERIODO 27-1', 0, sh * 0.235);
       ctx.restore();
     }
 
     async function generarConstanciaBase64(eleccionId, eleccionNombre, ganador, votos, totalVotosEleccion) {
-      if (document.fonts && document.fonts.load) {
-        await Promise.all([
-          document.fonts.load('700 48px "Blinker"'),
-          document.fonts.load('500 20px "Inter"')
-        ]);
-      }
+      if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('700 48px "Blinker"'), document.fonts.load('500 20px "Inter"')]);
       await document.fonts.ready;
-
-      const plantilla = await cargarImagenSeguro([
-        'constancia-de-resultados-plantilla.png',
-        'constancia-de-resultados-plantilla.jpg'
-      ]);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = plantilla ? plantilla.naturalWidth : 1080;
-      canvas.height = plantilla ? plantilla.naturalHeight : 1400;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-
-      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h);
-      else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
-
+      const plantilla = await cargarImagenSeguro(['constancia-de-resultados-plantilla.png', 'constancia-de-resultados-plantilla.jpg']);
+      const canvas = document.createElement('canvas'); canvas.width = plantilla ? plantilla.naturalWidth : 1080; canvas.height = plantilla ? plantilla.naturalHeight : 1400;
+      const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h); else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
       dibujarFechaNombreYSello(ctx, w, h, ganador, votos, totalVotosEleccion);
-
       const logoDir = await cargarImagenSeguro([`logo-${eleccionId}.png`, `logo-${eleccionId}.jpg`]);
-      if (logoDir) {
-        const maxW = w * 0.245;
-        const maxH = h * 0.175;
-        const escala = Math.min(maxW / logoDir.naturalWidth, maxH / logoDir.naturalHeight);
-        const dw = logoDir.naturalWidth * escala;
-        const dh = logoDir.naturalHeight * escala;
-        ctx.drawImage(logoDir, w * 0.50 - dw / 2, h * 0.616 - dh / 2, dw, dh);
-      }
-
+      if (logoDir) { const esc = Math.min((w * 0.245) / logoDir.naturalWidth, (h * 0.175) / logoDir.naturalHeight); ctx.drawImage(logoDir, w * 0.50 - (logoDir.naturalWidth * esc) / 2, h * 0.616 - (logoDir.naturalHeight * esc) / 2, logoDir.naturalWidth * esc, logoDir.naturalHeight * esc); }
       return canvas.toDataURL('image/png').split(',')[1];
     }
 
     async function generarConstanciaFideicoBase64(votos, totalVotos) {
-      if (document.fonts && document.fonts.load) {
-        await Promise.all([
-          document.fonts.load('700 48px "Blinker"'),
-          document.fonts.load('500 20px "Inter"')
-        ]);
-      }
+      if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('700 48px "Blinker"'), document.fonts.load('500 20px "Inter"')]);
       await document.fonts.ready;
-
-      const plantilla = await cargarImagenSeguro([
-        'constancia-de-resultados-plantilla-fi.png',
-        'constancia-de-resultados-plantilla-fi.jpg',
-        'constancia-de-resultados-plantilla.png',
-        'constancia-de-resultados-plantilla.jpg'
-      ]);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = plantilla ? plantilla.naturalWidth : 1080;
-      canvas.height = plantilla ? plantilla.naturalHeight : 1400;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-
-      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h);
-      else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
-
+      const plantilla = await cargarImagenSeguro(['constancia-de-resultados-plantilla-fi.png', 'constancia-de-resultados-plantilla-fi.jpg', 'constancia-de-resultados-plantilla.png', 'constancia-de-resultados-plantilla.jpg']);
+      const canvas = document.createElement('canvas'); canvas.width = plantilla ? plantilla.naturalWidth : 1080; canvas.height = plantilla ? plantilla.naturalHeight : 1400;
+      const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+      if (plantilla) ctx.drawImage(plantilla, 0, 0, w, h); else { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
       dibujarFechaNombreYSello(ctx, w, h, "IAN PABLO REYES RAMÍREZ", votos, totalVotos);
-
       const logoFi = await cargarImagenSeguro(['logo-Fi.png', 'logo-Fi.jpg']);
-      if (logoFi) {
-        const maxW = w * 0.34;
-        const maxH = h * 0.135;
-        const escala = Math.min(maxW / logoFi.naturalWidth, maxH / logoFi.naturalHeight);
-        const dw = logoFi.naturalWidth * escala;
-        const dh = logoFi.naturalHeight * escala;
-        ctx.drawImage(logoFi, w * 0.50 - dw / 2, h * 0.616 - dh / 2, dw, dh);
-      }
-
+      if (logoFi) { const esc = Math.min((w * 0.34) / logoFi.naturalWidth, (h * 0.135) / logoFi.naturalHeight); ctx.drawImage(logoFi, w * 0.50 - (logoFi.naturalWidth * esc) / 2, h * 0.616 - (logoFi.naturalHeight * esc) / 2, logoFi.naturalWidth * esc, logoFi.naturalHeight * esc); }
       return canvas.toDataURL('image/png').split(',')[1];
     }
 
     async function notificarGanadorConConstancia(eleccionId, eleccionNombre, ganador, votos, telLimpio) {
       mostrarAnimacion("GENERANDO CONSTANCIA", "Creando documento oficial y subiendo a Drive...");
       try {
-        const totalVotosEleccion = Object.values(estado.votosNominales || {})
-          .filter(v => Boolean(v[eleccionId])).length || votos;
-
+        const totalVotosEleccion = Object.values(estado.votosNominales || {}).filter(v => Boolean(v[eleccionId])).length || votos;
         const imagenBase64 = await generarConstanciaBase64(eleccionId, eleccionNombre, ganador, votos, totalVotosEleccion);
-        const nombreArchivo = `Constancia_${eleccionId}_${ganador.replace(/\s+/g, '_')}`;
-
-        const data = await llamarAPI({
-          accion: "adminSubirConstancia",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          imagenBase64,
-          nombreArchivo
-        });
-
+        const data = await llamarAPI({ accion: "adminSubirConstancia", matricula: usuarioActivo.matricula, pin: pinActivo, imagenBase64, nombreArchivo: `Constancia_${eleccionId}_${ganador.replace(/\s+/g, '_')}` });
         ocultarAnimacion();
         if (!data.ok) { toast(data.mensaje, "err"); return; }
-
         if (navigator.clipboard) navigator.clipboard.writeText(data.url).catch(() => {});
         toast("Constancia lista y enlace copiado", "ok");
-
         const articulo = (eleccionId === 'OP' || eleccionId === 'OV') ? 'del' : 'de la';
-        const msg =
-          `*COMISIÓN ELECTORAL CEFIX — NOTIFICACIÓN OFICIAL DE RESULTADOS*\n\n` +
-          `Estimadx *${ganador}*:\n\n` +
-          `Con base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se hace constar que, al haber obtenido *${votos} ${votos === 1 ? 'voto' : 'votos'}* de un total de *${totalVotosEleccion}*, ha sido formalmente electx para asumir la titularidad ${articulo} *${eleccionNombre}*.\n\n` +
-          `A través del presente se valida su designación oficial para el periodo correspondiente, informándole que, únicamente a reserva de su aceptación formal del cargo, pasará a formar parte del *Consejo Directivo del Club de Cohetería Experimental CEFIX*.\n\n` +
-          `*Constancia Oficial de Resultados:*\n${data.url}\n\n` +
-          `Atentamente,\n*Comisión Electoral · Club de Cohetería Experimental CEFIX*`;
-
+        const msg = `*COMISIÓN ELECTORAL CEFIX — NOTIFICACIÓN OFICIAL DE RESULTADOS*\n\nEstimadx *${ganador}*:\n\nCon base en los resultados oficiales obtenidos en el *Proceso Electoral Interno del Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)* de CEFIX, se hace constar que, al haber obtenido *${votos} ${votos === 1 ? 'voto' : 'votos'}* de un total de *${totalVotosEleccion}*, ha sido formalmente electx para asumir la titularidad ${articulo} *${eleccionNombre}*.\n\nA través del presente se valida su designación oficial para el periodo correspondiente, informándole que, únicamente a reserva de su aceptación formal del cargo, pasará a formar parte del *Consejo Directivo del Club de Cohetería Experimental CEFIX*.\n\n*Constancia Oficial de Resultados:*\n${data.url}\n\nAtentamente,\n*Comisión Electoral · Club de Cohetería Experimental CEFIX*`;
         window.open(`https://wa.me/52${telLimpio}?text=${encodeURIComponent(msg)}`, '_blank');
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al generar la constancia", "err");
-      }
+      } catch (e) { ocultarAnimacion(); toast("Error al generar la constancia", "err"); }
     }
 
     async function generarConstanciaFideicoAdmin(votos, totalVotos) {
       mostrarAnimacion("CONSTANCIA FiDEiCO", "Generando constancia de ratificación y subiendo a Drive...");
       try {
         const imagenBase64 = await generarConstanciaFideicoBase64(votos, totalVotos);
-        const data = await llamarAPI({
-          accion: "adminSubirConstancia",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          imagenBase64,
-          nombreArchivo: "Constancia_FiDEiCO_IAN_PABLO_REYES_RAMIREZ"
-        });
+        const data = await llamarAPI({ accion: "adminSubirConstancia", matricula: usuarioActivo.matricula, pin: pinActivo, imagenBase64, nombreArchivo: "Constancia_FiDEiCO_IAN_PABLO_REYES_RAMIREZ" });
         ocultarAnimacion();
         if (!data.ok) { toast(data.mensaje, "err"); return; }
-
         if (navigator.clipboard) navigator.clipboard.writeText(data.url).catch(() => {});
         toast("Constancia FiDEiCO lista y enlace copiado", "ok");
-
-        const msg =
-          `*COMISIÓN ELECTORAL CEFIX — VALIDACIÓN OFICIAL FiDEiCO*\n\n` +
-          `Estimadx *IAN PABLO REYES RAMÍREZ*:\n\n` +
-          `Con base en los resultados oficiales obtenidos en la *Consulta de Ratificación de la Unidad Financiera (FiDEiCO)* del *Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)*, se hace constar que por mayoría simple (*${votos} de ${totalVotos} votos emitidos*) ha sido ratificada su continuidad al frente de la Dirección de *FiDEiCO*.\n\n` +
-          `A reserva de su confirmación formal, se refrenda su permanencia dentro del *Consejo Directivo del Club de Cohetería Experimental CEFIX*.\n\n` +
-          `*Constancia Oficial de Resultados:*\n${data.url}\n\n` +
-          `Atentamente,\n*Comisión Electoral · Club de Cohetería Experimental CEFIX*`;
-
+        const msg = `*COMISIÓN ELECTORAL CEFIX — VALIDACIÓN OFICIAL FiDEiCO*\n\nEstimadx *IAN PABLO REYES RAMÍREZ*:\n\nCon base en los resultados oficiales obtenidos en la *Consulta de Ratificación de la Unidad Financiera (FiDEiCO)* del *Periodo 27-1*, registrados y validados mediante el *Sistema Electoral Electrónico Interno (SISEI)*, se hace constar que por mayoría simple (*${votos} de ${totalVotos} votos emitidos*) ha sido ratificada su continuidad al frente de la Dirección de *FiDEiCO*.\n\nA reserva de su confirmación formal, se refrenda su permanencia dentro del *Consejo Directivo del Club de Cohetería Experimental CEFIX*.\n\n*Constancia Oficial de Resultados:*\n${data.url}\n\nAtentamente,\n*Comisión Electoral · Club de Cohetería Experimental CEFIX*`;
         window.open(`https://wa.me/526562784337?text=${encodeURIComponent(msg)}`, '_blank');
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al generar constancia FiDEiCO", "err");
-      }
+      } catch (e) { ocultarAnimacion(); toast("Error al generar constancia FiDEiCO", "err"); }
     }
 
     function comprimirFotoCandidato(file) {
@@ -2950,171 +1473,92 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const size = 600;
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
+            const size = 600, canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
             const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            canvas.getContext('2d').drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
             resolve({ base64: canvas.toDataURL('image/jpeg', 0.85).split(',')[1], mime: 'image/jpeg' });
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = reject; img.src = reader.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
     async function guardarCandidatoDrive() {
-      const eleccionId = document.getElementById('candEleccion').value;
-      const nombre = document.getElementById('candNombre').value.trim().toUpperCase();
-      const telefono = document.getElementById('candTel').value.trim();
-      const file = document.getElementById('candFoto').files[0];
-
+      const eleccionId = document.getElementById('candEleccion').value, nombre = document.getElementById('candNombre').value.trim().toUpperCase(), telefono = document.getElementById('candTel').value.trim(), file = document.getElementById('candFoto').files[0];
       if (!nombre) { toast("Escribe el nombre del postulante", "err"); return; }
-
       mostrarAnimacion("SUBIENDO REGISTRO", "Optimizando foto 1:1 y guardando en Drive...");
       try {
-        let fotoBase64 = "";
-        let fotoMime = "";
-        if (file) {
-          const resFile = await comprimirFotoCandidato(file);
-          fotoBase64 = resFile.base64;
-          fotoMime = resFile.mime;
-        }
-
-        const data = await llamarAPI({
-          accion: "adminGuardarCandidato",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          eleccionId, nombre, telefono, fotoBase64, fotoMime
-        });
+        let fotoBase64 = "", fotoMime = "";
+        if (file) { const r = await comprimirFotoCandidato(file); fotoBase64 = r.base64; fotoMime = r.mime; }
+        const data = await llamarAPI({ accion: "adminGuardarCandidato", matricula: usuarioActivo.matricula, pin: pinActivo, eleccionId, nombre, telefono, fotoBase64, fotoMime });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
-
-        document.getElementById('candNombre').value = "";
-        document.getElementById('candTel').value = "";
-        document.getElementById('candFoto').value = "";
+        document.getElementById('candNombre').value = ""; document.getElementById('candTel').value = ""; document.getElementById('candFoto').value = "";
         await mostrarExitoVuelo("¡REGISTRO LISTO!", "Ya aparece en SISEI");
         aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al subir registro", "err");
-      }
+      } catch (e) { ocultarAnimacion(); toast("Error al subir registro", "err"); }
     }
 
     async function eliminarCandidato(candidatoId) {
       if (!confirm("¿Eliminar este registro de SISEI?")) return;
       mostrarAnimacion("ELIMINANDO", "Actualizando boleta...");
       try {
-        const data = await llamarAPI({
-          accion: "adminEliminarCandidato",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          candidatoId
-        });
+        const data = await llamarAPI({ accion: "adminEliminarCandidato", matricula: usuarioActivo.matricula, pin: pinActivo, candidatoId });
         ocultarAnimacion();
         if (data.ok) { aplicarEstado(data); toast("Registro eliminado", "ok"); }
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al eliminar", "err");
-      }
+      } catch (e) { ocultarAnimacion(); toast("Error al eliminar", "err"); }
     }
 
     async function adminAccion(subaccion, minutos = 0) {
       if (subaccion === "cerrar" && !confirm("¿Cerrar definitivamente la urna y revelar resultados públicos?")) return;
-
       mostrarAnimacion("ACTUALIZANDO URNA", "Aplicando cambio en Comisión Electoral...");
       try {
-        const data = await llamarAPI({
-          accion: "adminConfig",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          subaccion, minutos
-        });
+        const data = await llamarAPI({ accion: "adminConfig", matricula: usuarioActivo.matricula, pin: pinActivo, subaccion, minutos });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
-        const tituloOk = subaccion === "cerrar" ? "¡URNA CERRADA!" : "¡URNA ACTUALIZADA!";
-        const subOk = subaccion === "cerrar" ? "Resultados públicos revelados" : "Horario de votación actualizado";
-        await mostrarExitoVuelo(tituloOk, subOk);
+        await mostrarExitoVuelo(subaccion === "cerrar" ? "¡URNA CERRADA!" : "¡URNA ACTUALIZADA!", subaccion === "cerrar" ? "Resultados públicos revelados" : "Horario de votación actualizado");
         aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error de administrador", "err");
-      }
+      } catch (e) { ocultarAnimacion(); toast("Error de administrador", "err"); }
     }
 
     async function fijarFechaCierreAdmin() {
       const val = document.getElementById('inputFechaCierre').value;
       if (!val) { toast("Selecciona primero la fecha y hora de cierre", "err"); return; }
-
       const fechaLocal = new Date(val);
       if (isNaN(fechaLocal.getTime())) { toast("Fecha inválida", "err"); return; }
-
       mostrarAnimacion("ACTUALIZANDO RELOJ", "Guardando nueva fecha de cierre en SISEI...");
       try {
-        const data = await llamarAPI({
-          accion: "adminConfig",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          subaccion: "fijarFecha",
-          cierreIso: fechaLocal.toISOString()
-        });
+        const data = await llamarAPI({ accion: "adminConfig", matricula: usuarioActivo.matricula, pin: pinActivo, subaccion: "fijarFecha", cierreIso: fechaLocal.toISOString() });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         await mostrarExitoVuelo("¡FECHA CONFIRMADA!", "Nuevo horario guardado y urna abierta");
         aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion();
-        toast("Error al actualizar fecha", "err");
-      }
+      } catch (e) { ocultarAnimacion(); toast("Error al actualizar fecha", "err"); }
     }
 
     function descargarActaPDF() {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(16);
-      doc.text("ACTA OFICIAL DE RESULTADOS — SISEI | PERIODO 27-1", 14, 20);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
+      const { jsPDF } = window.jspdf, doc = new jsPDF();
+      doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text("ACTA OFICIAL DE RESULTADOS — SISEI | PERIODO 27-1", 14, 20);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10);
       doc.text(`Fecha de emisión: ${new Date().toLocaleString()}`, 14, 28);
       doc.text(`Comisión Electoral CEFIX — Participación: ${document.getElementById('kpiConteo').textContent} (${document.getElementById('kpiPorcentaje').textContent})`, 14, 34);
-
       let y = 46;
       const nominales = estado.votosNominales || {};
       ELECCIONES_META.forEach(el => {
-        doc.setFont("helvetica", "bold");
-        doc.text(`${el.id} — ${el.nombre}`, 14, y);
-        y += 6;
+        doc.setFont("helvetica", "bold"); doc.text(`${el.id} — ${el.nombre}`, 14, y); y += 6;
         doc.setFont("helvetica", "normal");
-        const conteo = {};
-        Object.values(nominales).forEach(v => { if (v[el.id]) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1; });
+        const conteo = {}; Object.values(nominales).forEach(v => { if (v[el.id]) conteo[v[el.id]] = (conteo[v[el.id]] || 0) + 1; });
         const entries = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
-        if (entries.length === 0) { doc.text("- Sin votos registrados", 18, y); y += 6; }
+        if (!entries.length) { doc.text("- Sin votos registrados", 18, y); y += 6; }
         entries.forEach(([nom, c]) => { doc.text(`- ${nom}: ${c} voto(s)`, 18, y); y += 6; });
         y += 4;
       });
-
       const fid = estado.conteoFideico || { MANTENER: 0, CAMBIO: 0 };
-      doc.setFont("helvetica", "bold");
-      doc.text("CONSULTA DE RATIFICACIÓN FiDEiCO (MAYORÍA SIMPLE)", 14, y + 2);
-      doc.setFont("helvetica", "normal");
-      doc.text(`- Ratificar continuidad (Dirección actual): ${fid.MANTENER} voto(s)`, 18, y + 8);
-      doc.text(`- Cambio de dirección: ${fid.CAMBIO} voto(s)`, 18, y + 14);
-
+      doc.setFont("helvetica", "bold"); doc.text("CONSULTA DE RATIFICACIÓN FiDEiCO (MAYORÍA SIMPLE)", 14, y + 2);
+      doc.setFont("helvetica", "normal"); doc.text(`- Ratificar continuidad (Dirección actual): ${fid.MANTENER} voto(s)`, 18, y + 8); doc.text(`- Cambio de dirección: ${fid.CAMBIO} voto(s)`, 18, y + 14);
       doc.save("Acta_Oficial_SISEI_27-1_CEFIX.pdf");
     }
 
-    document.addEventListener('pointerup', e => {
-      const btn = e.target.closest('button');
-      if (!btn || btn.disabled || btn.classList.contains('btn-ojo')) return;
-      btn.classList.remove('slime-bounce');
-      void btn.offsetWidth;
-      btn.classList.add('slime-bounce');
-    });
-
+    window.addEventListener('beforeunload', (e) => { if (obtenerEtapaActual() < 4) { e.preventDefault(); e.returnValue = ''; } });
+    document.addEventListener('pointerup', e => { const btn = e.target.closest('button'); if (!btn || btn.disabled || btn.classList.contains('btn-ojo')) return; btn.classList.remove('slime-bounce'); void btn.offsetWidth; btn.classList.add('slime-bounce'); });
     cargarEstadoInicial();
   </script>
 </body>
