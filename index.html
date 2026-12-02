@@ -279,6 +279,9 @@
     .eleccion-sub { font-size: 11px; font-weight: 600; color: #444444; }
     .btn-votar-mini { padding: 9px 14px; font-size: 12px; flex-shrink: 0; }
 
+    /* BARRA DE NAVEGACIÓN ENTRE BOLETAS */
+    .nav-boleta-pasos { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
     /* TÍTULO NEGRO VISIÓN 27-1 EN BLINKER */
     .titulo-vision-box {
       background: #000000;
@@ -307,15 +310,9 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .foto-glass-marco img {
-      width: 88px;
-      height: 88px;
-      border-radius: 14px;
-      object-fit: cover;
-      display: block;
-    }
+    .foto-glass-marco img { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; display: block; }
     .foto-glass-marco.mini img { width: 58px; height: 58px; border-radius: 12px; }
-    .foto-glass-marco.asp img  { width: 64px; height: 64px; border-radius: 12px; }
+    .foto-glass-marco.asp img  { width: 76px; height: 76px; border-radius: 14px; }
     .foto-glass-ini {
       width: 88px;
       height: 88px;
@@ -330,45 +327,80 @@
       justify-content: center;
     }
     .foto-glass-marco.mini .foto-glass-ini { width: 58px; height: 58px; font-size: 20px; }
-    .foto-glass-marco.asp .foto-glass-ini  { width: 64px; height: 64px; font-size: 22px; }
+    .foto-glass-marco.asp .foto-glass-ini  { width: 76px; height: 76px; font-size: 24px; }
 
-    /* SUBDIRECCIONES CON ASPIRANTES + PROPUESTA LIBRE */
+    /* REDISEÑO JERÁRQUICO DE SUBDIRECCIONES */
     .lista-subdir { display: flex; flex-direction: column; gap: 14px; }
     .card-subdir {
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      border-radius: 18px;
-      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 22px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+      gap: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.95);
     }
-    .subdir-header { display: flex; align-items: center; gap: 8px; }
-    .subdir-tag { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
-    .subdir-titulo { font-size: 13px; font-weight: 700; color: #111111; line-height: 1.3; }
-    .aspirantes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .subdir-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(5, 0, 255, 0.10);
+    }
+    .subdir-tag {
+      font-family: 'Blinker', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: #000000;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .subdir-titulo { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.25; }
+    .subdir-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .subdir-divider::before, .subdir-divider::after { content: ""; flex: 1; height: 1px; background: rgba(0, 0, 0, 0.08); }
+    .aspirantes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .card-aspirante {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 10px 8px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1.5px solid rgba(5, 0, 255, 0.18);
+      gap: 8px;
+      padding: 12px 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(5, 0, 255, 0.16);
       cursor: pointer;
       text-align: center;
       transition: all 0.2s ease;
     }
-    .card-aspirante.seleccionado {
-      background: rgba(240, 253, 244, 0.85);
-      border-color: #16a34a;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.2);
+    .card-aspirante strong { font-size: 12px; font-weight: 900; color: #0f172a; line-height: 1.2; text-transform: uppercase; }
+    .card-aspirante .pill-apoyo {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 0, 255, 0.10);
+      color: #0500ff;
+      text-transform: uppercase;
     }
-    .card-aspirante strong { font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1.2; text-transform: uppercase; }
-    .card-aspirante small  { font-size: 9.5px; font-weight: 800; color: #0500ff; text-transform: uppercase; }
-    .card-aspirante.seleccionado small { color: #15803d; }
+    .card-aspirante.seleccionado {
+      background: rgba(240, 253, 244, 0.92);
+      border-color: #16a34a;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.18);
+    }
+    .card-aspirante.seleccionado .pill-apoyo { background: #16a34a; color: #ffffff; }
 
     /* BOLETA DE CANDIDATOS Y TARJETAS VERDE/ROJA */
     .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -464,7 +496,7 @@
       text-align: center;
     }
 
-    /* BÓVEDA SELLADA Y RESULTADOS CON FOTO DESTACADA + CARTELES */
+    /* BÓVEDA SELLADA Y RESULTADOS */
     .boveda-card {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(5, 0, 255, 0.78));
       color: #ffffff;
@@ -489,14 +521,8 @@
       background: rgba(240, 253, 244, 0.88);
       border: 1.5px solid rgba(22, 163, 74, 0.55);
     }
-    .res-hero-ganador.empate {
-      background: rgba(254, 249, 195, 0.90);
-      border-color: rgba(234, 179, 8, 0.75);
-    }
-    .res-hero-ganador.sin-mayoria {
-      background: rgba(254, 242, 242, 0.88);
-      border-color: rgba(231, 33, 37, 0.45);
-    }
+    .res-hero-ganador.empate { background: rgba(254, 249, 195, 0.90); border-color: rgba(234, 179, 8, 0.75); }
+    .res-hero-ganador.sin-mayoria { background: rgba(254, 242, 242, 0.88); border-color: rgba(231, 33, 37, 0.45); }
     .cartel-estado {
       display: inline-block;
       padding: 3px 10px;
@@ -517,6 +543,7 @@
     .res-bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(5, 0, 255, 0.10); overflow: hidden; }
     .res-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0500ff, #00a8ff); transition: width 0.6s ease; }
     .res-bar-fill.ganador { background: linear-gradient(90deg, #16a34a, #34d399); }
+    .res-bar-fill.rojo { background: linear-gradient(90deg, #e72125, #ff474b); }
 
     .filtros-row { display: flex; gap: 5px; flex-wrap: wrap; }
     .filtro-pill {
@@ -620,6 +647,7 @@
     .btn-azul { background: linear-gradient(120deg, rgba(5, 0, 255, 0.88), rgba(0, 140, 255, 0.82), rgba(45, 30, 255, 0.9), rgba(5, 0, 255, 0.88)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.48); color: #ffffff; box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); }
     .btn-verde { background: linear-gradient(120deg, rgba(22, 163, 74, 0.9), rgba(52, 211, 153, 0.85), rgba(16, 185, 129, 0.92)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
     .btn-critico { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.45); color: #ffffff; box-shadow: 0 10px 22px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45); }
+    .btn-amarillo { background: linear-gradient(120deg, #eab308, #facc15, #ca8a04); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #1f1500; box-shadow: 0 8px 18px rgba(234, 179, 8, 0.28); }
     .btn-cristal { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #111111; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
     .btn-oscuro { background: linear-gradient(135deg, rgba(20, 20, 20, 0.86), rgba(0, 0, 0, 0.76)); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; }
     .btn-mini { padding: 8px 12px; font-size: 12px; }
@@ -866,7 +894,7 @@
       <div id="vistaVotar">
         <div id="barraProgresoVotante" class="barra-progreso-wrap oculto">
           <div class="barra-progreso-top">
-            <span>Avance de votación</span>
+            <span>Avance de votación (Obligatorio 5/5)</span>
             <span id="textoProgresoVotante">0 de 5 boletas</span>
           </div>
           <div class="barra-progreso-track">
@@ -881,9 +909,10 @@
         </button>
 
         <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong id="tituloBoleta" style="font-size:15px;"></strong>
-            <button type="button" class="btn-cristal btn-mini" onclick="volverALista()">← Volver</button>
+          <div class="nav-boleta-pasos">
+            <button type="button" class="btn-cristal btn-mini" onclick="volverALista()">← Lista</button>
+            <strong id="tituloBoleta" style="font-size:14px; text-align:center; flex:1;"></strong>
+            <button type="button" class="btn-azul btn-mini" id="btnSiguienteBoleta" onclick="irASiguienteBoleta()">Siguiente →</button>
           </div>
           <div id="avisoPreviewAdmin" class="aviso-preview oculto">
             Modo Vista Previa (Comisión Electoral) — Así ven los integrantes esta boleta.
@@ -896,7 +925,7 @@
         </div>
       </div>
 
-      <!-- VISTA B: SONDEO DE SUBDIRECCIONES (ASPIRANTES + PROPUESTA LIBRE) -->
+      <!-- VISTA B: SONDEO DE SUBDIRECCIONES -->
       <div id="vistaSubdir" class="oculto" style="display:flex; flex-direction:column; gap:16px;">
         <div class="bloque-info">
           <h4>Sondeo de Subdirecciones · 27-1</h4>
@@ -910,7 +939,7 @@
         </button>
       </div>
 
-      <!-- VISTA C: VISIÓN 27-1 (OPINIONES CON ANONIMATO REAL) -->
+      <!-- VISTA C: VISIÓN 27-1 -->
       <div id="vistaOpinion" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <div class="titulo-vision-box">VISIÓN 27-1</div>
@@ -981,6 +1010,8 @@
               <button type="button" class="filtro-pill" onclick="setFiltroNominal('OV', this)">OV</button>
               <button type="button" class="filtro-pill" onclick="setFiltroNominal('Di', this)">Di</button>
               <button type="button" class="filtro-pill" onclick="setFiltroNominal('DA', this)">DA</button>
+              <button type="button" class="filtro-pill" onclick="setFiltroNominal('FiDEiCO', this)">FiDEiCO</button>
+              <button type="button" class="filtro-pill" onclick="setFiltroNominal('SUBDIR', this)">Subdir.</button>
             </div>
             <div id="contenidoNominal" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
@@ -1125,16 +1156,12 @@
     </div>
   </div>
 
-  <!-- OVERLAY ANIMACIÓN: URNA MINIMALISTA → COHETE PLASMA → SELLO VERDE ✓ -->
+  <!-- OVERLAY ANIMACIÓN -->
   <div id="overlayAnimacion" class="overlay-maquinando oculto">
     <div class="tarjeta-animacion">
       <div class="escena-voto" id="escenaUrna">
         <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
-          <defs>
-            <clipPath id="clipBoletaUrna">
-              <rect x="45" y="0" width="130" height="86" />
-            </clipPath>
-          </defs>
+          <defs><clipPath id="clipBoletaUrna"><rect x="45" y="0" width="130" height="86" /></clipPath></defs>
           <rect x="46" y="84" width="128" height="72" rx="18" fill="rgba(255,255,255,0.65)" stroke="rgba(5,0,255,0.22)" stroke-width="1.8" />
           <line x1="74" y1="86" x2="146" y2="86" stroke="#0500ff" stroke-width="3.5" stroke-linecap="round" class="ranura-pulso" />
           <g clip-path="url(#clipBoletaUrna)">
@@ -1150,37 +1177,17 @@
       <div class="escena-voto oculto" id="escenaExito">
         <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
           <defs>
-            <linearGradient id="coheteCuerpo" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e2e8f0" />
-              <stop offset="45%" stop-color="#ffffff" />
-              <stop offset="100%" stop-color="#cbd5e1" />
-            </linearGradient>
-            <linearGradient id="coheteAzul" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0099ff" />
-              <stop offset="100%" stop-color="#0500ff" />
-            </linearGradient>
-            <linearGradient id="plasmaGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="35%" stop-color="#38bdf8" />
-              <stop offset="75%" stop-color="#0500ff" />
-              <stop offset="100%" stop-color="rgba(5,0,255,0)" />
-            </linearGradient>
-            <linearGradient id="estelaGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stop-color="rgba(0, 210, 255, 0.75)" />
-              <stop offset="100%" stop-color="rgba(5, 0, 255, 0)" />
-            </linearGradient>
-            <linearGradient id="selloVerdeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#22c55e" />
-              <stop offset="100%" stop-color="#15803d" />
-            </linearGradient>
+            <linearGradient id="coheteCuerpo" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e2e8f0" /><stop offset="45%" stop-color="#ffffff" /><stop offset="100%" stop-color="#cbd5e1" /></linearGradient>
+            <linearGradient id="coheteAzul" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0099ff" /><stop offset="100%" stop-color="#0500ff" /></linearGradient>
+            <linearGradient id="plasmaGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#ffffff" /><stop offset="35%" stop-color="#38bdf8" /><stop offset="75%" stop-color="#0500ff" /><stop offset="100%" stop-color="rgba(5,0,255,0)" /></linearGradient>
+            <linearGradient id="estelaGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="rgba(0, 210, 255, 0.75)" /><stop offset="100%" stop-color="rgba(5, 0, 255, 0)" /></linearGradient>
+            <linearGradient id="selloVerdeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22c55e" /><stop offset="100%" stop-color="#15803d" /></linearGradient>
           </defs>
-
           <rect class="estela-vuelo" x="103" y="24" width="14" height="136" rx="7" fill="url(#estelaGrad)" filter="blur(4px)" />
           <circle class="chispa-item" cx="98" cy="128" r="2.6" fill="#38bdf8" style="animation-delay:0.05s" />
           <circle class="chispa-item" cx="122" cy="130" r="2.4" fill="#0500ff" style="animation-delay:0.12s" />
           <circle class="chispa-item" cx="106" cy="136" r="2.2" fill="#ffffff" style="animation-delay:0.18s" />
           <circle class="chispa-item" cx="116" cy="134" r="2.8" fill="#60a5fa" style="animation-delay:0.08s" />
-
           <g class="cohete-vuelo">
             <path class="flama-plasma" d="M100 124 Q110 164, 120 124 Z" fill="url(#plasmaGrad)" />
             <path class="flama-plasma" d="M105 124 Q110 148, 115 124 Z" fill="#ffffff" />
@@ -1192,7 +1199,6 @@
             <circle cx="108" cy="84" r="2.2" fill="#7dd3fc" />
             <rect x="103" y="120" width="14" height="5" rx="2" fill="#1e293b" />
           </g>
-
           <circle class="onda-check" cx="110" cy="90" r="36" stroke="#22c55e" stroke-width="4" fill="none" />
           <g class="sello-grupo">
             <circle cx="110" cy="90" r="36" fill="url(#selloVerdeGrad)" filter="drop-shadow(0 10px 20px rgba(22,163,74,0.38))" />
@@ -1241,6 +1247,8 @@
       miOpinionEnviada: false,
       opinionesAdmin: [],
       conteoFideico: null,
+      fideicoNominal: null,
+      sondeoNominal: null,
       resumenSubdir: null,
       votosNominales: null
     };
@@ -1273,12 +1281,40 @@
       `;
     }
 
+    function obtenerFotoFideico() {
+      const c = estado.candidatos.find(x => x.nombre.includes("IAN PABLO"));
+      return c && c.foto ? c.foto : "";
+    }
+
+    function contarBoletasCompletadas() {
+      return ELECCIONES_META.filter(e => Boolean(estado.misVotos[e.id])).length + (estado.miVotoFideico ? 1 : 0);
+    }
+
+    function faltaVotarObligatorio() {
+      return usuarioActivo && usuarioActivo.rol !== "ADMIN" && estado.urnaAbierta && contarBoletasCompletadas() < 5;
+    }
+
+    function irASiguienteBoleta() {
+      const orden = ['OP', 'OV', 'Di', 'DA', 'FiDEiCO'];
+      const actualIdx = eleccionActiva ? orden.indexOf(eleccionActiva.id) : -1;
+      for (let step = 1; step <= orden.length; step++) {
+        const nextId = orden[(actualIdx + step) % orden.length];
+        const yaVotada = nextId === 'FiDEiCO' ? Boolean(estado.miVotoFideico) : Boolean(estado.misVotos[nextId]);
+        if (usuarioActivo.rol === "ADMIN" || !yaVotada) {
+          if (nextId === 'FiDEiCO') abrirBoletaFideico();
+          else abrirBoleta(nextId);
+          return;
+        }
+      }
+      volverALista();
+    }
+
     function reiniciarInactividad() {
       clearTimeout(timerInactividad);
       if (usuarioActivo) {
         timerInactividad = setTimeout(() => {
           toast("Sesión cerrada por inactividad", "err");
-          cerrarSesion();
+          forzarCierreSesion();
         }, 600000);
       }
     }
@@ -1390,6 +1426,8 @@
       estado.miOpinionEnviada = Boolean(data.miOpinionEnviada);
       estado.opinionesAdmin = data.opinionesAdmin || [];
       estado.conteoFideico = data.conteoFideico || null;
+      estado.fideicoNominal = data.fideicoNominal || null;
+      estado.sondeoNominal = data.sondeoNominal || null;
       estado.resumenSubdir = data.resumenSubdir || null;
       estado.votosNominales = data.votosNominales || null;
       try {
@@ -1548,7 +1586,7 @@
       }
     }
 
-    function cerrarSesion() {
+    function forzarCierreSesion() {
       clearTimeout(timerInactividad);
       usuarioActivo = null;
       pinActivo = "";
@@ -1559,7 +1597,21 @@
       cargarEstadoInicial();
     }
 
+    function cerrarSesion() {
+      if (faltaVotarObligatorio()) {
+        const faltan = 5 - contarBoletasCompletadas();
+        toast(`Voto obligatorio: completa tus ${faltan} boletas pendientes antes de salir`, "err");
+        return;
+      }
+      forzarCierreSesion();
+    }
+
     function cambiarVista(vista) {
+      if (vista !== 'votar' && faltaVotarObligatorio()) {
+        const faltan = 5 - contarBoletasCompletadas();
+        toast(`Voto obligatorio: te faltan ${faltan} ${faltan === 1 ? 'boleta' : 'boletas'} por emitir`, "err");
+        return;
+      }
       ['votar', 'subdir', 'opinion', 'publico', 'admin'].forEach(v => {
         const cap = v.charAt(0).toUpperCase() + v.slice(1);
         document.getElementById('vista' + cap).classList.add('oculto');
@@ -1614,7 +1666,7 @@
         btnComp.classList.add('oculto');
       } else {
         barraWrap.classList.remove('oculto');
-        const completadas = ELECCIONES_META.filter(e => Boolean(estado.misVotos[e.id])).length + (estado.miVotoFideico ? 1 : 0);
+        const completadas = contarBoletasCompletadas();
         document.getElementById('textoProgresoVotante').textContent = completadas === 5 ? "5 de 5 · Completado" : `${completadas} de 5 boletas`;
         document.getElementById('fillProgresoVotante').style.width = `${(completadas / 5) * 100}%`;
         btnComp.classList.toggle('oculto', completadas < 5);
@@ -1715,8 +1767,15 @@
       document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
       document.getElementById('btnAbstenerse').classList.toggle('oculto', esAdmin);
 
+      const fotoFid = obtenerFotoFideico();
       const ctxEl = document.getElementById('contextoBoleta');
-      ctxEl.innerHTML = `<strong>Consulta de Ratificación:</strong> ¿Aprueba usted la continuidad de <strong>IAN PABLO REYES RAMÍREZ</strong> al frente de la Dirección de la Unidad Financiera (<strong>FiDEiCO</strong>) para el Periodo 27-1?<br><em>Se requiere <strong>mayoría simple</strong> (50% + 1 de los votos emitidos).</em>`;
+      ctxEl.innerHTML = `
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          ${renderFotoGlassHtml(fotoFid, 'IAN PABLO REYES RAMÍREZ', 'asp')}
+          <div><strong>Consulta de Ratificación:</strong> ¿Aprueba usted la continuidad de <strong>IAN PABLO REYES RAMÍREZ</strong> al frente de la Dirección de <strong>FiDEiCO</strong>?</div>
+          <em style="font-size:11px; color:#475569;">Se requiere mayoría simple (50% + 1 de los votos emitidos).</em>
+        </div>
+      `;
       ctxEl.classList.remove('oculto');
 
       const grid = document.getElementById('gridCandidatos');
@@ -1775,7 +1834,12 @@
 
     function abrirModalFideico(decision) {
       votoPendiente = { tipo: "fideico", decision };
-      document.getElementById('modalFotoWrap').classList.add('oculto');
+      const fotoFid = obtenerFotoFideico();
+      const wrap = document.getElementById('modalFotoWrap');
+      const img = document.getElementById('modalFotoImg');
+      if (fotoFid) { img.src = fotoFid; wrap.classList.remove('oculto'); }
+      else { img.src = ""; wrap.classList.add('oculto'); }
+
       document.getElementById('textoModalConfirmar').innerHTML =
         `¿Confirma su determinación en la <strong>Consulta de Ratificación FiDEiCO</strong>?<br><strong style="color:#0500ff; font-size:14.5px;">${decision}</strong>`;
       document.getElementById('modalConfirmar').classList.remove('oculto');
@@ -1802,8 +1866,9 @@
           });
           if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
           await mostrarExitoVuelo("¡VALIDACIÓN REGISTRADA!", `Folio: ${data.folio || 'SELLADO'}`);
-          volverALista();
           aplicarEstado(data);
+          if (contarBoletasCompletadas() < 5) irASiguienteBoleta();
+          else volverALista();
         } catch (e) {
           ocultarAnimacion();
           toast("Error al registrar validación", "err");
@@ -1822,8 +1887,9 @@
         });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         await mostrarExitoVuelo("¡VOTO REGISTRADO!", `Folio: ${data.folio || 'SELLADO'}`);
-        volverALista();
         aplicarEstado(data);
+        if (contarBoletasCompletadas() < 5) irASiguienteBoleta();
+        else volverALista();
       } catch (e) {
         ocultarAnimacion();
         toast("Error al registrar el voto", "err");
@@ -1892,7 +1958,7 @@
         ctx.fillText(lineas[1], w * 0.50, centroYNombre + salto * 0.5);
       }
 
-      const completadas = ELECCIONES_META.filter(e => Boolean(estado.misVotos[e.id])).length + (estado.miVotoFideico ? 1 : 0);
+      const completadas = contarBoletasCompletadas();
       ctx.fillStyle = '#111111';
       ctx.font = `italic 500 ${Math.round(h * 0.0155)}px "Inter", sans-serif`;
       ctx.fillText(`ID ${usuarioActivo.matricula} | ${completadas} de 5 Boletas Emitidas`, w * 0.50, h * 0.517);
@@ -1907,7 +1973,6 @@
       ctx.fillText(folios.DA || 'SELLADO',      w * 0.736, h * 0.660);
       ctx.fillText(folios.FiDEiCO || 'SELLADO', w * 0.600, h * 0.734);
 
-      // SELLO DORADO DE VERIFICACIÓN
       ctx.save();
       const sw = w * 0.155, sh = h * 0.145;
       ctx.translate(w * 0.855, h * 0.845);
@@ -1963,7 +2028,7 @@
       toast("Comprobante descargado", "ok");
     }
 
-    // SUBDIRECCIONES CON ASPIRANTES POSTULADOS + PROPUESTA LIBRE
+    // SUBDIRECCIONES REDISEÑADAS
     function seleccionarAspiranteSubdir(idx, nombre) {
       const sel = document.getElementById(`subSel${idx}`);
       if (!sel || sel.disabled) return;
@@ -1997,14 +2062,14 @@
         if (aspirantes.length > 0) {
           htmlAspirantes = `
             <div style="font-size:11px; font-weight:900; color:#0500ff; text-transform:uppercase; letter-spacing:0.04em;">
-              Aspirantes (toca para apoyar su postulación):
+              Aspirantes registrados:
             </div>
             <div class="aspirantes-grid">
               ${aspirantes.map(a => `
                 <div class="card-aspirante asp-grupo-${idx}" data-nombre="${a.nombre}" onclick="seleccionarAspiranteSubdir(${idx}, '${a.nombre.replace(/'/g, "\\'")}')">
                   ${renderFotoGlassHtml(a.foto, a.nombre, 'asp')}
                   <strong>${a.nombre}</strong>
-                  <small>Apoyar postulación</small>
+                  <span class="pill-apoyo">Apoyar</span>
                 </div>
               `).join('')}
             </div>
@@ -2017,9 +2082,7 @@
             <span class="subdir-titulo">${sub.nombre.replace(` (${sub.sigla})`, '')}</span>
           </div>
           ${htmlAspirantes}
-          <div style="font-size:10.5px; font-weight:700; color:#475569; margin-top:2px;">
-            O postular a otra persona (o no postular a nadie):
-          </div>
+          <div class="subdir-divider">o proponer a otro integrante</div>
           <select id="subSel${idx}" ${deshabilitado ? 'disabled' : ''} onchange="seleccionarAspiranteSubdir(${idx}, this.value)">
             ${opciones}
           </select>
@@ -2150,28 +2213,38 @@
     function renderRegistroNominal() {
       const contNominal = document.getElementById('contenidoNominal');
       const nominales = estado.votosNominales || {};
+      const fidNom = estado.fideicoNominal || {};
+      const subNom = estado.sondeoNominal || {};
       const q = (document.getElementById('buscadorNominal')?.value || "").trim().toUpperCase();
 
-      const entries = Object.entries(nominales).filter(([mat, v]) => {
+      const todosIds = Array.from(new Set([...Object.keys(nominales), ...Object.keys(fidNom), ...Object.keys(subNom)]));
+      const filtrados = todosIds.filter(mat => {
         const p = estado.padron.find(x => x.id === mat);
         const nom = p ? p.nombre : mat;
-        const matchTexto = !q || mat.includes(q) || nom.includes(q);
-        const matchPuesto = filtroNominalActivo === "TODOS" || Boolean(v[filtroNominalActivo]);
-        return matchTexto && matchPuesto;
+        return !q || mat.includes(q) || nom.includes(q);
       });
 
-      contNominal.innerHTML = entries.length === 0
+      contNominal.innerHTML = filtrados.length === 0
         ? `<p style="margin:0; font-size:12px; color:#666;">Sin coincidencias.</p>`
-        : entries.map(([mat, v]) => {
+        : filtrados.map(mat => {
             const p = estado.padron.find(x => x.id === mat);
             const nombreVotante = p ? p.nombre : mat;
-            const puestos = filtroNominalActivo === "TODOS" ? ['OP', 'OV', 'Di', 'DA'] : [filtroNominalActivo];
-            return `
-              <div class="card-nominal">
-                <div class="nominal-header">${mat} · ${nombreVotante}</div>
-                ${puestos.map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${v[k] || '—'}</span></div>`).join('')}
-              </div>
-            `;
+            const v = nominales[mat] || {};
+            const s = subNom[mat] || {};
+            let lineas = "";
+
+            if (filtroNominalActivo === "TODOS" || ['OP','OV','Di','DA'].includes(filtroNominalActivo)) {
+              const keys = filtroNominalActivo === "TODOS" ? ['OP','OV','Di','DA'] : [filtroNominalActivo];
+              lineas += keys.map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${v[k] || '—'}</span></div>`).join('');
+            }
+            if (filtroNominalActivo === "TODOS" || filtroNominalActivo === "FiDEiCO") {
+              lineas += `<div class="nominal-linea"><b>FiDEiCO:</b> <span>${fidNom[mat] || '—'}</span></div>`;
+            }
+            if (filtroNominalActivo === "TODOS" || filtroNominalActivo === "SUBDIR") {
+              lineas += ['SDVS','SRPM','SAS','SER','SSOC'].map(k => `<div class="nominal-linea"><b>${k}:</b> <span>${s[k] || '—'}</span></div>`).join('');
+            }
+
+            return `<div class="card-nominal"><div class="nominal-header">${mat} · ${nombreVotante}</div>${lineas}</div>`;
           }).join('');
     }
 
@@ -2280,28 +2353,36 @@
       const pctC = totalFid ? Math.round((fid.CAMBIO / totalFid) * 100) : 0;
       let veredictoFid = "Sin votos registrados";
       if (totalFid > 0) {
-        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Ratificada continuidad de IAN PABLO REYES RAMÍREZ";
-        else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Mayoría simple: Se aprueba renovación de la Dirección FiDEiCO";
+        if (fid.MANTENER > fid.CAMBIO) veredictoFid = "Mayoría simple: Ratificada continuidad";
+        else if (fid.CAMBIO > fid.MANTENER) veredictoFid = "Mayoría simple: Se aprueba renovación";
         else veredictoFid = "Empate técnico — Requiere segunda vuelta";
       }
+      const colorVeredicto = fid.MANTENER > fid.CAMBIO ? '#15803d' : (fid.CAMBIO > fid.MANTENER ? '#dc2626' : '#a16207');
+
       document.getElementById('contenidoFideicoRes').innerHTML = `
         <div class="card-resultado-puesto">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+            ${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ', 'mini')}
+            <div>
+              <div style="font-size:13px; font-weight:900; color:#0f172a;">IAN PABLO REYES RAMÍREZ</div>
+              <div style="font-size:11.5px; font-weight:800; color:${colorVeredicto};">${veredictoFid}</div>
+            </div>
+          </div>
           <div class="res-bar-item">
             <div class="res-bar-top"><span>Ratificar continuidad</span><span class="res-votos-pill">${fid.MANTENER} (${pctM}%)</span></div>
             <div class="res-bar-track"><div class="res-bar-fill ganador" style="width:${pctM}%"></div></div>
           </div>
           <div class="res-bar-item">
             <div class="res-bar-top"><span>Renovar dirección</span><span class="res-votos-pill">${fid.CAMBIO} (${pctC}%)</span></div>
-            <div class="res-bar-track"><div class="res-bar-fill" style="width:${pctC}%"></div></div>
+            <div class="res-bar-track"><div class="res-bar-fill rojo" style="width:${pctC}%"></div></div>
           </div>
-          <div style="font-size:11.5px; font-weight:800; color:#15803d; margin-top:4px;">${veredictoFid}</div>
         </div>
       `;
 
       renderRegistroNominal();
     }
 
-    // MODO PROYECCIÓN / ASAMBLEA (FOTOS CON MARCO GLASS EN TODOS LOS RECUADROS)
+    // MODO PROYECCIÓN / ASAMBLEA
     function abrirModoProyeccion() {
       if (estado.urnaAbierta || !estado.votosNominales) {
         toast("Cierra primero la votación para proyectar resultados", "err");
@@ -2372,9 +2453,13 @@
       const veredicto = fid.MANTENER > fid.CAMBIO ? "RATIFICADO: IAN PABLO REYES RAMÍREZ" : (fid.CAMBIO > fid.MANTENER ? "RENOVACIÓN APROBADA" : "EMPATE — 2DA VUELTA");
       cards += `
         <div class="proy-card">
+          <span class="cartel-estado ${fid.MANTENER > fid.CAMBIO ? 'electo' : (fid.CAMBIO > fid.MANTENER ? 'invalido' : 'empate')}">
+            ${fid.MANTENER > fid.CAMBIO ? 'RATIFICADO' : (fid.CAMBIO > fid.MANTENER ? 'RENOVACIÓN' : 'EMPATE')}
+          </span>
           <span style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>
-          <strong style="font-size:15px; color:#0f172a;">${veredicto}</strong>
-          <span class="badge-voto si">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span>
+          ${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ')}
+          <strong style="font-size:14px; color:#0f172a;">${veredicto}</strong>
+          <span class="badge-voto ${fid.MANTENER > fid.CAMBIO ? 'si' : 'no'}">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span>
         </div>
       `;
 
@@ -2446,7 +2531,7 @@
         const ord = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
         if (ord.length === 0) return `<div style="font-size:12px;">${el.id}: Sin votos válidos</div>`;
         if (ord.length > 1 && ord[0][1] === ord[1][1]) {
-          return `<div style="font-size:12px; background:#fef9c3; color:#713f12; padding:8px 10px; border-radius:10px; font-weight:800;">${el.id}: EMPATE (${ord[0][0]} y ${ord[1][0]}) — Segunda vuelta</div>`;
+          return `<button type="button" class="btn-amarillo btn-mini" onclick="toast('Empate técnico: convocar a segunda vuelta', '')">${el.id}: EMPATE (${ord[0][0]} y ${ord[1][0]}) — Segunda vuelta</button>`;
         }
 
         const ganador = ord[0][0];
@@ -2457,14 +2542,18 @@
         const botonesNoElectos = noElectos.map(c => {
           const vCand = conteo[c.nombre] || 0;
           const telC = String(c.tel || '').replace(/\D/g, '');
-          const motivo = (votosGanador < mayoria && c.nombre === ganador)
+          const sinMayoria = (votosGanador < mayoria && c.nombre === ganador);
+          const motivo = sinMayoria
             ? "no se alcanzó la mayoría simple requerida (50% + 1 de los votos emitidos) para concretar la elección"
             : "no resultó electx en el presente proceso electoral";
-          return `<button type="button" class="btn-cristal btn-mini" onclick="notificarNoElecto('${el.id}','${el.nombre}','${c.nombre}',${vCand},${totalEl},'${motivo}','${telC}')">Notificar resultado ${el.id}: ${c.nombre}</button>`;
+          const etiqueta = sinMayoria
+            ? `${el.id}: ${c.nombre} — Sin mayoría (${vCand}/${totalEl}, req. ${mayoria}) · Notificar`
+            : `Notificar resultado ${el.id}: ${c.nombre} (${vCand}/${totalEl})`;
+          return `<button type="button" class="btn-critico btn-mini" onclick="notificarNoElecto('${el.id}','${el.nombre}','${c.nombre}',${vCand},${totalEl},'${motivo}','${telC}')">${etiqueta}</button>`;
         }).join('');
 
         if (votosGanador < mayoria) {
-          return `<div style="font-size:12px; background:#fef2f2; color:#b91c1c; padding:8px 10px; border-radius:10px; font-weight:800;">${el.id}: ${ganador} no alcanzó mayoría simple (${votosGanador}/${totalEl}, requiere ${mayoria})</div>${botonesNoElectos}`;
+          return botonesNoElectos;
         }
 
         const cand = estado.candidatos.find(c => c.eleccionId === el.id && c.nombre === ganador);
@@ -2477,9 +2566,9 @@
       if (fid.MANTENER > fid.CAMBIO) {
         htmlBotones += `<button type="button" class="btn-azul btn-mini" onclick="generarConstanciaFideicoAdmin(${fid.MANTENER}, ${totalFid})">Generar Constancia FiDEiCO: IAN PABLO REYES RAMÍREZ</button>`;
       } else if (fid.CAMBIO > fid.MANTENER) {
-        htmlBotones += `<div style="font-size:12px; color:#e72125; font-weight:700;">FiDEiCO: Mayoría simple solicita cambio de dirección.</div>`;
+        htmlBotones += `<button type="button" class="btn-critico btn-mini" onclick="notificarNoElecto('FiDEiCO','Unidad Financiera FiDEiCO','IAN PABLO REYES RAMÍREZ',${fid.MANTENER},${totalFid},'la mayoría simple aprobó la renovación de la dirección','6562784337')">FiDEiCO: Renovación aprobada (${fid.MANTENER}/${totalFid}) · Notificar</button>`;
       } else {
-        htmlBotones += `<div style="font-size:12px; background:#fef9c3; color:#713f12; padding:8px 10px; border-radius:10px; font-weight:800;">FiDEiCO: Sin mayoría simple (Segunda vuelta).</div>`;
+        htmlBotones += `<button type="button" class="btn-amarillo btn-mini" onclick="toast('FiDEiCO: Empate técnico — Segunda vuelta', '')">FiDEiCO: EMPATE — Segunda vuelta</button>`;
       }
       waCont.innerHTML = htmlBotones;
 
