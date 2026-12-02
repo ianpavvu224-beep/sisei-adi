@@ -1291,7 +1291,7 @@
       cards += `<div class="proy-card" style="${estiloFid}"><span class="cartel-estado ${esRat ? 'electo' : (esCam ? 'invalido' : 'empate')}">${esRat ? 'RATIFICADO' : (esCam ? 'CAMBIO DE DIRECCIÓN' : 'EMPATE')}</span><span style="font-size:11px; font-weight:800; color:${colorSubFid}; text-transform:uppercase;">FiDEiCO · UNIDAD FINANCIERA</span>${renderFotoGlassHtml(obtenerFotoFideico(), 'IAN PABLO REYES RAMÍREZ')}<strong style="font-size:14px; color:#0f172a;">${esRat ? 'RATIFICADO: IAN PABLO REYES RAMÍREZ' : (esCam ? 'CAMBIO DE DIRECCIÓN APROBADO' : 'EMPATE — 2DA VUELTA')}</strong><span class="badge-voto ${esRat ? 'si' : 'no'}">${fid.MANTENER} a favor · ${fid.CAMBIO} cambio</span></div>`;
       grid.innerHTML = cards;
 
-     const resSub = estado.resumenSubdir || {};
+      const resSub = estado.resumenSubdir || {};
       const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toUpperCase();
 
       gridSub.innerHTML = SUBDIRECCIONES.map(sub => {
@@ -1316,6 +1316,8 @@
           `;
         }).join('');
       }).join('');
+      document.getElementById('modalProyeccion').classList.remove('oculto');
+    }
 
     function copiarPendientesWhatsApp() {
       const pend = estado.padron.filter(p => !(estado.conteoPorVotante[p.id] > 0));
